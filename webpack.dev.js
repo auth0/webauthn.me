@@ -10,7 +10,8 @@ module.exports = merge(common, {
         debugger: "./src/debugger/index.js",
         browserSupport: "./src/browser-support/index.js",
         "cookie-consent": './src/cookie-consent.js',
-        "ccpa-modal": './src/ccpa-modal.js'
+        "theme-init": './src/site/theme-init.js',
+        site: './src/site/index.js'
     },
     output: {
         filename: "[name].js",

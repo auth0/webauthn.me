@@ -10,17 +10,6 @@
   cursor: pointer;
 }
 
-.button-dark {
-  .button-common-private();
-
-  background-color: transparent;
-  border: 1px solid @button-dark-border-color;
-
-  &:hover {
-    border-color: @color-white;
-  }
-}
-
 .button-colorful {
   .button-common-private();
   background-color: @button-colorful-background-color;
@@ -29,17 +18,6 @@
   &:hover {
     background-color: darken(@button-colorful-background-color, 10%);
     border-color: darken(@button-colorful-background-color, 10%);
-  }
-}
-
-.button-orange {
-  .button-common-private();
-  background-color: @color-orange;
-  border: 1px solid @color-orange;
-
-  &:hover {
-    background-color: darken(@color-orange, 10%);
-    border-color: darken(@color-orange, 10%);
   }
 }
 

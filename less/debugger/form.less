@@ -40,6 +40,7 @@
   .input-mixin();
 
   background: @color-blue;
+  color: @color-on-accent;
 
   & + .button {
     margin-left: 10px;
@@ -84,7 +85,7 @@
 
     &.button-clear {
       background: none;
-      color: @color-blue;
+      color: @color-link;
 
       &:active {
         background: darken(@color-blue, 10%);
@@ -136,7 +137,7 @@
 
     &:disabled {
       &::before {
-        background: lighten(@color-light-gray, 70%);
+        background: lighten(#494848, 70%);
       }
 
       & + .checkbox {
@@ -172,7 +173,7 @@
     width: 16px;
     height: 16px;
     opacity: 0;
-    background: @color-white
+    background: @color-field-bg
       url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIHdpZHRoPSIxMXB4IiBoZWlnaHQ9IjlweCIgdmlld0JveD0iMCAwIDExIDkiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+ICAgICAgICA8dGl0bGU+UGF0aCAyPC90aXRsZT4gICAgPGRlc2M+Q3JlYXRlZCB3aXRoIFNrZXRjaC48L2Rlc2M+ICAgIDxnIGlkPSJQYWdlLTEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPiAgICAgICAgPHBvbHlsaW5lIGlkPSJQYXRoLTIiIHN0cm9rZT0iIzI0MjYyNyIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsLXJ1bGU9Im5vbnplcm8iIHBvaW50cz0iMSAzLjg4ODk5Nzg5IDQuMDc5OTIyMyA3IDEwIDEiPjwvcG9seWxpbmU+ICAgIDwvZz48L3N2Zz4=)
       center center no-repeat;
     border-radius: 2px;
@@ -186,11 +187,11 @@
   display: inline-block;
   width: 300px;
   min-width: 115px;
-  background: @color-white
+  background: @color-field-bg
     url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIHdpZHRoPSIxMnB4IiBoZWlnaHQ9IjhweCIgdmlld0JveD0iMCAwIDEyIDgiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+ICAgICAgICA8dGl0bGU+TGluZSAyPC90aXRsZT4gICAgPGRlc2M+Q3JlYXRlZCB3aXRoIFNrZXRjaC48L2Rlc2M+ICAgIDxnIGlkPSJQYWdlLTEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIHN0cm9rZS1saW5lY2FwPSJzcXVhcmUiPiAgICAgICAgPHBhdGggZD0iTTIsMiBMNiw2IiBpZD0iTGluZS0yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMiIgZmlsbC1ydWxlPSJub256ZXJvIj48L3BhdGg+ICAgICAgICA8cGF0aCBkPSJNNiwyIEwxMCw2IiBpZD0iTGluZS0yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMiIgZmlsbC1ydWxlPSJub256ZXJvIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4LjAwMDAwMCwgNC4wMDAwMDApIHNjYWxlKC0xLCAxKSB0cmFuc2xhdGUoLTguMDAwMDAwLCAtNC4wMDAwMDApICI+PC9wYXRoPiAgICA8L2c+PC9zdmc+)
     280px center no-repeat;
   border-radius: 12px;
-  color: @color-dark-gray;
+  color: @color-field-text;
   overflow: hidden;
 
   .select {
@@ -201,7 +202,7 @@
     box-shadow: none;
     background-color: transparent;
     background-image: none;
-    color: @color-dark-gray;
+    color: @color-field-text;
     -webkit-appearance: none;
     -moz-appearance: none;
     appearance: none;

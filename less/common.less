@@ -1,36 +1,96 @@
 @import "vars.less";
+@import "theme/tokens.less";
+@import "theme/legacy.less";
+@import "theme/mixins.less";
 @import "fonts.less";
-@import "header.less";
-@import "hero.less";
 @import "typography.less";
-@import "footer/index.less";
+@import "components/logo.less";
+@import "components/header.less";
+@import "components/theme-toggle.less";
+@import "components/hero.less";
+@import "components/button.less";
+@import "components/try-auth0.less";
+@import "components/cta-button.less";
+@import "components/tutorial-stepper.less";
+@import "components/tutorial-diagram.less";
+@import "components/start-building.less";
+@import "components/browser-status.less";
+@import "components/footer.less";
+@import "components/privacy-modal.less";
+@import "components/cookie-preferences.less";
 @import "modal.less";
 @import "error.less";
 
+* {
+  box-sizing: border-box;
+}
+
 html {
-  padding: 0 30px;
-  background-color: @background-color;
-  color: @font-color-gray;
-  font-family: "fakt-web", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  // Reserves the scrollbar's space so the layout does not shift
+  scrollbar-gutter: stable;
+  background-color: var(--color_bg_page);
+  color: var(--color_fg_default);
+  font-family: var(--font-primary);
   font-size: @font-size;
   font-weight: @font-weight-normal;
 }
 
 body {
-  max-width: 1200px;
-  margin: 5em auto 0 auto;
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.skip-link {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 200;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color_bg_primary);
+  color: var(--color_fg_on_primary);
+  font-weight: 500;
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+    text-decoration: none;
+  }
+}
+
+// Same shell as samltool: a flex column below the fixed header
+.site-main {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding-top: calc(~'var(--nav-height) + 0.5rem');
+}
+
+// Pages that are not redesigned yet keep their previous content width
+.legacy-content {
+  width: 100%;
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 2rem 30px 0;
+  // Keeps the not-yet-redesigned debugger controls from widening the page on very small screens
+  overflow-x: clip;
 }
 
 pre,
 code {
   display: inline;
-  font-family: "Roboto Mono", monospace;
+  font-family: var(--font-mono-gutter);
   font-size: @font-size;
 }
 
 input {
-  font-family: "Roboto Mono", monospace;
-  color: white;
+  font-family: var(--font-mono-gutter);
+  color: var(--color_fg_bold);
   border-style: none;
   height: @input-type-text-height;
   font-size: @font-size;
@@ -38,16 +98,6 @@ input {
 
 button {
   font-size: @font-size;
-}
-
-.image {
-  width: 100%;
-  margin: 0 0 32px;
-  padding: 0;
-
-  img {
-    width: 100%;
-  }
 }
 
 .optanon-alert-box-wrapper {
@@ -63,10 +113,6 @@ button {
 }
 
 @media (min-width: @breakpoint-width) {
-  body {
-    margin: 64px auto 0 auto;
-  }
-
   .hide-mobile {
     display: initial;
   }

@@ -15,7 +15,7 @@
   overflow-x: scroll;
   width: 100%;
   padding: 15px 20px;
-  background: #2f3132;
+  background: var(--legacy-border);
   color: @color-white;
   font-family: "Roboto Mono", monospace;
 }
@@ -38,14 +38,14 @@
     box-shadow: 0 0 60px 10px rgba(0, 0, 0, 0.4);
 
     .editor-dynamic-add {
-      background-color: #a0a2a2;
+      background-color: var(--legacy-gray);
 
       &:disabled {
         &,
         &:hover,
         &:active {
-          background: #a0a2a2 !important;
-          border-color: #a0a2a2 !important;
+          background: var(--legacy-gray) !important;
+          border-color: var(--legacy-gray) !important;
         }
       }
     }
@@ -65,7 +65,7 @@
   height: 20px;
   background: none;
   border-radius: 8px;
-  border: 1px solid #a0a2a2;
+  border: 1px solid var(--legacy-gray);
   outline: @color-blue;
   padding: 0;
   font-size: 10px;
@@ -82,7 +82,7 @@
     &:hover,
     &:active {
       background: none !important;
-      border-color: #a0a2a2 !important;
+      border-color: var(--legacy-gray) !important;
       opacity: 0.5;
       cursor: not-allowed;
     }

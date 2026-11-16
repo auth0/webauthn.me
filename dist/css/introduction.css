@@ -3,7 +3,7 @@ pre[class*="language-"] {
   width: 100%;
   margin: 0 0 45px;
   box-sizing: border-box;
-  background: #202122;
+  background: var(--legacy-surface-1);
   border-radius: 3px;
 }
 code[class*="language-"] {
@@ -11,7 +11,7 @@ code[class*="language-"] {
 }
 code[class*="language-"],
 pre[class*="language-"] {
-  color: #fff;
+  color: var(--color_fg_bold);
   text-shadow: none;
 }
 .token.tag,
@@ -57,20 +57,20 @@ code {
 }
 .introduction-container {
   max-width: 790px;
-  margin: 128px auto;
+  margin: 0 auto 128px;
 }
 .introduction-container a {
   transition: border 0.2s ease-in-out;
   border-bottom: 1px solid transparent;
   text-decoration: none;
-  color: #00b7ef;
+  color: var(--legacy-link);
 }
 .introduction-container a:hover {
-  border-bottom-color: #00b7ef;
+  border-bottom-color: var(--legacy-link);
 }
 .banner {
   width: calc(100% + 40px);
-  border: 1px solid #2f3132;
+  border: 1px solid var(--legacy-border);
   border-radius: 3px;
   margin: 20px -20px 30px;
   padding: 20px;

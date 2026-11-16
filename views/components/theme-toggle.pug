@@ -1,0 +1,10 @@
+mixin theme-toggle()
+  button.theme-toggle(type='button', role='switch', aria-checked='true', aria-label='Dark theme', data-theme-toggle)
+    span.theme-toggle__knob
+      span.theme-toggle__icon.theme-toggle__icon--sun
+        svg(width='16', height='16', viewBox='0 0 16 16', fill='none', xmlns='http://www.w3.org/2000/svg', aria-hidden='true')
+          path(d='M7.99935 12.3327C10.3926 12.3327 12.3327 10.3926 12.3327 7.99935C12.3327 5.60611 10.3926 3.66602 7.99935 3.66602C5.60611 3.66602 3.66602 5.60611 3.66602 7.99935C3.66602 10.3926 5.60611 12.3327 7.99935 12.3327Z', fill='#4A5059', stroke='#4A5059', stroke-width='1.5', stroke-linecap='round', stroke-linejoin='round')
+          path(d='M12.7607 12.7607L12.674 12.674M12.674 3.32732L12.7607 3.24065L12.674 3.32732ZM3.24065 12.7607L3.32732 12.674L3.24065 12.7607ZM8.00065 1.38732V1.33398V1.38732ZM8.00065 14.6673V14.614V14.6673ZM1.38732 8.00065H1.33398H1.38732ZM14.6673 8.00065H14.614H14.6673ZM3.32732 3.32732L3.24065 3.24065L3.32732 3.32732Z', stroke='#4A5059', stroke-width='2', stroke-linecap='round', stroke-linejoin='round')
+      span.theme-toggle__icon.theme-toggle__icon--moon
+        svg(width='16', height='16', viewBox='0 0 18 18', fill='none', xmlns='http://www.w3.org/2000/svg', aria-hidden='true')
+          path(d='M15.7321 9.28497C15.4952 12.7603 12.6186 15.5879 9.17596 15.7431C6.74702 15.851 4.5748 14.6903 3.27146 12.8615C2.7317 12.1125 3.02133 11.6131 3.92313 11.7818C4.36416 11.8628 4.81835 11.8965 5.29229 11.8763C8.51113 11.7413 11.1441 8.98129 11.1573 5.72188C11.1639 4.8446 10.9861 4.01457 10.6636 3.25876C10.3081 2.42198 10.736 2.02383 11.5588 2.38149C14.1655 3.50845 15.9493 6.20101 15.7321 9.28497Z', fill='#FBFBFB', stroke='#FBFBFB', stroke-width='1.5', stroke-linecap='round', stroke-linejoin='round')

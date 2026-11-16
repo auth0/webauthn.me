@@ -1,0 +1,14 @@
+//- Light/dark variants of the same icon; the stylesheet shows the one matching the theme
+mixin themed-icon(name, className)
+  img(class=`${className} themed-icon--light`, src=`/img/icons/${name}-light.svg`, alt='', aria-hidden='true')
+  img(class=`${className} themed-icon--dark`, src=`/img/icons/${name}-dark.svg`, alt='', aria-hidden='true')
+
+//- Call-to-action link with a trailing arrow. variant: 'primary' (filled) or 'outline'
+mixin cta-button(label, href, variant)
+  a.cta-button(class=`cta-button--${variant}`, href=href)
+    span= label
+    if variant === 'primary'
+      //- Always white on the filled button, in both themes
+      img.cta-button__arrow(src='/img/icons/arrow-right-dark.svg', alt='', aria-hidden='true')
+    else
+      +themed-icon('arrow-right', 'cta-button__arrow')

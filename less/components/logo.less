@@ -1,0 +1,81 @@
+@import '../theme/mixins.less';
+
+.site-logo {
+  display: flex;
+  align-items: center;
+
+  &__icon { display: block; }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    font-family: var(--font-primary);
+    font-weight: 500;
+    color: var(--color_fg_bold);
+  }
+
+  &__title,
+  &__subtitle { display: block; }
+
+  // Header logo. Sizes follow the Figma nav: mobile, tablet (768+), desktop (992+)
+  &--nav {
+    gap: 0.375rem;
+    .layout-md({ gap: 0.5rem; });
+
+    .site-logo__icon {
+      width: auto;
+      height: 1.28rem;
+      .tablet({ height: 1.92rem; });
+    }
+
+    .site-logo__title {
+      margin-bottom: -0.125rem;
+      font-size: 1rem;
+      line-height: 1.25rem;
+      letter-spacing: -0.01em;
+      .tablet({
+        margin-bottom: 0.0625rem;
+        font-size: 1.5rem;
+        line-height: 1.5rem;
+        letter-spacing: 0;
+      });
+    }
+
+    .site-logo__subtitle {
+      font-size: 0.5rem;
+      line-height: 0.6875rem;
+      font-feature-settings: 'lnum' 1, 'pnum' 1;
+      .tablet({ font-size: 0.6875rem; });
+    }
+  }
+
+  // Footer logo. Sizes follow the Figma footer: mobile shows the wordmark only
+  &--footer {
+    gap: 0.375rem;
+    font-family: var(--font-secondary);
+    .tablet({ gap: 1rem; });
+
+    .site-logo__icon {
+      width: auto;
+      height: 1.92rem;
+      .tablet({ height: 2.625rem; });
+    }
+
+    .site-logo__title {
+      font-size: 1.5rem;
+      line-height: 1.5rem;
+      letter-spacing: -0.01em;
+      .tablet({ font-size: 2.0524rem; line-height: 2.0524rem; });
+    }
+
+    .site-logo__subtitle {
+      display: none;
+      font-size: 0.8796rem;
+      line-height: 0.8796rem;
+      letter-spacing: 0.0611rem;
+      font-feature-settings: 'lnum' 1, 'pnum' 1;
+      .tablet({ display: block; });
+    }
+  }
+}

@@ -1,51 +1,31 @@
-import Animation from "./animation.js";
-import animations from "./step-4-animations.js";
-import { scrollTo, loadStep, activateStep, onObjectLoad } from "./utils.js";
+import { scrollTo } from "./utils.js";
+import { showStep, stepperCard } from "./stepper.js";
 import { binToHex } from "../debugger/transformations.js";
 import * as step5 from "./step-5.js";
 
 let rawId;
-let animation;
 
 const dom = {
-  object: document.getElementById("tutorial-step-4-animation-object"),
-  id: document.querySelector(".tutorial-step-4-allow-credentials-id-code"),
-  button: document.querySelector(".tutorial-step-4-login")
+  id: document.querySelector("[data-raw-id]"),
+  button: document.querySelector("[data-login-button]"),
 };
 
-export async function trigger(rawId_) {
+// Called once the credential exists: shows its rawId and enables the login.
+export function trigger(rawId_) {
   rawId = rawId_;
 
   dom.id.textContent = binToHex(rawId);
+  dom.button.disabled = false;
 
-  scrollTo(".tutorial-step-4-container");
-  activateStep(4);
+  showStep("login", 1);
+  scrollTo(stepperCard("login"));
 }
 
-async function login(e) {
-  await animation.trigger("request");
+function login(event) {
+  event.currentTarget.disabled = true;
   step5.trigger(rawId);
-  e.target.disabled = true;
-}
-
-function setupAnimation(object) {
-  const svg = object.contentDocument.firstChild;
-  animation = new Animation(svg);
-
-  // Animation states
-  for (const state of Object.keys(animations)) {
-    animation.addState(state, animations[state]);
-  }
-}
-
-function setupListeners() {
-  dom.button.onclick = login;
 }
 
 export function init() {
-  onObjectLoad(dom.object, () => {
-    setupListeners();
-    setupAnimation(dom.object);
-    loadStep(4);
-  });
+  dom.button.addEventListener("click", login);
 }

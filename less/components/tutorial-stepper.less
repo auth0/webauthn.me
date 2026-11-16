@@ -1,0 +1,324 @@
+@import '../theme/mixins.less';
+
+// Tutorial steps 1-3. Below 1200px the card is full-bleed with the diagram under the text; from
+// 1200px it is a boxed card with the text and the diagram side by side.
+.tutorial-stepper {
+  .container();
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  margin-block: 5rem;
+  .tablet({ gap: 2rem; });
+  .desktop({ align-items: stretch; gap: 2.5rem; padding-inline: 6rem; });
+
+  &__title {
+    margin: 0;
+    padding-inline: var(--page-px);
+    font-family: var(--font-primary);
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 2rem;
+    letter-spacing: -0.03125rem;
+    text-align: center;
+    color: var(--color_fg_bold);
+    .tablet({ font-size: 2.125rem; line-height: 2.5rem; letter-spacing: -0.05rem; });
+    .desktop({ padding-inline: 0; font-size: 2rem; letter-spacing: -0.03125rem; text-align: left; });
+  }
+
+  &__card {
+    width: 100%;
+    max-width: 78rem;
+    margin: 0 auto;
+    overflow: clip;
+    border: var(--hairline) solid var(--color_border_default);
+    border-inline: 0;
+    background: var(--color_bg_stepper);
+    backdrop-filter: blur(40px);
+    .desktop({ border: var(--hairline) solid var(--color_border_default); border-radius: 1.5rem; });
+  }
+}
+
+.tutorial-step {
+  // ---- Header (segmented control) ----
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 2.5rem 1rem 1.5rem;
+    border-top: var(--hairline) solid var(--color_border_default);
+    color: var(--color_fg_step_idle);
+    .tablet({ padding-inline: 2.75rem 2.5rem; });
+    .desktop({ padding-inline: 4rem 2.5rem; });
+  }
+
+  &:first-child &__header { border-top: 0; }
+
+  &__badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--color_border_step_idle);
+    border-radius: 999px;
+    font-family: var(--font-primary);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    letter-spacing: 0.0175rem;
+  }
+
+  &__title {
+    font-family: var(--font-primary);
+    font-size: 1.125rem;
+    line-height: 1.6875rem;
+    letter-spacing: -0.003125rem;
+  }
+
+  &[data-state='active'] &__header {
+    border-bottom: var(--hairline) solid var(--color_border_default);
+    color: var(--color_fg_bold);
+  }
+
+  &[data-state='active'] &__badge {
+    border-color: var(--color_bg_step_badge);
+    background: var(--color_bg_step_badge);
+    color: var(--color_fg_step_badge);
+    letter-spacing: 0.09375rem;
+    text-transform: uppercase;
+  }
+
+  // ---- Panel ----
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2rem 1.5rem;
+    .tablet({ gap: 5.5rem; padding: 4rem 2.75rem; });
+    .desktop({
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 34rem;
+      align-items: center;
+      gap: 3rem;
+      padding: 4rem 3rem;
+    });
+    .wide({ padding-inline: 4rem; gap: 6rem; });
+
+    &[hidden] { display: none; }
+
+    // Subtle grain over the panel (desktop Figma frame)
+    .desktop({
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: url('/img/tutorial/texture.png') top left / 256px 256px;
+        mix-blend-mode: overlay;
+        opacity: 0.1;
+        pointer-events: none;
+      }
+    });
+  }
+
+  &__col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    min-width: 0;
+    .tablet({ gap: 2.25rem; });
+    .desktop({ gap: 2.5rem; max-width: 28rem; });
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+    .tablet({ gap: 0.75rem; });
+  }
+
+  &__heading {
+    margin: 0;
+    font-family: var(--font-primary);
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 2rem;
+    letter-spacing: -0.03125rem;
+    color: var(--color_fg_bold);
+    .desktop({ font-size: 2rem; line-height: 2.5rem; });
+  }
+
+  &__description {
+    margin: 0;
+    font-family: var(--font-primary);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--color_fg_muted);
+    .desktop({ font-size: 1rem; line-height: 1.5rem; letter-spacing: -0.00625rem; });
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+    .tablet({ gap: 2.25rem; });
+    .desktop({ gap: 2.5rem; align-items: flex-start; });
+  }
+
+  &__code {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 1.75rem 0.75rem;
+    border: 0.03125rem solid var(--color_border_default);
+    background: var(--color_bg_code_box);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.0094rem;
+    color: var(--color_fg_bold);
+    .tablet({ gap: 1.5rem; padding-inline: 1.5rem; letter-spacing: 0.03125rem; });
+  }
+
+  &__code-label { flex-shrink: 0; }
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+    height: auto;
+    padding: 0.125rem 0.5rem;
+    border: 2px solid var(--color_border_input_active);
+    border-radius: 0.375rem;
+    background: transparent;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: inherit;
+    color: var(--color_fg_bold);
+
+    &::placeholder { color: var(--color_fg_bold); opacity: 1; }
+    &:focus-visible { outline: 2px solid var(--color_border_input_active); outline-offset: 2px; }
+  }
+
+  &__spinner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 0.375rem;
+    background: var(--color_bg_code_box);
+
+    img { animation: tutorial-spin 1.2s linear infinite; }
+  }
+
+  &__spinner--success {
+    background: var(--color_bg_success);
+
+    img { animation: none; }
+  }
+
+  // Desktop-only line break in the heading
+  &__break { display: none; .desktop({ display: inline; }); }
+
+  // allowCredentials code sample with the rawId inline
+  &__code-box {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 14.25rem;
+    padding: 2.75rem 1.5rem;
+    border: 0.03125rem solid var(--color_border_default);
+    background: var(--color_bg_code_box);
+    backdrop-filter: blur(40px);
+    overflow: hidden;
+  }
+
+  &__code-text {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-family: var(--font-mono-gutter);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.009rem;
+    color: var(--color_fg_code_text);
+    white-space: pre;
+  }
+
+  &__id {
+    display: inline-block;
+    vertical-align: top;
+    width: ~'min(19.25rem, calc(100% - 4.5rem))';
+    min-height: 1.75rem;
+    padding: 0.125rem 0.5rem;
+    border: 0.03125rem solid var(--color_border_default);
+    border-radius: 0.375rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.03125rem;
+    color: var(--color_fg_muted);
+    white-space: normal;
+    overflow-wrap: anywhere;
+
+    &:empty::before { content: attr(data-empty); }
+  }
+
+  // rawId / public key
+  &__data {
+    width: 100%;
+    margin: 0;
+    border: 1px solid var(--color_border_default);
+    background: var(--color_bg_code_box);
+  }
+
+  &__data-row + &__data-row { border-top: 1px solid var(--color_border_default); }
+
+  &__data dt {
+    padding: 0.5rem 1.5rem;
+    border-bottom: 1px solid var(--color_border_default);
+    font-family: var(--font-primary);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    letter-spacing: 0.09375rem;
+    text-transform: uppercase;
+    color: var(--color_fg_bold);
+  }
+
+  &__data dd {
+    margin: 0;
+    padding: 0.5rem 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.03125rem;
+    color: var(--color_fg_muted);
+    overflow-wrap: anywhere;
+  }
+
+  &__data pre {
+    display: block;
+    margin: 0;
+    font: inherit;
+    white-space: pre-wrap;
+  }
+
+  .tutorial-step-3-up-warning { margin: 0; }
+}
+
+@keyframes tutorial-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tutorial-step__spinner img { animation: none; }
+}

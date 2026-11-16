@@ -1,0 +1,22 @@
+include icons.pug
+//- "Start building" call-to-action card shown at the end of the tutorial.
+-
+  var startBuilding = {
+    title: 'Start building your web authentication',
+    text: 'Now you can try the debugger to play with all options',
+    primary: { label: 'Try the debugger', href: '/debugger' },
+    secondary: { label: 'Learn More', href: '/introduction' }
+  }
+
+section.start-building(aria-labelledby='start-building-title')
+  .start-building__card
+    .start-building__text
+      h2.start-building__title#start-building-title= startBuilding.title
+      p.start-building__description= startBuilding.text
+      .start-building__buttons
+        +cta-button(startBuilding.primary.label, startBuilding.primary.href, 'primary')
+        +cta-button(startBuilding.secondary.label, startBuilding.secondary.href, 'outline')
+    picture.start-building__art
+      source(media='(min-width: 992px)', srcset='/img/cta-card/mark-desktop.svg')
+      source(media='(min-width: 768px)', srcset='/img/cta-card/mark-tablet.svg')
+      img.start-building__mark(src='/img/cta-card/mark-mobile.svg', alt='', aria-hidden='true')

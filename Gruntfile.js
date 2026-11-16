@@ -29,7 +29,7 @@ module.exports = (grunt) => {
                     {
                         expand: true,
                         cwd: "./",
-                        src: "robots.txt",
+                        src: ["robots.txt", "favicon.ico"],
                         dest: "dist/",
                     },
                 ],

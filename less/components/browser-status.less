@@ -1,0 +1,149 @@
+@import '../theme/mixins.less';
+
+.browser-status {
+  .container();
+  margin-block: 3rem;
+  .layout-md({ margin-block: 5rem; });
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    max-width: 96rem;
+    margin: 0 auto;
+    padding-inline: var(--page-px);
+
+    .tablet({ gap: 2.75rem; });
+    .layout-md({
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    });
+  }
+
+  &__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+    .layout-md({ width: auto; flex-shrink: 0; });
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    .tablet({ gap: 0.75rem; });
+    .layout-md({ gap: 1rem; width: 22rem; });
+  }
+
+  &__title {
+    margin: 0;
+    font-family: var(--font-primary);
+    font-size: 2.125rem;
+    font-weight: 400;
+    line-height: 2.5rem;
+    letter-spacing: -0.05rem;
+    font-feature-settings: 'lnum' 1, 'pnum' 1;
+    color: var(--color_fg_bold);
+    .layout-md({ font-size: 2.5rem; line-height: 2.75rem; });
+  }
+
+  &__description {
+    margin: 0;
+    font-family: var(--font-primary);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--color_fg_muted);
+    .layout-md({ font-size: 1rem; line-height: 1.5rem; letter-spacing: -0.00625rem; });
+  }
+
+  // The line break only exists at the desktop width, where the text block is fixed at 352px
+  &__break { display: none; .layout-md({ display: inline; }); }
+
+  &__cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    .tablet({ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; });
+    .layout-md({ grid-template-columns: repeat(2, 16rem); gap: 2rem; width: 34rem; flex-shrink: 0; });
+  }
+
+  &__card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+    height: 4.5rem;
+    margin: 0;
+    padding: 1rem 2rem;
+    overflow: clip;
+    border: 1px solid var(--color_border_default);
+    background: var(--color_bg_browser_card);
+    backdrop-filter: blur(40px);
+
+    .tablet({ gap: 1.5rem; height: auto; });
+    .layout-md({ height: 7rem; });
+  }
+
+  &__tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.75rem;
+    background: var(--color_bg_browser_tile);
+    overflow: clip;
+  }
+
+  &__logo {
+    position: relative;
+    display: block;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.75rem;
+    overflow: hidden;
+  }
+
+  &__logo-image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+
+    // Chrome's source image is 16:9 and cropped to the logo, as in Figma
+    &--chrome {
+      inset: auto;
+      top: -1.26%;
+      left: -37.81%;
+      width: 182.71%;
+      height: 102.52%;
+    }
+  }
+
+  &__plus {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  &__name {
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.5rem;
+    letter-spacing: -0.00625rem;
+    white-space: nowrap;
+    color: var(--color_fg_bold);
+  }
+}

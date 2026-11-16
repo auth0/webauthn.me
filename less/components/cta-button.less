@@ -1,0 +1,54 @@
+@import '../theme/mixins.less';
+
+// Theme-aware icon pair: the light asset shows in light themes, the dark one otherwise.
+.themed-icon--light { display: none; }
+.themed-icon--dark { display: block; }
+.light({
+  .themed-icon--light { display: block; }
+  .themed-icon--dark { display: none; }
+});
+
+// Link button with a trailing arrow (Figma "button"): filled (primary) or outlined.
+.cta-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.75rem 2rem;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  backdrop-filter: blur(40px);
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  letter-spacing: 0.0175rem;
+  text-decoration: none;
+  cursor: pointer;
+  .layout-md({ width: fit-content; font-size: 1rem; line-height: 1.5rem; letter-spacing: 0.02rem; });
+
+  &__arrow {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  &--primary {
+    background: var(--sky);
+    color: #fff;
+    transition: background-color var(--duration-base) ease;
+
+    &:hover,
+    &:focus-visible { background: #3349c4; }
+  }
+
+  &--outline {
+    border-color: var(--color_border_default);
+    background: var(--color_bg_browser_card);
+    color: var(--color_fg_outline_button);
+    transition: border-color var(--duration-base) ease;
+
+    &:hover,
+    &:focus-visible { border-color: var(--color_border_hover); }
+  }
+}

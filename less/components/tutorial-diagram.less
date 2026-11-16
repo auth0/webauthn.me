@@ -1,0 +1,198 @@
+@import '../theme/mixins.less';
+
+// ---- Diagram: authenticator, browser and relying party ----
+// Positions are Figma coordinates inside a fixed-size stage (mobile 272x316, tablet 680x268,
+// desktop 544x560) that is centred in the diagram surface.
+.tutorial-diagram {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  background: var(--color_bg_diagram);
+  .desktop({ width: 34rem; flex-shrink: 0; });
+
+  &__stage {
+    position: relative;
+    flex-shrink: 0;
+    width: 272px;
+    height: 316px;
+    .tablet({ width: 680px; height: 268px; });
+    .desktop({ width: 544px; height: 560px; });
+  }
+
+  &__node {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 11.429px;
+    background: var(--color_bg_diagram_node);
+    color: var(--color_fg_diagram_node, #191919);
+    .tablet({ width: 140px; height: 140px; border-radius: 1rem; });
+    .desktop({
+      width: 168px;
+      height: 168px;
+      .light({ background: rgba(205, 208, 213, 0.5); });
+    });
+
+    &--authenticator { left: 24px; top: 28px; .tablet({ left: 44px; top: 64px; }); .desktop({ left: 56px; top: 64px; }); }
+    &--browser { left: 148px; top: 108px; .tablet({ left: 268px; top: 64px; }); .desktop({ left: 320px; top: 196px; }); }
+    &--relying-party { left: 24px; top: 188px; .tablet({ left: 492px; top: 64px; }); .desktop({ left: 56px; top: 328px; }); }
+  }
+
+  &[data-active='authenticator'] &__node--authenticator,
+  &[data-active='browser'] &__node--browser { background: var(--color_bg_diagram_node_active); .desktop({ .light({ background: var(--color_bg_diagram_node_active); }); }); }
+
+  &__icon {
+    position: absolute;
+    top: 11.43px;
+    left: 11.43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    .tablet({ top: 16px; left: 16px; width: 28px; height: 28px; });
+    .desktop({ width: 32px; height: 32px; });
+  }
+
+  &__label {
+    position: absolute;
+    left: 11.43px;
+    bottom: 11.43px;
+    font-family: var(--font-primary);
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 14.286px;
+    letter-spacing: 0.107px;
+    white-space: nowrap;
+    .tablet({ left: 16px; bottom: 16px; font-size: 0.875rem; line-height: 1.25rem; letter-spacing: 0.009rem; });
+    .desktop({ font-size: 1rem; line-height: 1.5rem; letter-spacing: -0.00625rem; });
+  }
+
+  &__url {
+    position: absolute;
+    left: 11.43px;
+    top: 42.86px;
+    max-width: calc(~'100% - 22px');
+    overflow: hidden;
+    font-family: var(--font-primary);
+    font-size: 8.571px;
+    line-height: 11.429px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: inherit;
+    .tablet({ left: 16px; top: 60px; font-size: 0.75rem; line-height: 1rem; });
+    .desktop({ font-size: 0.875rem; line-height: 1.25rem; letter-spacing: 0.009rem; font-feature-settings: 'zero' 1; });
+  }
+
+  // Shield / tick shown on the active node
+  &__badge {
+    position: absolute;
+    top: 11.43px;
+    right: 11.43px;
+    width: 20px;
+    height: 20px;
+    .tablet({ top: 16px; right: 16px; width: 28px; height: 28px; });
+    .desktop({ width: 32px; height: 32px; });
+
+    &--tick { width: 16px; height: 16px; .tablet({ width: 20px; height: 20px; }); .desktop({ top: 21px; right: 17px; width: 24px; height: 24px; }); }
+  }
+
+  &__countdown {
+    position: absolute;
+    bottom: calc(~'100% + 4px');
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transform: translateX(-50%);
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.5rem;
+    color: var(--seafoam);
+    font-variant-numeric: tabular-nums;
+    .desktop({ bottom: calc(~'100% + 8px'); font-size: 1.5rem; line-height: 2rem; letter-spacing: -0.03125rem; });
+
+    img { width: 16px; height: 16px; .desktop({ width: 24px; height: 24px; }); }
+  }
+
+  &__badge--biometrics { width: 24px; height: 24px; .tablet({ top: 12px; right: 12px; width: 32px; height: 32px; }); .desktop({ top: 12px; right: 16px; width: 40px; height: 40px; }); }
+
+  // Markers on the connectors (desktop frame only)
+  &__dot,
+  &__flow-label,
+  &__segment { display: none; }
+
+  .desktop({
+    &__dot { position: absolute; display: block; width: 12px; height: 12px; }
+    &__dot--first { left: 297px; top: 135px; }
+    &__dot--second { left: 298px; top: 414px; }
+    &__dot--active { left: 333px; top: 414px; }
+
+    &__flow-label {
+      position: absolute;
+      display: block;
+      transform: translateX(-50%);
+      font-family: var(--font-primary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.25rem;
+      letter-spacing: 0.009rem;
+      white-space: nowrap;
+      color: var(--color_fg_muted);
+    }
+    &__flow-label--first { left: 303px; top: 108px; }
+    &__flow-label--second { left: 303px; top: 435px; }
+
+    &__segment {
+      position: absolute;
+      display: block;
+      left: 335.5px;
+      top: 365px;
+      width: 70.5px;
+      height: 57px;
+      background: url('/img/tutorial/line-active-segment.svg') no-repeat 0 0 / 100% 100%;
+      transform: scaleX(-1);
+      pointer-events: none;
+    }
+  });
+
+  // Connectors (Figma vectors)
+  &__line {
+    position: absolute;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    pointer-events: none;
+
+    // mobile
+    &--first { left: 109px; top: 77.25px; width: 90.25px; height: 30.75px; background-image: url('/img/tutorial/line-top-mobile-light.svg'); transform: rotate(180deg); }
+    &--second { left: 108.5px; top: 208px; width: 90.25px; height: 30.75px; background-image: url('/img/tutorial/line-bottom-mobile-light.svg'); transform: scaleX(-1); }
+
+    // tablet
+    .tablet({
+      &--first { left: 184px; top: 134px; width: 180px; height: 2px; background-image: url('/img/tutorial/line-left-tablet-light.svg'); transform: scaleX(-1); }
+      &--second { left: 395px; top: 134px; width: 180px; height: 2px; background-image: url('/img/tutorial/line-right-tablet-light.svg'); transform: scaleX(-1); }
+    });
+
+    // desktop
+    .desktop({
+      &--first { left: 225px; top: 138px; width: 181px; height: 58px; background-image: url('/img/tutorial/line-top-desktop-light.svg'); transform: rotate(180deg); }
+      &--second { left: 225px; top: 364px; width: 181px; height: 57px; background-image: url('/img/tutorial/line-bottom-desktop-light.svg'); transform: scaleX(-1); }
+    });
+  }
+}
+
+// Dark theme connectors. Only the desktop frame has dedicated dark assets; the lighter tablet and
+// mobile connectors are dimmed to the same grey until those frames are designed.
+:is([data-theme='dark'], [data-theme='system-dark']) .tutorial-diagram__line {
+  filter: brightness(0.43);
+}
+
+@media (min-width: 1200px) {
+  :is([data-theme='dark'], [data-theme='system-dark']) .tutorial-diagram__line {
+    filter: none;
+
+    &--first { background-image: url('/img/tutorial/line-top-desktop-dark.svg'); }
+    &--second { background-image: url('/img/tutorial/line-bottom-desktop-dark.svg'); }
+  }
+}

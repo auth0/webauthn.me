@@ -3,7 +3,7 @@
 
 .content-container {
   max-width: 790px;
-  margin: 128px auto;
+  margin: 0 auto 128px;
 
   a {
     transition: border 0.2s ease-in-out;
@@ -11,17 +11,17 @@
     border-bottom: 1px solid transparent;
 
     text-decoration: none;
-    color: @color-blue;
+    color: @color-link;
 
     &:hover {
-      border-bottom-color: @color-blue;
+      border-bottom-color: @color-link;
     }
   }
 }
 
 .banner {
   width: calc(100% + 40px);
-  border: 1px solid #2f3132;
+  border: 1px solid var(--legacy-border);
   border-radius: @border-radius-round;
   margin: 20px -20px 30px;
   padding: 20px;

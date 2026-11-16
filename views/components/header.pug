@@ -1,0 +1,38 @@
+include logo.pug
+include theme-toggle.pug
+
+-
+  var navItems = [
+    { id: 'tutorial', label: 'Tutorial', href: '/' },
+    { id: 'introduction', label: 'Info', href: '/introduction' },
+    { id: 'debugger', label: 'Debugger', href: '/debugger' },
+    { id: 'passkeys', label: 'Passkeys', href: '/passkeys' }
+  ]
+  var currentAttrs = function (item) { return item.id === page ? { 'aria-current': 'page' } : {} }
+
+.site-header
+  .mobile-nav
+    .mobile-nav__bar
+      a.mobile-nav__logo(href='/', aria-label="WebAuthn Playground home")
+        +site-logo('nav')
+      button.mobile-nav__menu-button(type='button', aria-label='Open menu', aria-expanded='false', aria-controls='mobile-navigation', data-mobile-menu-button)
+        span.mobile-nav__burger
+    nav#mobile-navigation.mobile-nav__nav(aria-label='mobile-navigation', data-mobile-menu)
+      ul.mobile-nav__items
+        each item in navItems
+          li.mobile-nav__item
+            a.mobile-nav__link(href=item.href)&attributes(currentAttrs(item))= item.label
+        li.mobile-nav__item.mobile-nav__item--theme
+          span.mobile-nav__theme-label Switch theme
+          +theme-toggle()
+
+  .desktop-nav
+    a.desktop-nav__logo(href='/', aria-label="WebAuthn Playground home")
+      +site-logo('nav')
+    nav.desktop-nav__nav(aria-label='desktop-navigation')
+      ul.desktop-nav__items
+        each item in navItems
+          li.desktop-nav__item
+            a.desktop-nav__link(href=item.href)&attributes(currentAttrs(item))= item.label
+    .desktop-nav__actions
+      +theme-toggle()

@@ -1,44 +1,22 @@
-import Animation from "./animation.js";
-import animations, { timeout } from "./step-5-animations.js";
-import { scrollTo, loadStep, activateStep, onObjectLoad } from "./utils.js";
 import * as webauthn from "./webauthn.js";
+import { TIMEOUT_SECONDS } from "./constants.js";
 import error from "./error.js";
 import * as step6 from "./step-6.js";
-
-let animation;
+import { scrollTo } from "./utils.js";
+import { showStep, startCountdown, stepperCard } from "./stepper.js";
 
 export async function trigger(rawId) {
-  scrollTo(".tutorial-step-5-container");
-  activateStep(5);
+  showStep("login", 2);
+  scrollTo(stepperCard("login"));
+
+  const stopCountdown = startCountdown("login", TIMEOUT_SECONDS);
 
   try {
-    animation.trigger("push-button");
-
-    const credentials = await webauthn.login(rawId, timeout * 1000);
-
-    await animation.trigger("response");
-    await animation.trigger("send-to-relying-party");
-
+    const credentials = await webauthn.login(rawId, TIMEOUT_SECONDS * 1000);
+    stopCountdown();
     step6.trigger(credentials);
   } catch (e) {
+    stopCountdown();
     error(e);
   }
-}
-
-function setupAnimation(object) {
-  const svg = object.contentDocument.firstChild;
-  animation = new Animation(svg);
-
-  // Animation states
-  for (const state of Object.keys(animations)) {
-    animation.addState(state, animations[state]);
-  }
-}
-
-export function init() {
-  const object = document.getElementById("tutorial-step-5-animation-object");
-  onObjectLoad(object, () => {
-    setupAnimation(object);
-    loadStep(5);
-  });
 }

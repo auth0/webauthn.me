@@ -1,0 +1,207 @@
+@import '../theme/mixins.less';
+
+// Solid page colour with no border so the bar blends into the page and the content scrolls
+// cleanly underneath it.
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--color_bg_page);
+}
+
+// ---- Desktop nav ----
+.desktop-nav {
+  display: none;
+
+  .layout-md({
+    display: flex;
+    align-items: center;
+    height: var(--nav-height);
+    max-width: 96rem;
+    margin: 0 auto;
+    padding-inline: var(--page-px);
+  });
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    text-decoration: none;
+  }
+
+  &__nav {
+    flex: 1;
+    padding-left: 2rem;
+    .desktop({ padding-left: 11.3125rem; });
+  }
+
+  &__items {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 2.5rem;
+    align-items: flex-start;
+  }
+
+  &__item { display: flex; margin: 0; }
+
+  // 8px gap + 2px underline are part of the link box (as in Figma), so the text sits above the
+  // bar's center, level with the wordmark
+  &__link {
+    position: relative;
+    padding: 0 0 0.625rem;
+    font-family: var(--font-primary);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    line-height: 1.25rem;
+    letter-spacing: 0.0125rem;
+    color: var(--color_fg_bold);
+    cursor: pointer;
+    text-decoration: none;
+    .desktop({ font-size: var(--text-md); });
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 0.125rem;
+      background: var(--color_fg_bold);
+      opacity: 0;
+    }
+
+    &[aria-current='page']::after,
+    &:hover::after { opacity: 1; }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2rem;
+  }
+}
+
+// ---- Mobile nav ----
+.mobile-nav {
+  .layout-md({ display: none; });
+
+  &__bar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: var(--nav-height);
+    padding-inline: var(--page-px);
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  &__menu-button {
+    padding: 0;
+    border: none;
+    background: none;
+    position: relative;
+    width: 1.5rem;
+    height: 1.5rem;
+    cursor: pointer;
+  }
+
+  &__burger {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 1.5rem;
+    height: 0.125rem;
+    margin-top: -0.0625rem;
+    background: var(--color_fg_bold);
+    border-radius: 0.125rem;
+    transition: all 0.2s ease-in-out;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      width: 1.5rem;
+      height: 0.125rem;
+      background: var(--color_fg_bold);
+      border-radius: 0.125rem;
+      transition: all 0.2s ease-in-out;
+    }
+
+    &::before { transform: translateY(-0.4375rem); }
+    &::after { transform: translateY(0.4375rem); }
+  }
+
+  &__menu-button[aria-expanded='true'] &__burger {
+    background: transparent;
+
+    &::before { transform: rotate(45deg); }
+    &::after { transform: rotate(-45deg); }
+  }
+
+  &__nav { display: none; }
+
+  // Opens as a panel under the bar so the burger stays visible and can close it
+  &__nav--open {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: calc(~'100vh - var(--nav-height)');
+    height: calc(~'100dvh - var(--nav-height)');
+    background: var(--color_bg_page);
+    overflow-y: auto;
+  }
+
+  &__items {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    margin: 0;
+  }
+
+  &__item {
+    display: flex;
+    width: 100%;
+    margin: 0;
+    list-style: none;
+    border-bottom: 0.0625rem solid var(--color_border_default);
+  }
+
+  &__link {
+    width: 100%;
+    padding: 1.5rem var(--page-px);
+    font-size: var(--text-lg);
+    font-weight: 500;
+    line-height: 1.625rem;
+    font-family: var(--font-primary);
+    color: var(--color_fg_bold);
+    cursor: pointer;
+    text-align: left;
+    text-decoration: none;
+  }
+
+  &__item--theme {
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem var(--page-px);
+  }
+
+  &__theme-label {
+    font-size: var(--text-lg);
+    font-weight: 500;
+    line-height: 1.625rem;
+    color: var(--color_fg_bold);
+  }
+}

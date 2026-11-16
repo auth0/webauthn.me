@@ -1,60 +1,52 @@
-@import url('https://fonts.googleapis.com/css?family=Roboto+Mono:300,400');
-
-// Fakt
-
+// Aeonik is the brand font. Aeonik Mono is used for the footer headings and Roboto Mono for code.
+// The "Fallback" face keeps text from jumping while the fonts load.
 @font-face {
-  font-family: 'fakt-web';
-  src: url('/fonts/FaktPro-Thin.woff') format('woff');
-  font-weight: lighter;
+  font-family: 'Aeonik';
   font-style: normal;
-}
-
-@font-face {
-  font-family: 'fakt-web';
-  src: url('/fonts/FaktPro-Blond.woff') format('woff');
-  font-weight: 300;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'fakt-web';
-  src: url('/fonts/FaktPro-Normal.woff') format('woff');
-  font-weight: normal;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'fakt-web';
-  src: url('/fonts/FaktPro-SemiBold.woff') format('woff');
-  font-weight: 500;
-  font-style: normal;
-}
-
-/*@font-face {
-  font-family: 'fakt-web';
-  src: url('https://cdn.auth0.com/styleguide/core/2.0.4/fonts/fakt/FaktPro-Blond.woff2') format('woff2'),
-       url('https://cdn.auth0.com/styleguide/core/2.0.4/fonts/fakt/FaktPro-Blond.woff') format('woff'),
-       url('https://cdn.auth0.com/styleguide/core/2.0.4/fonts/fakt/FaktPro-Blond.ttf') format('truetype');
-  font-weight: 300;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'fakt-web';
-  src: url('https://cdn.auth0.com/styleguide/core/2.0.4/fonts/fakt/FaktPro-Normal.woff2') format('woff2'),
-       url('https://cdn.auth0.com/styleguide/core/2.0.4/fonts/fakt/FaktPro-Normal.woff') format('woff'),
-       url('https://cdn.auth0.com/styleguide/core/2.0.4/fonts/fakt/FaktPro-Normal.ttf') format('truetype');
   font-weight: 400;
-  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/Aeonik-Regular.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'fakt-web';
-  src: url('https://cdn.auth0.com/styleguide/core/2.0.4/fonts/fakt/FaktPro-Medium.woff2') format('woff2'),
-       url('https://cdn.auth0.com/styleguide/core/2.0.4/fonts/fakt/FaktPro-Medium.woff') format('woff'),
-       url('https://cdn.auth0.com/styleguide/core/2.0.4/fonts/fakt/FaktPro-Medium.ttf') format('truetype');
-  font-weight: 500;
+  font-family: 'Aeonik';
   font-style: normal;
-}*/
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/Aeonik-Medium.woff2') format('woff2');
+}
 
+@font-face {
+  font-family: 'Aeonik';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/Aeonik-Bold.woff2') format('woff2');
+}
 
+@font-face {
+  font-family: 'Aeonik Fallback';
+  src: local('Arial');
+  ascent-override: 91.72%;
+  descent-override: 20.71%;
+  line-gap-override: 0%;
+  size-adjust: 101.4%;
+}
+
+@font-face {
+  font-family: 'Roboto Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/RobotoMono-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F,
+    U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Aeonik Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/AeonikMono-Medium.woff2') format('woff2');
+}

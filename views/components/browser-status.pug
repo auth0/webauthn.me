@@ -1,0 +1,38 @@
+//- "Browser Status" section. Hidden on the browser-support page, which is about the same topic.
+include icons.pug
+
+-
+  var browserStatus = {
+    title: 'Browser Status',
+    text: 'Web Authentication is (partially) supported in most modern browsers.',
+    cta: 'Test your browser',
+    href: '/browser-support',
+    browsers: [
+      { name: 'Chrome', icon: '/img/browser-status/chrome.png', id: 'chrome' },
+      { name: 'Firefox', icon: '/img/browser-status/firefox.png', id: 'firefox' },
+      { name: 'Edge', icon: '/img/browser-status/edge.png', id: 'edge' },
+      { name: 'More', id: 'more' }
+    ]
+  }
+
+mixin browser-card(browser)
+  li.browser-status__card
+    span.browser-status__tile
+      if browser.icon
+        span.browser-status__logo
+          img.browser-status__logo-image(class=`browser-status__logo-image--${browser.id}`, src=browser.icon, alt='', width='32', height='32', loading='lazy')
+      else
+        +themed-icon('plus', 'browser-status__plus')
+    span.browser-status__name= browser.name
+
+if page != "browser-support"
+  section.browser-status(aria-labelledby='browser-status-title')
+    .browser-status__inner
+      .browser-status__intro
+        .browser-status__text
+          h2.browser-status__title#browser-status-title= browserStatus.title
+          p.browser-status__description Web Authentication is (partially) supported #[br.browser-status__break] in most modern browsers.
+        +cta-button(browserStatus.cta, browserStatus.href, 'outline')
+      ul.browser-status__cards
+        each browser in browserStatus.browsers
+          +browser-card(browser)

@@ -11,7 +11,7 @@
 }
 
 .output-container {
-  background: #2f3132;
+  background: var(--legacy-border);
   color: @color-white;
 
   & + .output-container {
@@ -50,13 +50,13 @@
 .output-more-container {
   padding: 0;
   background: @color-medium-gray;
-  border-top: 1px solid #000;
+  border-top: 1px solid var(--color_bg_page);
 
   .output-columns {
     > div {
       padding: 50px 34px;
       border: 0;
-      border-right: 1px solid #000;
+      border-right: 1px solid var(--color_bg_page);
 
       &:last-child {
         border-right: 0;
@@ -111,11 +111,11 @@
 }
 
 .output-key {
-  color: #fff;
+  color: @color-white;
 }
 
 .output-value {
-  color: #a0a2a2;
+  color: var(--legacy-gray);
 }
 
 .is-invisible {
