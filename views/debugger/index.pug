@@ -42,13 +42,13 @@ block page
       .debugger-card__header
         h2.debugger-card__title= title
       .debugger-card__body
-        .debugger-banner(role='note')
-          span.debugger-banner__icon(aria-hidden='true')
-          p.debugger-banner__text
+        .notice-banner(role='note')
+          span.notice-banner__icon(aria-hidden='true')
+          p.notice-banner__text
             = text
             if hint
               |  
-              span.debugger-banner__hint(data-authenticator-hint) No built-in authenticator found: connect a security key (for example a YubiKey) first.
+              span.notice-banner__hint(data-authenticator-hint) No built-in authenticator found: connect a security key (for example a YubiKey) first.
         block
 
   section#debugger.debugger
@@ -75,9 +75,9 @@ block page
 
       //- Phones only (portrait): the form is wide, so suggest landscape
       .debugger-hint
-        .debugger-banner(role='note')
-          span.debugger-banner__icon.debugger-banner__icon--rotate(aria-hidden='true')
-          p.debugger-banner__text For a better experience please rotate your device
+        .notice-banner(role='note')
+          span.notice-banner__icon.notice-banner__icon--rotate(aria-hidden='true')
+          p.notice-banner__text For a better experience please rotate your device
 
       #debugger-register
         +debugger-panel('Register new credentials', 'Set your preferential registration settings and check them below in the output', true)

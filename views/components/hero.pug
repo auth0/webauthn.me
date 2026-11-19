@@ -1,16 +1,16 @@
-//- Home page hero. Copy is the WebAuthn.me one; layout/markup mirrors samltool.
-header.page-hero
-  .page-hero__wrapper
-    .page-hero__content
-      .page-hero__hero
-        .page-hero__copy
-          .page-hero__text
-            h1.page-hero__title Web Authentication
-            p.page-hero__description
-              | Web Authentication is a new standard enabling the creation and use of strong, attested, scoped, public key-based credentials by web applications, for the purpose of strongly authenticating users using hardware authenticators.
-          a.page-hero__cta(href='/introduction', data-learn-more) Learn more
-        .page-hero__media
-          picture
-            source(media='(min-width: 1024px)', srcset='/img/auth0-castle.svg')
-            source(media='(min-width: 768px)', srcset='/img/auth0-castle-tablet.svg')
-            img.page-hero__image(src='/img/auth0-castle-mobile.svg', alt='Illustration of a castle representing secure authentication')
+//- Page hero (copy is passed in, layout/markup mirrors samltool). `cta.attrs` are extra attributes for the link.
+mixin page-hero(hero)
+  header.page-hero
+    .page-hero__wrapper
+      .page-hero__content
+        .page-hero__hero
+          .page-hero__copy
+            .page-hero__text
+              h1.page-hero__title= hero.title
+              p.page-hero__description= hero.description
+            a.page-hero__cta(href=hero.cta.href)&attributes(hero.cta.attrs || {})= hero.cta.label
+          .page-hero__media
+            picture
+              source(media='(min-width: 1024px)', srcset='/img/auth0-castle.svg')
+              source(media='(min-width: 768px)', srcset='/img/auth0-castle-tablet.svg')
+              img.page-hero__image(src='/img/auth0-castle-mobile.svg', alt='Illustration of a castle representing secure authentication')

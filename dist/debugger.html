@@ -124,7 +124,7 @@
             <li class="mobile-nav__item"><a class="mobile-nav__link" href="/">Tutorial</a></li>
             <li class="mobile-nav__item"><a class="mobile-nav__link" href="/introduction">Info</a></li>
             <li class="mobile-nav__item"><a class="mobile-nav__link" href="/debugger" aria-current="page">Debugger</a></li>
-            <li class="mobile-nav__item"><a class="mobile-nav__link" href="/passkeys">Passkeys</a></li>
+            <li class="mobile-nav__item"><a class="mobile-nav__link" href="/browser-support">Browser support</a></li>
             <li class="mobile-nav__item mobile-nav__item--theme"><span class="mobile-nav__theme-label">Switch theme</span>
                   <button class="theme-toggle" type="button" role="switch" aria-checked="true" aria-label="Dark theme" data-theme-toggle><span class="theme-toggle__knob"><span class="theme-toggle__icon theme-toggle__icon--sun">
                         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -144,7 +144,7 @@
             <li class="desktop-nav__item"><a class="desktop-nav__link" href="/">Tutorial</a></li>
             <li class="desktop-nav__item"><a class="desktop-nav__link" href="/introduction">Info</a></li>
             <li class="desktop-nav__item"><a class="desktop-nav__link" href="/debugger" aria-current="page">Debugger</a></li>
-            <li class="desktop-nav__item"><a class="desktop-nav__link" href="/passkeys">Passkeys</a></li>
+            <li class="desktop-nav__item"><a class="desktop-nav__link" href="/browser-support">Browser support</a></li>
           </ul>
         </nav>
         <div class="desktop-nav__actions">
@@ -171,8 +171,8 @@
             </ul>
           </nav>
           <div class="debugger-hint">
-            <div class="debugger-banner" role="note"><span class="debugger-banner__icon debugger-banner__icon--rotate" aria-hidden="true"></span>
-              <p class="debugger-banner__text">For a better experience please rotate your device</p>
+            <div class="notice-banner" role="note"><span class="notice-banner__icon notice-banner__icon--rotate" aria-hidden="true"></span>
+              <p class="notice-banner__text">For a better experience please rotate your device</p>
             </div>
           </div>
           <div id="debugger-register">
@@ -181,8 +181,8 @@
                       <h2 class="debugger-card__title">Register new credentials</h2>
                     </div>
                     <div class="debugger-card__body">
-                      <div class="debugger-banner" role="note"><span class="debugger-banner__icon" aria-hidden="true"></span>
-                        <p class="debugger-banner__text">Set your preferential registration settings and check them below in the output <span class="debugger-banner__hint" data-authenticator-hint>No built-in authenticator found: connect a security key (for example a YubiKey) first.</span>
+                      <div class="notice-banner" role="note"><span class="notice-banner__icon" aria-hidden="true"></span>
+                        <p class="notice-banner__text">Set your preferential registration settings and check them below in the output <span class="notice-banner__hint" data-authenticator-hint>No built-in authenticator found: connect a security key (for example a YubiKey) first.</span>
                         </p>
                       </div>
                       <div id="debugger-register-options">
@@ -440,8 +440,8 @@
                       <h2 class="debugger-card__title">Authenticate new credentials</h2>
                     </div>
                     <div class="debugger-card__body">
-                      <div class="debugger-banner" role="note"><span class="debugger-banner__icon" aria-hidden="true"></span>
-                        <p class="debugger-banner__text">Set your preferential authentication settings and check them below in the output <span class="debugger-banner__hint" data-authenticator-hint>No built-in authenticator found: connect a security key (for example a YubiKey) first.</span>
+                      <div class="notice-banner" role="note"><span class="notice-banner__icon" aria-hidden="true"></span>
+                        <p class="notice-banner__text">Set your preferential authentication settings and check them below in the output <span class="notice-banner__hint" data-authenticator-hint>No built-in authenticator found: connect a security key (for example a YubiKey) first.</span>
                         </p>
                       </div>
                       <div id="debugger-authenticate-options">
@@ -579,8 +579,8 @@
                       <h2 class="debugger-card__title">Upload CBOR output</h2>
                     </div>
                     <div class="debugger-card__body">
-                      <div class="debugger-banner" role="note"><span class="debugger-banner__icon" aria-hidden="true"></span>
-                        <p class="debugger-banner__text">Upload the full response of a previous registration to inspect it below in the output
+                      <div class="notice-banner" role="note"><span class="notice-banner__icon" aria-hidden="true"></span>
+                        <p class="notice-banner__text">Upload the full response of a previous registration to inspect it below in the output
                         </p>
                       </div>
                       <div class="debugger-dropzone" data-dropzone>

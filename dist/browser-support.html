@@ -124,7 +124,7 @@
             <li class="mobile-nav__item"><a class="mobile-nav__link" href="/">Tutorial</a></li>
             <li class="mobile-nav__item"><a class="mobile-nav__link" href="/introduction">Info</a></li>
             <li class="mobile-nav__item"><a class="mobile-nav__link" href="/debugger">Debugger</a></li>
-            <li class="mobile-nav__item"><a class="mobile-nav__link" href="/passkeys">Passkeys</a></li>
+            <li class="mobile-nav__item"><a class="mobile-nav__link" href="/browser-support" aria-current="page">Browser support</a></li>
             <li class="mobile-nav__item mobile-nav__item--theme"><span class="mobile-nav__theme-label">Switch theme</span>
                   <button class="theme-toggle" type="button" role="switch" aria-checked="true" aria-label="Dark theme" data-theme-toggle><span class="theme-toggle__knob"><span class="theme-toggle__icon theme-toggle__icon--sun">
                         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -144,7 +144,7 @@
             <li class="desktop-nav__item"><a class="desktop-nav__link" href="/">Tutorial</a></li>
             <li class="desktop-nav__item"><a class="desktop-nav__link" href="/introduction">Info</a></li>
             <li class="desktop-nav__item"><a class="desktop-nav__link" href="/debugger">Debugger</a></li>
-            <li class="desktop-nav__item"><a class="desktop-nav__link" href="/passkeys">Passkeys</a></li>
+            <li class="desktop-nav__item"><a class="desktop-nav__link" href="/browser-support" aria-current="page">Browser support</a></li>
           </ul>
         </nav>
         <div class="desktop-nav__actions">
@@ -160,178 +160,295 @@
       </div>
     </div>
     <main class="site-main" id="main">
-      <div class="legacy-content">
-        <div class="browser-support-container">
-          <h2>Browser support</h2>
-          <p>Browser support for WebAuthn is quickly improving. You can find an overview of both platform and external authenticators on this page.</p>
-          <h3>Does your current browser support WebAuthn?</h3>
-          <div class="banner">
-            <div class="browser-test"> 
-              <div class="roaming" data-credential-support> <img src="/img/roaming.svg" alt="Roaming authenticators">
-                <p>
-                   Roaming authenticators<img class="supported" src="/img/check-circle.svg" alt="Your browser supports roaming authenticators"><img class="not-supported" src="/img/x-circle.svg" alt="Your browser does not support roaming authenticators"></p>
+            <header class="page-hero">
+              <div class="page-hero__wrapper">
+                <div class="page-hero__content">
+                  <div class="page-hero__hero">
+                    <div class="page-hero__copy">
+                      <div class="page-hero__text">
+                        <h1 class="page-hero__title">Browser support</h1>
+                        <p class="page-hero__description">Browser support for WebAuthn is quickly improving. You can find an overview of both platform and external authenticators on this page.</p>
+                      </div><a class="page-hero__cta" href="/">Try passkeys now</a>
+                    </div>
+                    <div class="page-hero__media">
+                      <picture>
+                        <source media="(min-width: 1024px)" srcset="/img/auth0-castle.svg">
+                        <source media="(min-width: 768px)" srcset="/img/auth0-castle-tablet.svg"><img class="page-hero__image" src="/img/auth0-castle-mobile.svg" alt="Illustration of a castle representing secure authentication">
+                      </picture>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="platform" data-platform-authenticator-support><img src="/img/platform.svg" alt="platform authenticators">
-                <p>
-                   Platform authenticators<img class="supported" src="/img/check-circle.svg" alt="Your browser supports platform authenticators"><img class="not-supported" src="/img/x-circle.svg" alt="Your browser does not support platform authenticators"></p>
-              </div>
-            </div>
-            <div class="browser">You are currently using <strong data-browser-name></strong> with version <strong data-browser-version></strong></div>
+            </header>
+      <div class="bs">
+        <section class="bs-section bs-section--first">
+          <h2 class="bs-section__title">Does your current browser support WebAuthn?</h2>
+          <div class="support-cards">
+                  <div class="support-card" data-support-card="roaming">
+                    <div class="support-card__who"><img class="support-card__icon" src="/img/browser-support/icon-roaming.svg" alt="" width="40" height="40">
+                      <p class="support-card__name">Roaming authenticators</p>
+                    </div><span class="status status--na" data-support-status><span class="status__dot" aria-hidden="true"></span>Checking…</span>
+                  </div>
+                  <div class="support-card" data-support-card="platform">
+                    <div class="support-card__who"><img class="support-card__icon" src="/img/browser-support/icon-platform.svg" alt="" width="40" height="40">
+                      <p class="support-card__name">Platform authenticators</p>
+                    </div><span class="status status--na" data-support-status><span class="status__dot" aria-hidden="true"></span>Checking…</span>
+                  </div>
           </div>
-          <h3>Platform Authenticators</h3>
-          <p>Platform authenticators are built into your devices like computers and smartphone. They can often be unlocked using biometrics, a finger print with Touch ID, or your face with Windows Hello or Face ID.</p>
-          <div class="table">
-            <div class="table-scroll-wrap">
-              <table>
-                <thead>
-                  <th></th>
-                  <th>Android 7+</th>
-                  <th>iOS 14.5+</th>
-                  <th>
-                     Windows 10 <span class="small">(with Windows Hello)</span></th>
-                  <th>macOS Catalina</th>
-                  <th>macOS Big Sur</th>
-                  <th>Desktop Linux</th>
-                </thead>
-                <tbody> 
-                  <tr> 
-                    <td>Chrome</td>
-                    <td class="y">Yes</td>
-                    <td class="y">Yes</td>
-                    <td class="y">Yes</td>
-                    <td class="y">Yes</td>
-                    <td class="y">Yes</td>
-                    <td>-</td>
-                  </tr>
-                  <tr>
-                    <td>Safari</td>
-                    <td>N/A</td>
-                    <td class="y">Yes</td>
-                    <td>N/A</td>
-                    <td>No</td>
-                    <td class="y">Yes</td>
-                    <td>N/A</td>
-                  </tr>
-                  <tr>
-                    <td>Firefox</td>
-                    <td>No</td>
-                    <td class="y">Yes</td>
-                    <td class="y">Yes</td>
-                    <td>No</td>
-                    <td>No</td>
-                    <td>-</td>
-                  </tr>
-                  <tr>
-                    <td>Brave</td>
-                    <td>No</td>
-                    <td class="y">Yes</td>
-                    <td class="y">Yes</td>
-                    <td class="y">Yes</td>
-                    <td class="y">Yes</td>
-                    <td>-</td>
-                  </tr>
-                  <tr>
-                    <td>Edge</td>
-                    <td>No</td>
-                    <td class="y">Yes</td>
-                    <td class="y">Yes</td>
-                    <td class="y">Yes</td>
-                    <td class="y">Yes</td>
-                    <td>-</td>
-                  </tr>
-                  <tr>
-                    <td>Internet Explorer</td>
-                    <td>N/A</td>
-                    <td>N/A</td>
-                    <td>No</td>
-                    <td>N/A</td>
-                    <td>N/A</td>
-                    <td>N/A</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+          <div class="notice-banner" role="note"><span class="notice-banner__icon" aria-hidden="true"></span>
+            <p class="notice-banner__text">You are currently using <strong data-browser-name>your browser</strong> with version <strong data-browser-version>-</strong></p>
           </div>
-          <h3>Roaming Authenticators</h3>
-          <p>Roaming Authenticators are separate hardware authenticators, that can be connected to your device in a number of ways. The most common ones connect through USB, Bluetooth or NFC. These are most commonly security keys like Yubikeys or Titan Keys.</p>
-          <div class="table">
-            <div class="table-scroll-wrap">
-              <table>
-                <thead>
-                  <th></th>
-                  <th>Android 7+</th>
-                  <th>iOS 14.5+</th>
-                  <th>Windows 10</th>
-                  <th>macOS Catalina </th>
-                  <th>macOS Big Sur</th>
-                  <th>Desktop Linux</th>
-                </thead>
-                <tbody> 
-                  <tr> 
-                    <td>Chrome</td>
-                    <td class="y">Yes</td>
-                    <td class="y">Yes</td>
-                    <td class="y">Yes</td>
-                    <td class="y">Yes</td>
-                    <td class="y">Yes</td>
-                    <td class="y">Yes</td>
-                  </tr>
-                  <tr>
-                    <td>Safari</td>
-                    <td>N/A</td>
-                    <td class="y">Yes</td>
-                    <td>N/A</td>
-                    <td class="y">Yes</td>
-                    <td class="y">Yes</td>
-                    <td>N/A</td>
-                  </tr>
-                  <tr>
-                    <td>Firefox</td>
-                    <td>No</td>
-                    <td class="y">Yes</td>
-                    <td class="y">Yes</td>
-                    <td class="y">Yes</td>
-                    <td class="y">Yes</td>
-                    <td class="y">Yes</td>
-                  </tr>
-                  <tr>
-                    <td>Brave</td>
-                    <td>No</td>
-                    <td class="y">Yes</td>
-                    <td class="y">Yes</td>
-                    <td class="y">Yes</td>
-                    <td class="y">Yes</td>
-                    <td class="y">Yes</td>
-                  </tr>
-                  <tr>
-                    <td>Edge</td>
-                    <td>No</td>
-                    <td>No</td>
-                    <td class="y">Yes</td>
-                    <td class="y">Yes</td>
-                    <td class="y">Yes</td>
-                    <td class="y">Yes</td>
-                  </tr>
-                  <tr>
-                    <td>Internet Explorer</td>
-                    <td>N/A</td>
-                    <td>N/A</td>
-                    <td>No</td>
-                    <td>N/A</td>
-                    <td>N/A</td>
-                    <td>N/A</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <h3>Read more</h3>
-          <ul>
-            <li><a href="https://fidoalliance.org/fido2/fido2-web-authentication-webauthn/">Fido Aliance</a></li>
-            <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Authentication_API#authenticatorresponse">Mozilla Developer Network</a></li>
-            <li><a href="https://caniuse.com/?search=webauthn">Caniuse</a></li>
+        </section>
+              <section class="bs-section">
+                <div class="bs-section__row">
+                  <h2 class="bs-section__title">Platform authenticators</h2>
+                  <p class="bs-section__text">Platform authenticators are built into your devices like computers and smartphone. They can often be unlocked using biometrics, a finger print with Touch ID, or your face with Windows Hello or Face ID.</p>
+                </div>
+                      <div class="support-table">
+                        <div class="support-table__scroll" role="region" aria-label="Platform authenticators support by browser and operating system" tabindex="0">
+                          <table class="support-table__table">
+                            <thead>
+                              <tr>
+                                <th scope="col">Browser</th>
+                                <th scope="col">Android 7+
+                                </th>
+                                <th scope="col">iOS 14.5+
+                                </th>
+                                <th scope="col">Windows 10<span class="support-table__note">(with Windows Hello)</span>
+                                </th>
+                                <th scope="col">macOS Catalina
+                                </th>
+                                <th scope="col">macOS Big Sur
+                                </th>
+                                <th scope="col">Desktop Linux
+                                </th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <th scope="row">Chrome</th>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--na"><span class="status__dot" aria-hidden="true"></span>N/A</span>
+                                </td>
+                              </tr>
+                              <tr>
+                                <th scope="row">Safari</th>
+                                <td><span class="status status--na"><span class="status__dot" aria-hidden="true"></span>N/A</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--na"><span class="status__dot" aria-hidden="true"></span>N/A</span>
+                                </td>
+                                <td><span class="status status--no"><span class="status__dot" aria-hidden="true"></span>No</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--na"><span class="status__dot" aria-hidden="true"></span>N/A</span>
+                                </td>
+                              </tr>
+                              <tr>
+                                <th scope="row">Firefox</th>
+                                <td><span class="status status--no"><span class="status__dot" aria-hidden="true"></span>No</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--no"><span class="status__dot" aria-hidden="true"></span>No</span>
+                                </td>
+                                <td><span class="status status--no"><span class="status__dot" aria-hidden="true"></span>No</span>
+                                </td>
+                                <td><span class="status status--na"><span class="status__dot" aria-hidden="true"></span>N/A</span>
+                                </td>
+                              </tr>
+                              <tr>
+                                <th scope="row">Brave</th>
+                                <td><span class="status status--no"><span class="status__dot" aria-hidden="true"></span>No</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--na"><span class="status__dot" aria-hidden="true"></span>N/A</span>
+                                </td>
+                              </tr>
+                              <tr>
+                                <th scope="row">Edge</th>
+                                <td><span class="status status--no"><span class="status__dot" aria-hidden="true"></span>No</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--na"><span class="status__dot" aria-hidden="true"></span>N/A</span>
+                                </td>
+                              </tr>
+                              <tr>
+                                <th scope="row">Internet Explorer</th>
+                                <td><span class="status status--na"><span class="status__dot" aria-hidden="true"></span>N/A</span>
+                                </td>
+                                <td><span class="status status--na"><span class="status__dot" aria-hidden="true"></span>N/A</span>
+                                </td>
+                                <td><span class="status status--no"><span class="status__dot" aria-hidden="true"></span>No</span>
+                                </td>
+                                <td><span class="status status--na"><span class="status__dot" aria-hidden="true"></span>N/A</span>
+                                </td>
+                                <td><span class="status status--na"><span class="status__dot" aria-hidden="true"></span>N/A</span>
+                                </td>
+                                <td><span class="status status--na"><span class="status__dot" aria-hidden="true"></span>N/A</span>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+              </section>
+              <section class="bs-section">
+                <div class="bs-section__row">
+                  <h2 class="bs-section__title">Roaming authenticators</h2>
+                  <p class="bs-section__text">Roaming authenticators are separate hardware authenticators, that can be connected to your device in a number of ways. The most common ones connect through USB, Bluetooth or NFC. These are most commonly security keys like Yubikeys or Titan Keys.</p>
+                </div>
+                      <div class="support-table">
+                        <div class="support-table__scroll" role="region" aria-label="Roaming authenticators support by browser and operating system" tabindex="0">
+                          <table class="support-table__table">
+                            <thead>
+                              <tr>
+                                <th scope="col">Browser</th>
+                                <th scope="col">Android 7+
+                                </th>
+                                <th scope="col">iOS 14.5+
+                                </th>
+                                <th scope="col">Windows 10<span class="support-table__note">(with Windows Hello)</span>
+                                </th>
+                                <th scope="col">macOS Catalina
+                                </th>
+                                <th scope="col">macOS Big Sur
+                                </th>
+                                <th scope="col">Desktop Linux
+                                </th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <th scope="row">Chrome</th>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                              </tr>
+                              <tr>
+                                <th scope="row">Safari</th>
+                                <td><span class="status status--na"><span class="status__dot" aria-hidden="true"></span>N/A</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--na"><span class="status__dot" aria-hidden="true"></span>N/A</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--na"><span class="status__dot" aria-hidden="true"></span>N/A</span>
+                                </td>
+                              </tr>
+                              <tr>
+                                <th scope="row">Firefox</th>
+                                <td><span class="status status--no"><span class="status__dot" aria-hidden="true"></span>No</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                              </tr>
+                              <tr>
+                                <th scope="row">Brave</th>
+                                <td><span class="status status--no"><span class="status__dot" aria-hidden="true"></span>No</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                              </tr>
+                              <tr>
+                                <th scope="row">Edge</th>
+                                <td><span class="status status--no"><span class="status__dot" aria-hidden="true"></span>No</span>
+                                </td>
+                                <td><span class="status status--no"><span class="status__dot" aria-hidden="true"></span>No</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                                <td><span class="status status--yes"><span class="status__dot" aria-hidden="true"></span>Yes</span>
+                                </td>
+                              </tr>
+                              <tr>
+                                <th scope="row">Internet Explorer</th>
+                                <td><span class="status status--na"><span class="status__dot" aria-hidden="true"></span>N/A</span>
+                                </td>
+                                <td><span class="status status--na"><span class="status__dot" aria-hidden="true"></span>N/A</span>
+                                </td>
+                                <td><span class="status status--no"><span class="status__dot" aria-hidden="true"></span>No</span>
+                                </td>
+                                <td><span class="status status--na"><span class="status__dot" aria-hidden="true"></span>N/A</span>
+                                </td>
+                                <td><span class="status status--na"><span class="status__dot" aria-hidden="true"></span>N/A</span>
+                                </td>
+                                <td><span class="status status--na"><span class="status__dot" aria-hidden="true"></span>N/A</span>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+              </section>
+        <section class="bs-section">
+          <h2 class="bs-section__title">Read more</h2>
+          <ul class="read-more">
+            <li class="read-more__item"><a class="read-more__link" href="https://fidoalliance.org/fido2/fido2-web-authentication-webauthn/" target="_blank" rel="noopener noreferrer"><span class="read-more__badge" aria-hidden="true">FA</span><span class="read-more__label">Fido Aliance</span></a></li>
+            <li class="read-more__item"><a class="read-more__link" href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Authentication_API#authenticatorresponse" target="_blank" rel="noopener noreferrer"><span class="read-more__badge" aria-hidden="true">MDN</span><span class="read-more__label">Mozilla Developer Network</span></a></li>
+            <li class="read-more__item"><a class="read-more__link" href="https://caniuse.com/?search=webauthn" target="_blank" rel="noopener noreferrer"><span class="read-more__badge" aria-hidden="true">CIU</span><span class="read-more__label">Can I Use</span></a></li>
           </ul>
-        </div>
+        </section>
       </div>
       <div class="try-auth0">
         <div class="try-auth0__wrapper">
@@ -405,6 +522,6 @@
       </div>
     </footer>
     <script src="/js/site.js"></script>
-    <script src="js/browserSupport.js"></script>
+    <script src="/js/browserSupport.js"></script>
   </body>
 </html>

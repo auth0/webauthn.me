@@ -11,6 +11,7 @@ block variables
 
 block hero
   include ../components/hero.pug
+  +page-hero({ title: 'Web Authentication', description: 'Web Authentication is a new standard enabling the creation and use of strong, attested, scoped, public key-based credentials by web applications, for the purpose of strongly authenticating users using hardware authenticators.', cta: { label: 'Learn more', href: '/introduction', attrs: { 'data-learn-more': '' } } })
 
 block sections
   include ../components/tutorial-register.pug
