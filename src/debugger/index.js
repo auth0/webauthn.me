@@ -1,5 +1,6 @@
 import { setupDebugger } from "./debugger";
 import { tabs } from "../util/tabs";
+import { initTabMenu } from "./tab-menu";
 
 if (
   !navigator.credentials ||
@@ -11,4 +12,5 @@ if (
 }
 
 tabs();
+initTabMenu();
 setupDebugger();

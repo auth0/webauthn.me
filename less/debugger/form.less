@@ -1,215 +1,277 @@
-.input-mixin {
-  // height: 25px;
-  padding: 4px 10px;
-  margin: 0;
-  border: none;
-  border-radius: 6px;
-  outline: @color-blue;
-  font-size: 13px;
-  height: 1.8;
-  color: @color-white;
-  font-family: "fakt-web", "Helvetica Neue", Helvetica, Arial, sans-serif;
-}
-
+// Form controls: inputs, buttons, selects and checkboxes (Figma "oP Input / Button / Select").
 .form-row {
+  --indent: 0px;
   position: relative;
   display: flex;
-  flex-flow: row;
-  width: 100%;
-  min-height: 24px;
-  max-width: 610px;
-  margin: 10px 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-height: 1.25rem;
+  margin: 0;
+
+  .tablet({
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  });
+
+  // Controls sit under the label on phones and in a column on the right from tablet up. They shrink
+  // before the row would need to scroll.
+  > .input,
+  > .button,
+  > .select-container,
+  > .transports {
+    width: 100%;
+    .tablet({ width: auto; flex: 0 1 22.125rem; min-width: 10rem; });
+  }
 }
 
 .label {
-  margin-right: 5px;
+  margin: 0;
+  color: inherit;
+  white-space: nowrap;
+}
+
+// Rows whose control is turned off read as disabled too
+.form-row:has(.input:disabled, .button:disabled, select:disabled) > .label,
+.form-row:has(> .select-container select:disabled) .checkbox {
+  color: var(--color_fg_field_disabled);
 }
 
 .input {
-  .input-mixin();
-  width: 100%;
-  background: @color-light-gray;
+  min-width: 0;
+  height: auto;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--color_border_field);
+  border-radius: 0.375rem;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  letter-spacing: inherit;
+  color: var(--color_fg_bold);
+
+  &:focus-visible { outline: 2px solid var(--color_border_focus); outline-offset: 2px; }
 
   &:disabled {
-    opacity: 0.5;
+    border-color: transparent;
+    background: var(--color_bg_field_disabled);
+    color: var(--color_fg_field_disabled);
     cursor: not-allowed;
   }
 }
 
 .button {
-  .input-mixin();
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--sky);
+  border-radius: 0.375rem;
+  background: transparent;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  letter-spacing: 0.009rem;
+  color: var(--color_fg_bold);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) ease;
 
-  background: @color-blue;
-  color: @color-on-accent;
-
-  & + .button {
-    margin-left: 10px;
-  }
-
-  &.button-big {
-    width: auto;
-    height: 55px;
-    background: transparent;
-    border-radius: 0;
-    border: 1px solid @color-light-gray;
-    font-size: 14px;
-    color: @color-white;
-    text-transform: uppercase;
-  }
-
-  &.button-full {
-    display: block;
-    width: 100%;
-    height: 80px;
-    background-color: @color-pink;
-    border-radius: 0;
-    font-size: 14px;
-    text-transform: uppercase;
-
-    &:active {
-      background: darken(@color-pink, 10%);
-    }
-  }
-
-  &.button-large {
-    display: block;
-    height: 64px;
-    background-color: @color-pink;
-    border-radius: 3px;
-    font-size: 14px;
-    text-transform: uppercase;
-
-    &:active {
-      background: darken(@color-pink, 10%);
-    }
-
-    &.button-clear {
-      background: none;
-      color: @color-link;
-
-      &:active {
-        background: darken(@color-blue, 10%);
-      }
-    }
-  }
-
-  &.button-wide {
-    display: block;
-    width: 100%;
-    background-color: @color-pink;
-    border-radius: 0;
-    font-size: 14px;
-    text-transform: uppercase;
-
-    &:active {
-      background: darken(@color-pink, 10%);
-    }
-  }
+  &:hover:not(:disabled) { background: rgba(63, 89, 228, 0.16); }
+  &:focus-visible { outline: 2px solid var(--color_border_focus); outline-offset: 2px; }
 
   &:disabled {
-    background: lighten(@color-blue, 10%);
+    border-color: var(--color_border_default);
+    background: var(--color_bg_field_disabled);
+    color: var(--color_fg_field_disabled);
     cursor: not-allowed;
   }
 
-  &:active {
-    background: darken(@color-blue, 10%);
+  // Download buttons in the output
+  &.button-big {
+    width: auto;
+    padding: 0.5rem 1rem;
+    border-color: var(--color_border_default);
+    text-transform: none;
+  }
+
+  // Confirm button in the paste dialog
+  &.button-wide {
+    width: 100%;
+    margin-top: 1rem;
+    padding: 0.75rem 2rem;
+    border-color: var(--sky);
+    background: var(--sky);
+    color: #fff;
+
+    &:hover:not(:disabled) { background: #3349c4; }
   }
 }
 
+// ---- Checkboxes: the real input stays focusable, a box is drawn after it ----
 .checkbox-container {
   position: relative;
-  display: inline-block;
-  padding-left: 25px;
-  margin-right: 10px;
-  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.25rem;
+  margin: 0 0.625rem 0 0;
+  padding-left: 1.6875rem;
 
-  input[type="checkbox"] {
+  input[type='checkbox'] {
     position: absolute;
-    top: 0;
+    top: 50%;
     left: 0;
-    visibility: hidden;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: 0;
+    transform: translateY(-50%);
+    opacity: 0;
+    cursor: pointer;
 
     &:checked + .checkbox {
-      &::after {
-        opacity: 1;
+      &::before {
+        border-color: var(--sky);
+        background: var(--sky);
       }
+      &::after { opacity: 1; }
+    }
+
+    &:focus-visible + .checkbox::before {
+      outline: 2px solid var(--color_border_focus);
+      outline-offset: 2px;
     }
 
     &:disabled {
-      &::before {
-        background: lighten(#494848, 70%);
+      cursor: not-allowed;
+
+      + .checkbox {
+        color: var(--color_fg_field_disabled);
+        cursor: not-allowed;
+        &::before { border-color: var(--color_border_default); }
       }
 
-      & + .checkbox {
-        opacity: 0.5;
+      // A box that is ticked but locked reads as neutral grey rather than blue
+      &:checked + .checkbox::before {
+        border-color: var(--color_bg_check);
+        background: var(--color_bg_check);
       }
     }
+  }
+
+  // The box hangs in the left margin, so the label lines up with the rest of the code
+  &.position-outside {
+    position: absolute;
+    top: 0.0625rem;
+    left: ~'calc(var(--indent) - 1.6875rem)';
+    margin: 0;
   }
 }
 
 .checkbox {
   display: inline-block;
+  white-space: nowrap;
+  cursor: pointer;
 
   &::before {
-    content: "";
+    content: '';
     position: absolute;
-    top: 2px;
+    top: 50%;
     left: 0;
-    display: block;
-    width: 16px;
-    height: 16px;
+    width: 1.125rem;
+    height: 1.125rem;
+    box-sizing: border-box;
+    transform: translateY(-50%);
+    border: 1px solid var(--color_border_field);
+    border-radius: 0.125rem;
     background: transparent;
-    border-radius: 2px;
-    border: 1px solid @color-light-gray;
   }
 
   &::after {
-    content: "";
-    transition: opacity 0.2s ease-in-out;
+    content: '';
     position: absolute;
-    top: 2px;
-    left: 0;
-    display: block;
-    width: 16px;
-    height: 16px;
+    top: 50%;
+    left: 0.125rem;
+    width: 0.875rem;
+    height: 0.875rem;
+    transform: translateY(-50%);
+    background: #fff;
+    mask: url('/img/debugger/check.svg') center / contain no-repeat;
+    -webkit-mask: url('/img/debugger/check.svg') center / contain no-repeat;
     opacity: 0;
-    background: @color-field-bg
-      url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIHdpZHRoPSIxMXB4IiBoZWlnaHQ9IjlweCIgdmlld0JveD0iMCAwIDExIDkiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+ICAgICAgICA8dGl0bGU+UGF0aCAyPC90aXRsZT4gICAgPGRlc2M+Q3JlYXRlZCB3aXRoIFNrZXRjaC48L2Rlc2M+ICAgIDxnIGlkPSJQYWdlLTEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPiAgICAgICAgPHBvbHlsaW5lIGlkPSJQYXRoLTIiIHN0cm9rZT0iIzI0MjYyNyIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsLXJ1bGU9Im5vbnplcm8iIHBvaW50cz0iMSAzLjg4ODk5Nzg5IDQuMDc5OTIyMyA3IDEwIDEiPjwvcG9seWxpbmU+ICAgIDwvZz48L3N2Zz4=)
-      center center no-repeat;
-    border-radius: 2px;
-    overflow: hidden;
-    border: 1px solid @color-light-gray;
+    transition: opacity var(--duration-fast) ease;
   }
 }
 
+// transports: [ USB NFC BLE INTERNAL ]
+.transports {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5625rem;
+  padding-block: 0.125rem;
+  white-space: nowrap;
+
+  .checkbox-container { margin: 0; }
+}
+
+// ---- Selects ----
 .select-container {
-  .input-mixin();
-  display: inline-block;
-  width: 300px;
-  min-width: 115px;
-  background: @color-field-bg
-    url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIHdpZHRoPSIxMnB4IiBoZWlnaHQ9IjhweCIgdmlld0JveD0iMCAwIDEyIDgiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+ICAgICAgICA8dGl0bGU+TGluZSAyPC90aXRsZT4gICAgPGRlc2M+Q3JlYXRlZCB3aXRoIFNrZXRjaC48L2Rlc2M+ICAgIDxnIGlkPSJQYWdlLTEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIHN0cm9rZS1saW5lY2FwPSJzcXVhcmUiPiAgICAgICAgPHBhdGggZD0iTTIsMiBMNiw2IiBpZD0iTGluZS0yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMiIgZmlsbC1ydWxlPSJub256ZXJvIj48L3BhdGg+ICAgICAgICA8cGF0aCBkPSJNNiwyIEwxMCw2IiBpZD0iTGluZS0yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMiIgZmlsbC1ydWxlPSJub256ZXJvIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4LjAwMDAwMCwgNC4wMDAwMDApIHNjYWxlKC0xLCAxKSB0cmFuc2xhdGUoLTguMDAwMDAwLCAtNC4wMDAwMDApICI+PC9wYXRoPiAgICA8L2c+PC9zdmc+)
-    280px center no-repeat;
-  border-radius: 12px;
-  color: @color-field-text;
-  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--color_border_field);
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--color_fg_default);
+
+  &::after {
+    content: '';
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    background: currentColor;
+    mask: url('/img/debugger/caret-down.svg') center / contain no-repeat;
+    -webkit-mask: url('/img/debugger/caret-down.svg') center / contain no-repeat;
+    pointer-events: none;
+  }
+
+  &:focus-within { outline: 2px solid var(--color_border_focus); outline-offset: 2px; }
+
+  &:has(select:disabled) {
+    border-color: transparent;
+    background: var(--color_bg_field_disabled);
+    color: var(--color_fg_field_disabled);
+  }
 
   .select {
-    padding: 2px 0 0;
-    width: 130%;
-    min-width: 150px;
-    border: none;
-    box-shadow: none;
-    background-color: transparent;
-    background-image: none;
-    color: @color-field-text;
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-family: var(--font-primary);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.009rem;
+    color: inherit;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    outline: none;
     -webkit-appearance: none;
     -moz-appearance: none;
     appearance: none;
-    outline: none;
 
-    &:disabled {
-      cursor: not-allowed;
+    &:disabled { cursor: not-allowed; }
+
+    option {
+      background: var(--color_bg_page);
+      color: var(--color_fg_bold);
     }
   }
 }

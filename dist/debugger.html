@@ -160,455 +160,488 @@
       </div>
     </div>
     <main class="site-main" id="main">
-      <div class="legacy-content">
-        <div class="content-container"></div>
-        <section id="debugger">
-          <ul class="tabs" data-tabs="debugger">
-            <li class="tab"><a class="active" href="#" data-tab="#debugger-register">Register</a></li>
-            <li class="tab"><a href="#" data-tab="#debugger-authenticate">Authenticate</a></li>
-            <li class="tab hide-mobile"><a href="#" data-tab="#debugger-upload">Upload CBOR output</a></li>
-          </ul>
-          <div>
-            <div id="debugger-register">
-              <div class="container">
-                <div class="debugger-header">
-                  <div class="debugger-header-title">
-                    <h2>Register New Credentials</h2>
-                    <p>Set your preferential registration settings and check them below in the output</p>
-                  </div>
-                  <div class="debugger-header-key" id="debugger-auth-available-indicator"><img src="/img/yubikey.svg" alt="Yubi key"></div>
-                </div>
-                <div id="debugger-register-options">
-                  <div id="debugger-code-create">
-                    <div class="editor">
-                      <div class="editor-label">navigator.credentials.create({</div>
-                      <div class="editor-label indent-1">publicKey: {</div>
-                      <div class="editor-label indent-2">rp: {
-                        <div class="form-row indent-1"><span class="checkbox-container position-outside">
-                            <input id="d-c-rp-id-cbox" type="checkbox">
-                            <label class="checkbox" for="d-c-rp-id-cbox"></label></span>
-                          <label class="label" id="d-c-rp-id-line" for="d-c-rp-id">id: </label>
-                          <input class="input" id="d-c-rp-id" type="text" value="localhost">
-                        </div>
-                        <div class="form-row indent-1">
-                          <label class="label" id="d-c-rp-name-line" for="d-c-rp-name">name: </label>
-                          <input class="input" id="d-c-rp-name" type="text" value="test">
-                        </div>
+      <section class="debugger" id="debugger">
+        <div class="debugger__inner">
+          <nav class="debugger-nav" aria-label="Debugger modes" data-tab-menu>
+            <button class="debugger-nav__toggle" type="button" aria-expanded="false" aria-controls="debugger-tabs-list" data-tab-menu-toggle><span class="debugger-tabs__icon debugger-tabs__icon--register" aria-hidden="true" data-tab-menu-icon></span><span class="debugger-nav__label" data-tab-menu-label>Register new credentials</span><span class="debugger-nav__chevron" aria-hidden="true"></span></button>
+            <ul class="tabs debugger-tabs" id="debugger-tabs-list" data-tabs="debugger">
+              <li class="tab"><a class="active" href="#" data-tab="#debugger-register"><span class="debugger-tabs__icon debugger-tabs__icon--register" aria-hidden="true"></span><span class="debugger-tabs__label">Register new credentials</span></a></li>
+              <li class="tab"><a href="#" data-tab="#debugger-authenticate"><span class="debugger-tabs__icon debugger-tabs__icon--authenticate" aria-hidden="true"></span><span class="debugger-tabs__label">Authenticate new credentials</span></a></li>
+              <li class="tab"><a href="#" data-tab="#debugger-upload"><span class="debugger-tabs__icon debugger-tabs__icon--upload" aria-hidden="true"></span><span class="debugger-tabs__label">Upload CBOR output</span></a></li>
+            </ul>
+          </nav>
+          <div class="debugger-hint">
+            <div class="debugger-banner" role="note"><span class="debugger-banner__icon debugger-banner__icon--rotate" aria-hidden="true"></span>
+              <p class="debugger-banner__text">For a better experience please rotate your device</p>
+            </div>
+          </div>
+          <div id="debugger-register">
+                  <div class="debugger-card">
+                    <div class="debugger-card__header">
+                      <h2 class="debugger-card__title">Register new credentials</h2>
+                    </div>
+                    <div class="debugger-card__body">
+                      <div class="debugger-banner" role="note"><span class="debugger-banner__icon" aria-hidden="true"></span>
+                        <p class="debugger-banner__text">Set your preferential registration settings and check them below in the output <span class="debugger-banner__hint" data-authenticator-hint>No built-in authenticator found: connect a security key (for example a YubiKey) first.</span>
+                        </p>
                       </div>
-                      <div class="editor-label indent-2">}</div>
-                      <div class="editor-label indent-2">user: {
-                        <div class="form-row indent-1">
-                          <label class="label" id="d-c-user-id-line" for="d-c-regen-uid">id: </label>
-                          <button class="button" id="d-c-regen-uid">Regenerate (binary, random)</button>
-                        </div>
-                        <div class="form-row indent-1">
-                          <label class="label" id="d-c-user-name-line" for="d-c-user-name">name: </label>
-                          <input class="input" id="d-c-user-name" type="text" value="test">
-                        </div>
-                        <div class="form-row indent-1">
-                          <label class="label" id="d-c-user-dp-line" for="d-c-user-dpname">displayName: </label>
-                          <input class="input" id="d-c-user-dpname" type="text" value="Test User">
-                        </div>
-                      </div>
-                      <div class="editor-label indent-2">}</div>
-                      <div class="form-row indent-2"> 
-                        <label class="label" id="d-c-challenge-line" for="d-c-regen-challenge">challenge:</label>
-                        <button class="button" id="d-c-regen-challenge">Regenerate (binary, random)  </button>
-                      </div>
-                      <div class="editor-dynamic indent-1">
-                        <button class="editor-dynamic-add" id="d-c-add-pubkey-params">+</button>
-                        <div class="editor-label indent-1">pubKeyCredParams: [</div>
-                        <div class="editor-dynamic-item"> 
-                          <div class="editor-label indent-2">{</div>
-                          <div class="editor-label indent-3">type: 'public-key',</div>
-                          <div class="form-row indent-3">
-                            <label class="label" id="d-c-pubkey-alg-line" for="d-c-pubkey-alg-select">alg:</label>
-                            <div class="select-container">
-                              <select class="select" id="d-c-pubkey-alg-select">
-                                <option value="rs256" selected>RS256 (RSASSA + SHA-256)</option>
-                                <option value="es256">ES256 (ECDSA P-256 + SHA-256)</option>
-                                <option value="es384">ES384 (ECDSA P-384 + SHA-384)</option>
-                                <option value="es512">ES512 (ECDSA P-521 + SHA-512)</option>
-                                <option value="edDSA">EdDSA (Ed25519)</option>
-                              </select>
+                      <div id="debugger-register-options">
+                        <div id="debugger-code-create">
+                          <div class="editor">
+                            <div class="editor-section">
+                              <div class="editor-label">navigator.credentials.create({</div>
+                              <div class="editor-label indent-1">publicKey: {</div>
+                              <div class="editor-label indent-2">rp: {
+                                <div class="form-row indent-1"><span class="checkbox-container position-outside">
+                                    <input id="d-c-rp-id-cbox" type="checkbox">
+                                    <label class="checkbox" for="d-c-rp-id-cbox"></label></span>
+                                  <label class="label" id="d-c-rp-id-line" for="d-c-rp-id">id:</label>
+                                  <input class="input" id="d-c-rp-id" type="text" value="localhost">
+                                </div>
+                                <div class="form-row indent-1">
+                                  <label class="label" id="d-c-rp-name-line" for="d-c-rp-name">name:</label>
+                                  <input class="input" id="d-c-rp-name" type="text" value="test">
+                                </div>
+                              </div>
+                              <div class="editor-label indent-2">}</div>
+                              <div class="editor-label indent-2">user: {
+                                <div class="form-row indent-1">
+                                  <label class="label" id="d-c-user-id-line" for="d-c-regen-uid">id:</label>
+                                  <button class="button" id="d-c-regen-uid" type="button">Regenerate (binary, random)</button>
+                                </div>
+                                <div class="form-row indent-1">
+                                  <label class="label" id="d-c-user-name-line" for="d-c-user-name">name:</label>
+                                  <input class="input" id="d-c-user-name" type="text" value="test">
+                                </div>
+                                <div class="form-row indent-1">
+                                  <label class="label" id="d-c-user-dp-line" for="d-c-user-dpname">displayName:</label>
+                                  <input class="input" id="d-c-user-dpname" type="text" value="Test User">
+                                </div>
+                              </div>
+                              <div class="editor-label indent-2">}</div>
+                              <div class="form-row indent-2">
+                                <label class="label" id="d-c-challenge-line" for="d-c-regen-challenge">challenge:</label>
+                                <button class="button" id="d-c-regen-challenge" type="button">Regenerate (binary, random)</button>
+                              </div>
+                            </div>
+                            <div class="editor-section">
+                              <div class="editor-dynamic indent-1">
+                                <button class="editor-dynamic-add" id="d-c-add-pubkey-params" type="button" aria-label="Add a credential parameter">+</button>
+                                <div class="editor-label indent-1">pubKeyCredParams: [</div>
+                                <div class="editor-dynamic-item">
+                                  <div class="editor-label indent-2">{</div>
+                                  <div class="editor-label indent-3">type: 'public-key',</div>
+                                  <div class="form-row indent-3">
+                                    <label class="label" id="d-c-pubkey-alg-line" for="d-c-pubkey-alg-select">alg:</label>
+                                    <div class="select-container">
+                                      <select class="select" id="d-c-pubkey-alg-select">
+                                        <option value="rs256" selected>RS256 (RSASSA + SHA-256)</option>
+                                        <option value="es256">ES256 (ECDSA P-256 + SHA-256)</option>
+                                        <option value="es384">ES384 (ECDSA P-384 + SHA-384)</option>
+                                        <option value="es512">ES512 (ECDSA P-521 + SHA-512)</option>
+                                        <option value="edDSA">EdDSA (Ed25519)</option>
+                                      </select>
+                                    </div>
+                                  </div>
+                                  <div class="editor-label indent-2">}</div>
+                                </div>
+                                <div class="editor-dynamic-item">
+                                  <div class="editor-label indent-2">{</div>
+                                  <div class="editor-label indent-3">type: 'public-key',</div>
+                                  <div class="form-row indent-3">
+                                    <label class="label" id="d-c-pubkey-alg-line-1" for="d-c-pubkey-alg-select-1">alg:</label>
+                                    <div class="select-container">
+                                      <select class="select" id="d-c-pubkey-alg-select-1">
+                                        <option value="rs256">RS256 (RSASSA + SHA-256)</option>
+                                        <option value="es256" selected>ES256 (ECDSA P-256 + SHA-256)</option>
+                                        <option value="es384">ES384 (ECDSA P-384 + SHA-384)</option>
+                                        <option value="es512">ES512 (ECDSA P-521 + SHA-512)</option>
+                                        <option value="edDSA">EdDSA (Ed25519)</option>
+                                      </select>
+                                    </div>
+                                  </div>
+                                  <div class="editor-label indent-2">}</div>
+                                </div>
+                                <div class="editor-public-key-credential-params-placeholder" id="d-c-add-pubkey-params-placeholder"></div>
+                                <div class="editor-label indent-1">]</div>
+                              </div>
+                            </div>
+                            <div class="editor-section">
+                              <div class="form-row indent-2">
+                                <label class="label" id="d-c-timeout-line" for="d-c-timeout">timeout:</label>
+                                <input class="input" id="d-c-timeout" type="number" value="300000">
+                              </div>
+                            </div>
+                            <div class="editor-section">
+                              <div class="editor-dynamic indent-1">
+                                <button class="editor-dynamic-add" id="d-c-add-excl-creds" type="button" aria-label="Add an excluded credential">+</button>
+                                <div class="form-row indent-1"><span class="checkbox-container position-outside">
+                                    <input id="d-c-excl-creds-cbox" type="checkbox">
+                                    <label class="checkbox" for="d-c-excl-creds-cbox">excludeCredentials: [</label></span></div>
+                                <div class="editor-dynamic-item">
+                                  <div class="editor-label indent-2">{</div>
+                                  <div class="editor-label indent-3">type: 'public-key',</div>
+                                  <div class="form-row indent-3">
+                                    <label class="label" for="d-c-excl-creds-upload">id: <span id="d-c-excl-creds-id-line"></span></label>
+                                    <input class="hidden" id="d-c-excl-creds-upload" type="file">
+                                    <button class="button" id="d-c-upload-excl-creds-id" type="button">Upload (binary)</button>
+                                  </div>
+                                  <div class="form-row indent-3"><span class="checkbox-container position-outside">
+                                      <input id="d-c-excl-creds-type-cbox" type="checkbox">
+                                      <label class="checkbox" for="d-c-excl-creds-type-cbox"></label></span>
+                                    <label class="label" for="d-c-excl-creds-type-cbox">transports:</label><span class="transports">[<span class="checkbox-container">
+                                        <input id="d-c-excl-creds-type-usb" type="checkbox">
+                                        <label class="checkbox" for="d-c-excl-creds-type-usb">USB</label></span><span class="checkbox-container">
+                                        <input id="d-c-excl-creds-type-nfc" type="checkbox">
+                                        <label class="checkbox" for="d-c-excl-creds-type-nfc">NFC</label></span><span class="checkbox-container">
+                                        <input id="d-c-excl-creds-type-ble" type="checkbox">
+                                        <label class="checkbox" for="d-c-excl-creds-type-ble">BLE</label></span><span class="checkbox-container">
+                                        <input id="d-c-excl-creds-type-internal" type="checkbox">
+                                        <label class="checkbox" for="d-c-excl-creds-type-internal">INTERNAL</label></span>]</span>
+                                  </div>
+                                  <div class="editor-label indent-2">}</div>
+                                </div><span id="d-c-excl-creds-placeholder"></span>
+                                <div class="editor-label indent-1">]</div>
+                              </div>
+                            </div>
+                            <div class="editor-section">
+                              <div class="form-row indent-2"><span class="checkbox-container position-outside">
+                                  <input id="d-c-auth-sel-cbox" type="checkbox">
+                                  <label class="checkbox" for="d-c-auth-sel-cbox">authenticatorSelection: {</label></span></div>
+                              <div class="form-row indent-2"><span class="checkbox-container">
+                                  <input id="d-c-auth-attach-cbox" type="checkbox">
+                                  <label class="checkbox" id="d-c-auth-attach-line" for="d-c-auth-attach-cbox">authenticatorAttachment:</label></span>
+                                <div class="select-container">
+                                  <select class="select" id="d-c-auth-attach-select">
+                                    <option value="platform">platform</option>
+                                    <option value="cross-platform" selected>cross-platform</option>
+                                  </select>
+                                </div>
+                              </div>
+                              <div class="form-row indent-2"><span class="checkbox-container">
+                                  <input id="d-c-res-key-cbox" type="checkbox">
+                                  <label class="checkbox" id="d-c-res-key-line" for="d-c-res-key-cbox">residentKey:</label></span>
+                                <div class="select-container">
+                                  <select class="select" id="d-c-res-key-select">
+                                    <option value="discouraged">discouraged</option>
+                                    <option value="preferred" selected>preferred</option>
+                                    <option value="required">required</option>
+                                  </select>
+                                </div>
+                              </div>
+                              <div class="form-row indent-2"><span class="checkbox-container">
+                                  <input id="d-c-req-res-key-cbox-val" type="checkbox">
+                                  <label class="checkbox" id="d-c-req-res-key-line" for="d-c-req-res-key-cbox-val">requireResidentKey</label></span></div>
+                              <div class="form-row indent-2"><span class="checkbox-container">
+                                  <input id="d-c-user-verif-cbox" type="checkbox">
+                                  <label class="checkbox" id="d-c-user-verif-line" for="d-c-user-verif-cbox">userVerification:</label></span>
+                                <div class="select-container">
+                                  <select class="select" id="d-c-user-verif-select">
+                                    <option value="required">required</option>
+                                    <option value="preferred" selected>preferred</option>
+                                    <option value="discouraged">discouraged</option>
+                                  </select>
+                                </div>
+                              </div>
+                              <div class="editor-label indent-1">}</div>
+                              <div class="form-row indent-1"><span class="checkbox-container">
+                                  <input id="d-c-attest-cbox" type="checkbox">
+                                  <label class="checkbox" id="d-c-attest-line" for="d-c-attest-cbox">attestation:</label></span>
+                                <div class="select-container">
+                                  <select class="select" id="d-c-attest-select">
+                                    <option value="none" selected>none</option>
+                                    <option value="indirect">indirect</option>
+                                    <option value="direct">direct</option>
+                                    <option value="enterprise">enterprise</option>
+                                  </select>
+                                </div>
+                              </div>
+                              <div class="editor-label indent-1">}</div>
+                              <div class="form-row indent-2"><span class="checkbox-container position-outside">
+                                  <input id="d-c-extensions-cbox" type="checkbox">
+                                  <label class="checkbox" id="d-c-extensions-cbox-line" for="d-c-extensions-cbox">extensions: {</label></span></div>
+                              <div class="form-row indent-2"><span class="checkbox-container">
+                                  <input id="d-c-cred-props-cbox-val" type="checkbox">
+                                  <label class="checkbox" id="d-c-cred-props-line" for="d-c-cred-props-cbox-val">credProps</label></span></div>
+                              <div class="form-row indent-2"><span class="checkbox-container">
+                                  <input id="d-c-cred-protect-policy-cbox" type="checkbox">
+                                  <label class="checkbox" id="d-c-cred-protect-policy-line" for="d-c-cred-protect-policy-cbox">credentialProtectionPolicy:</label></span>
+                                <div class="select-container">
+                                  <select class="select" id="d-c-cred-protect-policy-select">
+                                    <option value="userVerificationOptional">userVerificationOptional</option>
+                                    <option value="userVerificationOptionalWithCredentialIDList" selected>userVerificationOptionalWithCredentialIDList</option>
+                                    <option value="userVerificationRequired">userVerificationRequired</option>
+                                  </select>
+                                </div>
+                              </div>
+                              <div class="form-row indent-2"><span class="checkbox-container">
+                                  <input id="d-c-cred-protect-enforce-cbox-val" type="checkbox">
+                                  <label class="checkbox" id="d-c-cred-protect-enforce-line" for="d-c-cred-protect-enforce-cbox-val">enforceCredentialProtectionPolicy</label></span></div>
+                              <div class="form-row indent-2"><span class="checkbox-container">
+                                  <input id="d-c-min-pin-length-cbox-val" type="checkbox">
+                                  <label class="checkbox" id="d-c-min-pin-length-line" for="d-c-min-pin-length-cbox-val">minPinLength</label></span></div>
+                              <div class="form-row indent-2"><span class="checkbox-container">
+                                  <input id="d-c-uvm-cbox-val" type="checkbox">
+                                  <label class="checkbox" id="d-c-uvm-line" for="d-c-uvm-cbox-val">uvm</label></span></div>
+                              <div class="editor-label indent-1">}</div>
+                              <div class="editor-label">});</div>
                             </div>
                           </div>
-                          <div class="editor-label indent-2">}</div>
-                        </div>
-                        <div class="editor-dynamic-item">
-                          <div class="editor-label indent-2">{</div>
-                          <div class="editor-label indent-3">type: 'public-key',</div>
-                          <div class="form-row indent-3">
-                            <label class="label" id="d-c-pubkey-alg-line" for="d-c-pubkey-alg-select-1">alg:</label>
-                            <div class="select-container">
-                              <select class="select" id="d-c-pubkey-alg-select-1">
-                                <option value="rs256">RS256 (RSASSA + SHA-256)</option>
-                                <option value="es256" selected>ES256 (ECDSA P-256 + SHA-256)</option>
-                                <option value="es384">ES384 (ECDSA P-384 + SHA-384)</option>
-                                <option value="es512">ES512 (ECDSA P-521 + SHA-512)</option>
-                                <option value="edDSA">EdDSA (Ed25519)</option>
-                              </select>
-                            </div>
-                          </div>
-                          <div class="editor-label indent-2">}</div>
-                        </div>
-                        <div class="editor-public-key-credential-params-placeholder" id="d-c-add-pubkey-params-placeholder"></div>
-                        <div class="editor-label indent-1">]</div>
-                      </div>
-                      <div class="form-row indent-2"> 
-                        <label class="label" id="d-c-timeout-line" for="d-c-timeout">timeout:</label>
-                        <input class="input" id="d-c-timeout" type="number" value="300000">
-                      </div>
-                      <div class="editor-dynamic indent-1">
-                        <div class="form-row indent-2"><span class="checkbox-container position-outside">
-                            <input id="d-c-excl-creds-cbox" type="checkbox">
-                            <label class="checkbox" for="d-c-excl-creds-cbox">excludeCredentials: [</label></span></div>
-                        <button class="editor-dynamic-add" id="d-c-add-excl-creds">+</button>
-                        <div class="editor-dynamic-item"> 
-                          <div class="editor-label indent-2">{</div>
-                          <div class="editor-label indent-3">type: 'public-key',</div>
-                          <div class="form-row indent-3">
-                            <label class="label" for="d-c-excl-creds-upload">id: <span id="d-c-excl-creds-id-line"></span></label>
-                            <input id="d-c-excl-creds-upload" type="file" style="display: none">
-                            <button class="button" id="d-c-upload-excl-creds-id">Upload (binary)</button>
-                          </div>
-                          <div class="form-row indent-3"><span class="checkbox-container position-outside">
-                              <input id="d-c-excl-creds-type-cbox" type="checkbox">
-                              <label class="checkbox" for="d-c-excl-creds-type-cbox"></label></span>
-                            <label class="label" id="d-c-excl-creds-type-cbox">transports: [ <span class="checkbox-container">
-                                <input id="d-c-excl-creds-type-usb" type="checkbox">
-                                <label class="checkbox" for="d-c-excl-creds-type-usb">USB</label></span><span class="checkbox-container">
-                                <input id="d-c-excl-creds-type-nfc" type="checkbox">
-                                <label class="checkbox" for="d-c-excl-creds-type-nfc">NFC</label></span><span class="checkbox-container">
-                                <input id="d-c-excl-creds-type-ble" type="checkbox">
-                                <label class="checkbox" for="d-c-excl-creds-type-ble">BLE</label></span><span class="checkbox-container">
-                                <input id="d-c-excl-creds-type-internal" type="checkbox">
-                                <label class="checkbox" for="d-c-excl-creds-type-internal">INTERNAL</label></span></label>]
-                          </div>
-                          <div class="editor-label indent-2">}</div><span id="d-c-excl-creds-placeholder"></span>
-                        </div>
-                        <div class="editor-label indent-1">]</div>
-                      </div>
-                      <div class="form-row indent-2"><span class="checkbox-container position-outside">
-                          <input id="d-c-auth-sel-cbox" type="checkbox">
-                          <label class="checkbox" for="d-c-auth-sel-cbox">authenticatorSelection: {</label></span></div>
-                      <div class="form-row indent-2"><span class="checkbox-container">
-                          <input id="d-c-auth-attach-cbox" type="checkbox">
-                          <label class="checkbox" id="d-c-auth-attach-line" for="d-c-auth-attach-cbox">authenticatorAttachment:</label></span>
-                        <div class="select-container">
-                          <select class="select" id="d-c-auth-attach-select">
-                            <option value="platform">platform</option>
-                            <option value="cross-platform" selected>cross-platform</option>
-                          </select>
                         </div>
                       </div>
-                      <div class="form-row indent-2"><span class="checkbox-container">
-                          <input id="d-c-res-key-cbox" type="checkbox">
-                          <label class="checkbox" id="d-c-res-key-line" for="d-c-res-key-cbox">residentKey:</label></span>
-                        <div class="select-container">
-                          <select class="select" id="d-c-res-key-select">
-                            <option value="discouraged">discouraged</option>
-                            <option value="preferred" selected>preferred</option>
-                            <option value="required">required</option>
-                          </select>
-                        </div>
-                      </div>
-                      <div class="form-row indent-2"><span class="checkbox-container">
-                          <input id="d-c-req-res-key-cbox-val" type="checkbox">
-                          <label class="checkbox" id="d-c-req-res-key-line" for="d-c-req-res-key-cbox-val">requireResidentKey</label></span></div>
-                      <div class="form-row indent-2"><span class="checkbox-container">
-                          <input id="d-c-user-verif-cbox" type="checkbox">
-                          <label class="checkbox" id="d-c-user-verif-line" for="d-c-user-verif-cbox">userVerification:</label></span>
-                        <div class="select-container">
-                          <select class="select" id="d-c-user-verif-select">
-                            <option value="required">required</option>
-                            <option value="preferred" selected>preferred</option>
-                            <option value="discouraged">discouraged</option>
-                          </select>
-                        </div>
-                      </div>
-                      <div class="editor-label indent-1">}</div>
-                      <div class="form-row indent-1"><span class="checkbox-container">
-                          <input id="d-c-attest-cbox" type="checkbox">
-                          <label class="checkbox" id="d-c-attest-line" for="d-c-attest-cbox">attestation:</label></span>
-                        <div class="select-container">
-                          <select class="select" id="d-c-attest-select">
-                            <option value="none" selected>none</option>
-                            <option value="indirect">indirect</option>
-                            <option value="direct">direct</option>
-                            <option value="enterprise">enterprise</option>
-                          </select>
-                        </div>
-                      </div>
-                      <div class="editor-label indent-1">}</div>
-                      <div class="form-row indent-2"><span class="checkbox-container position-outside">
-                          <input id="d-c-extensions-cbox" type="checkbox">
-                          <label class="checkbox" id="d-c-extensions-cbox-line" for="d-c-extensions-cbox">extensions: {</label></span></div>
-                      <div class="form-row indent-2"><span class="checkbox-container">
-                          <input id="d-c-cred-props-cbox-val" type="checkbox">
-                          <label class="checkbox" id="d-c-cred-props-line" for="d-c-cred-props-cbox-val">credProps</label></span></div>
-                      <div class="form-row indent-2"><span class="checkbox-container">
-                          <input id="d-c-cred-protect-policy-cbox" type="checkbox">
-                          <label class="checkbox" id="d-c-cred-protect-policy-line" for="d-c-cred-protect-policy-cbox">credentialProtectionPolicy:</label></span>
-                        <div class="select-container">
-                          <select class="select" id="d-c-cred-protect-policy-select">
-                            <option value="userVerificationOptional">userVerificationOptional</option>
-                            <option value="userVerificationOptionalWithCredentialIDList" selected>userVerificationOptionalWithCredentialIDList</option>
-                            <option value="userVerificationRequired">userVerificationRequired</option>
-                          </select>
-                        </div>
-                      </div>
-                      <div class="form-row indent-2"><span class="checkbox-container">
-                          <input id="d-c-cred-protect-enforce-cbox-val" type="checkbox">
-                          <label class="checkbox" id="d-c-cred-protect-enforce-line" for="d-c-cred-protect-enforce-cbox-val">enforceCredentialProtectionPolicy</label></span></div>
-                      <div class="form-row indent-2"><span class="checkbox-container">
-                          <input id="d-c-min-pin-length-cbox-val" type="checkbox">
-                          <label class="checkbox" id="d-c-min-pin-length-line" for="d-c-min-pin-length-cbox-val">minPinLength</label></span></div>
-                      <div class="form-row indent-2"><span class="checkbox-container">
-                          <input id="d-c-uvm-cbox-val" type="checkbox">
-                          <label class="checkbox" id="d-c-uvm-line" for="d-c-uvm-cbox-val">uvm</label></span></div>
-                      <div class="editor-label indent-1">}</div>
-                      <div class="editor-label">});</div>
+                      <button class="cta-button cta-button--primary" id="debugger-register-button" type="button">Register</button>
                     </div>
+                  </div>
+            <div class="is-invisible" id="debugger-register-output">
+              <div class="container output">
+                <div class="output-header">
+                  <h2>Output</h2>
+                  <div class="output-download hide-mobile">
+                    <button class="button button-big" id="debugger-output-download-cbor">Download (CBOR)</button>
+                    <button class="button button-big" id="debugger-output-download-json">Download (JSON)</button>
                   </div>
                 </div>
-              </div>
-              <button class="button button-full" id="debugger-register-button">Register</button>
-              <div class="is-invisible" id="debugger-register-output">
-                <div class="container output" id="debugger-output">
-                  <div class="output-header">
-                    <h2>Output</h2>
-                    <div class="output-download hide-mobile">
-                      <button class="button button-big" id="debugger-output-download-cbor">Download (CBOR)</button>
-                      <button class="button button-big" id="debugger-output-download-json">Download (JSON)</button>
-                    </div>
-                  </div>
-                  <div class="output-up-warning warning hidden"><strong>Warning: </strong>Your authenticator device does not perform a <strong>test of user presence </strong>as defined in the <a href="https://www.w3.org/TR/webauthn/#test-of-user-presence" title="WebAuthn Specification">WebAuthn Specification.</a></div>
-                  <div class="output-container">
-                    <div class="output-columns">
-                      <div>
-                        <h4>rawID</h4>
-                        <div class="output-raw" id="register-output-rawid"></div>
-                      </div>
-                      <div>
-                        <h4>credentialPublicKey</h4>
-                        <div class="overflow-wrapper">
-                          <pre id="register-output-public-key"></pre>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="output-console" id="debugger-register-output-console"></div>
-                  </div>
-                </div>
-                <div class="output-container output-more-container">
+                <div class="output-up-warning warning hidden"><strong>Warning: </strong>Your authenticator device does not perform a <strong>test of user presence </strong>as defined in the <a href="https://www.w3.org/TR/webauthn/#test-of-user-presence" title="WebAuthn Specification">WebAuthn Specification.</a></div>
+                <div class="output-container">
                   <div class="output-columns">
                     <div>
-                      <h4>Would you like to authenticate your credentials?</h4>
-                      <p class="output-description">Now with your rawID you can authenticate.</p>
-                      <button class="button button-large" data-tab-trigger="debugger.#debugger-authenticate">Authenticate</button>
+                      <h4>rawID</h4>
+                      <div class="output-raw" id="register-output-rawid"></div>
                     </div>
-                    <div class="hide-mobile">
-                      <h4>Do you want to check your CBOR code?</h4>
-                      <p class="output-description">You can make your own tests and analyze your code in our panel.</p>
-                      <button class="button button-large button-clear" data-tab-trigger="debugger.#debugger-upload">Upload CBOR code</button>
+                    <div>
+                      <h4>credentialPublicKey</h4>
+                      <div class="overflow-wrapper">
+                        <pre id="register-output-public-key"></pre>
+                      </div>
                     </div>
+                  </div>
+                  <div class="output-console" id="debugger-register-output-console"></div>
+                </div>
+              </div>
+              <div class="output-container output-more-container">
+                <div class="output-columns">
+                  <div>
+                    <h4>Would you like to authenticate your credentials?</h4>
+                    <p class="output-description">Now with your rawID you can authenticate.</p>
+                    <button class="button button-large" data-tab-trigger="debugger.#debugger-authenticate">Authenticate</button>
+                  </div>
+                  <div class="hide-mobile">
+                    <h4>Do you want to check your CBOR code?</h4>
+                    <p class="output-description">You can make your own tests and analyze your code in our panel.</p>
+                    <button class="button button-large button-clear" data-tab-trigger="debugger.#debugger-upload">Upload CBOR code</button>
                   </div>
                 </div>
               </div>
             </div>
-            <div id="debugger-authenticate">
-              <div class="container">
-                <div class="debugger-header">
-                  <div class="debugger-header-title">
-                    <h2>Authenticate new credentials</h2>
-                    <p>Set your preferential authentication settings and check them below in the output</p>
-                  </div>
-                  <div class="debugger-header-key" id="debugger-auth-available-indicator"><img src="/img/yubikey.svg" alt="Yubi key"></div>
-                </div>
-                <div id="debugger-authenticate-options">
-                  <div id="debugger-code-get">
-                    <div class="editor">
-                      <div class="editor-label">navigator.credentials.get({</div>
-                      <div class="editor-label indent-1">publicKey: {
-                        <div class="form-row indent-1"> 
-                          <label class="label" id="d-g-challenge-line" for="d-g-regen-challenge">challenge:</label>
-                          <button class="button" id="d-g-regen-challenge">Regenerate (binary, random)  </button>
-                        </div>
-                        <div class="form-row indent-1"> 
-                          <label class="label" id="d-g-timeout-line" for="d-g-timeout">timeout:</label>
-                          <input class="input" id="d-g-timeout" type="number" value="300000">
-                        </div>
-                        <div class="form-row indent-1"><span class="checkbox-container position-outside">
-                            <input id="d-g-rp-id-cbox" type="checkbox">
-                            <label class="checkbox" for="d-g-rp-id-cbox"></label></span>
-                          <label class="label" id="d-g-rp-id-line" for="d-g-rp-id">rpId: </label>
-                          <input class="input" id="d-g-rp-id" type="text" value="localhost">
-                        </div>
-                        <div class="form-row indent-1"><span class="checkbox-container position-outside">
-                            <input id="d-g-allow-creds-cbox" type="checkbox">
-                            <label class="checkbox" for="d-g-allow-creds-cbox"></label></span>
-                          <label class="label" id="d-g-rp-id-line" for="d-g-rp-id">allowCredentials: </label>
-                        </div>
-                        <div class="editor-dynamic">
-                          <button class="button editor-dynamic-add" id="d-g-add-allow-creds">+</button>
-                          <div class="editor-dynamic-item"> 
-                            <div class="editor-label indent-1">{</div>
-                            <div class="editor-label indent-2">type: 'public-key',</div>
-                            <div class="form-row indent-2">
-                              <label class="label">id: <span id="d-g-allow-creds-id"></span></label>
-                              <input id="d-g-upload-allow-creds-file" type="file" style="display: none">
-                              <button class="button" id="d-g-upload-allow-creds-id">Upload (binary)</button>
-                            </div>
-                            <div class="form-row indent-2"><span class="checkbox-container position-outside">
-                                <input id="d-g-allow-creds-type-cbox" type="checkbox">
-                                <label class="checkbox" for="d-g-allow-creds-type-cbox"></label></span>
-                              <label class="label" id="d-c-excl-creds-type-cbox">transports: [ <span class="checkbox-container">
-                                  <input id="d-g-allow-creds-type-usb" type="checkbox" disabled>
-                                  <label class="checkbox" for="d-g-allow-creds-type-usb">USB</label></span><span class="checkbox-container">
-                                  <input id="d-g-allow-creds-type-nfc" type="checkbox" disabled>
-                                  <label class="checkbox" for="d-g-allow-creds-type-nfc">NFC</label></span><span class="checkbox-container">
-                                  <input id="d-g-allow-creds-type-ble" type="checkbox" disabled>
-                                  <label class="checkbox" for="d-g-allow-creds-type-ble">BLE</label></span><span class="checkbox-container">
-                                  <input id="d-g-allow-creds-type-internal" type="checkbox" disabled>
-                                  <label class="checkbox" for="d-g-allow-creds-type-internal">INTERNAL</label></span>]</label>
-                            </div>
-                            <div class="editor-label indent-1">}</div>
-                          </div>
-                          <div class="is-invisible" id="d-g-allow-creds-placeholder"></div>
-                          <div class="form-row indent-2"><span class="checkbox-container position-outside">
-                              <input id="d-g-user-verif-cbox" type="checkbox">
-                              <label class="checkbox" for="d-g-user-verif-cbox"></label></span>
-                            <label class="label" id="d-g-mediation-line" for="d-g-user-verif-select">userVerification: </label>
-                            <div class="select-container">
-                              <select class="select" id="d-g-user-verif-select">
-                                <option value="required">required</option>
-                                <option value="preferred" selected>preferred</option>
-                                <option value="discouraged">discouraged</option>
-                              </select>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="editor-label">}</div>
-                        <div class="form-row indent-1"><span class="checkbox-container position-outside">
-                            <input id="d-g-mediation-cbox" type="checkbox">
-                            <label class="checkbox" for="d-g-mediation-cbox"></label></span>
-                          <label class="label" id="d-g-mediation-line" for="d-g-mediation-select">mediation: </label>
-                          <div class="select-container">
-                            <select class="select" id="d-g-mediation-select">
-                              <option value="silent">silent</option>
-                              <option value="optional" selected>optional</option>
-                              <option value="conditional">conditional</option>
-                              <option value="required">required</option>
-                            </select>
-                          </div>
-                        </div>
-                        <div class="form-row indent-1"><span class="checkbox-container position-outside">
-                            <input id="d-g-extensions-cbox" type="checkbox">
-                            <label class="checkbox" for="d-g-extensions-cbox">extensions: {</label>
-                            <div class="form-row indent-2"><span class="checkbox-container">
-                                <input id="d-g-uvm-cbox-val" type="checkbox">
-                                <label class="checkbox" id="d-g-uvm-line" for="d-g-uvm-cbox-val">uvm</label></span></div></span></div>
-                        <div class="editor-label indent-1">}</div>
+          </div>
+          <div id="debugger-authenticate">
+                  <div class="debugger-card">
+                    <div class="debugger-card__header">
+                      <h2 class="debugger-card__title">Authenticate new credentials</h2>
+                    </div>
+                    <div class="debugger-card__body">
+                      <div class="debugger-banner" role="note"><span class="debugger-banner__icon" aria-hidden="true"></span>
+                        <p class="debugger-banner__text">Set your preferential authentication settings and check them below in the output <span class="debugger-banner__hint" data-authenticator-hint>No built-in authenticator found: connect a security key (for example a YubiKey) first.</span>
+                        </p>
                       </div>
-                      <div class="editor-label">});</div>
+                      <div id="debugger-authenticate-options">
+                        <div id="debugger-code-get">
+                          <div class="editor">
+                            <div class="editor-section">
+                              <div class="editor-label">navigator.credentials.get({</div>
+                              <div class="editor-label indent-1">publicKey: {</div>
+                              <div class="form-row indent-2">
+                                <label class="label" id="d-g-challenge-line" for="d-g-regen-challenge">challenge:</label>
+                                <button class="button" id="d-g-regen-challenge" type="button">Regenerate (binary, random)</button>
+                              </div>
+                              <div class="form-row indent-2">
+                                <label class="label" id="d-g-timeout-line" for="d-g-timeout">timeout:</label>
+                                <input class="input" id="d-g-timeout" type="number" value="300000">
+                              </div>
+                              <div class="form-row indent-2"><span class="checkbox-container position-outside">
+                                  <input id="d-g-rp-id-cbox" type="checkbox">
+                                  <label class="checkbox" for="d-g-rp-id-cbox"></label></span>
+                                <label class="label" id="d-g-rp-id-line" for="d-g-rp-id">rpId:</label>
+                                <input class="input" id="d-g-rp-id" type="text" value="localhost">
+                              </div>
+                              <div class="form-row indent-2"><span class="checkbox-container position-outside">
+                                  <input id="d-g-allow-creds-cbox" type="checkbox">
+                                  <label class="checkbox" for="d-g-allow-creds-cbox"></label></span>
+                                <label class="label" for="d-g-allow-creds-cbox">allowCredentials:</label>
+                              </div>
+                            </div>
+                            <div class="editor-section">
+                              <div class="editor-dynamic">
+                                <button class="editor-dynamic-add" id="d-g-add-allow-creds" type="button" aria-label="Add an allowed credential">+</button>
+                                <div class="editor-dynamic-item">
+                                  <div class="editor-label">{</div>
+                                  <div class="editor-label indent-2">type: 'public-key',</div>
+                                  <div class="form-row indent-2">
+                                    <label class="label">id: <span id="d-g-allow-creds-id"></span></label>
+                                    <input class="hidden" id="d-g-upload-allow-creds-file" type="file">
+                                    <button class="button" id="d-g-upload-allow-creds-id" type="button">Upload (binary)</button>
+                                  </div>
+                                  <div class="form-row indent-2"><span class="checkbox-container">
+                                      <input id="d-g-allow-creds-type-cbox" type="checkbox">
+                                      <label class="checkbox" for="d-g-allow-creds-type-cbox">transports:</label></span><span class="transports">[<span class="checkbox-container">
+                                        <input id="d-g-allow-creds-type-usb" type="checkbox" disabled>
+                                        <label class="checkbox" for="d-g-allow-creds-type-usb">USB</label></span><span class="checkbox-container">
+                                        <input id="d-g-allow-creds-type-nfc" type="checkbox" disabled>
+                                        <label class="checkbox" for="d-g-allow-creds-type-nfc">NFC</label></span><span class="checkbox-container">
+                                        <input id="d-g-allow-creds-type-ble" type="checkbox" disabled>
+                                        <label class="checkbox" for="d-g-allow-creds-type-ble">BLE</label></span><span class="checkbox-container">
+                                        <input id="d-g-allow-creds-type-internal" type="checkbox" disabled>
+                                        <label class="checkbox" for="d-g-allow-creds-type-internal">INTERNAL</label></span>]</span></div>
+                                  <div class="editor-label">}</div>
+                                </div>
+                                <div class="is-invisible" id="d-g-allow-creds-placeholder"></div>
+                              </div>
+                              <div class="form-row indent-2"><span class="checkbox-container position-outside">
+                                  <input id="d-g-user-verif-cbox" type="checkbox">
+                                  <label class="checkbox" for="d-g-user-verif-cbox"></label></span>
+                                <label class="label" id="d-g-user-verif-line" for="d-g-user-verif-select">userVerification:</label>
+                                <div class="select-container">
+                                  <select class="select" id="d-g-user-verif-select">
+                                    <option value="required">required</option>
+                                    <option value="preferred" selected>preferred</option>
+                                    <option value="discouraged">discouraged</option>
+                                  </select>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="editor-section">
+                              <div class="editor-label">}</div>
+                              <div class="form-row"><span class="checkbox-container">
+                                  <input id="d-g-mediation-cbox" type="checkbox">
+                                  <label class="checkbox" id="d-g-mediation-line" for="d-g-mediation-cbox">mediation:</label></span>
+                                <div class="select-container">
+                                  <select class="select" id="d-g-mediation-select">
+                                    <option value="silent">silent</option>
+                                    <option value="optional" selected>optional</option>
+                                    <option value="conditional">conditional</option>
+                                    <option value="required">required</option>
+                                  </select>
+                                </div>
+                              </div>
+                              <div class="form-row"><span class="checkbox-container">
+                                  <input id="d-g-extensions-cbox" type="checkbox">
+                                  <label class="checkbox" for="d-g-extensions-cbox">extensions: {</label></span></div>
+                              <div class="form-row indent-2"><span class="checkbox-container">
+                                  <input id="d-g-uvm-cbox-val" type="checkbox">
+                                  <label class="checkbox" id="d-g-uvm-line" for="d-g-uvm-cbox-val">uvm</label></span></div>
+                              <div class="editor-label">}</div>
+                              <div class="editor-label">});</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <button class="cta-button cta-button--primary" id="debugger-authenticate-button" type="button">Authenticate</button>
                     </div>
                   </div>
+            <div class="is-invisible" id="debugger-authenticate-output">
+              <div class="container output">
+                <div class="output-header">
+                  <h2>Output  </h2>
                 </div>
-              </div>
-              <button class="button button-full" id="debugger-authenticate-button">Authenticate</button>
-              <div class="is-invisible" id="debugger-authenticate-output">
-                <div class="container output" id="debugger-output">
-                  <div class="output-header">
-                    <h2>Output  </h2>
-                  </div>
-                  <div class="output-container">
-                    <div class="output-columns">
-                      <div>
-                        <h4>signature</h4>
-                        <div class="output-raw" id="authenticate-output-signature"></div>
-                      </div>
-                      <div>
-                        <h4>challenge</h4>
-                        <div class="output-raw" id="authenticate-output-challenge"></div>
-                      </div>
-                    </div>
-                    <div class="output-console" id="debugger-authenticate-output-console"></div>
-                  </div>
-                </div>
-                <div class="output-container output-more-container">
+                <div class="output-container">
                   <div class="output-columns">
                     <div>
-                      <h4>Would you like to register a new credential?</h4>
-                      <p class="output-description">You can test and debug a new credential.</p>
-                      <button class="button button-large" data-tab-trigger="debugger.#debugger-register">Register</button>
+                      <h4>signature</h4>
+                      <div class="output-raw" id="authenticate-output-signature"></div>
                     </div>
-                    <div class="hide-mobile">
-                      <h4>Do you want to check your CBOR code?</h4>
-                      <p class="output-description">You can make your own tests and analyze your code in our panel.</p>
-                      <button class="button button-large button-clear" data-tab-trigger="debugger.#debugger-upload">Upload CBOR code</button>
+                    <div>
+                      <h4>challenge</h4>
+                      <div class="output-raw" id="authenticate-output-challenge"></div>
                     </div>
+                  </div>
+                  <div class="output-console" id="debugger-authenticate-output-console"></div>
+                </div>
+              </div>
+              <div class="output-container output-more-container">
+                <div class="output-columns">
+                  <div>
+                    <h4>Would you like to register a new credential?</h4>
+                    <p class="output-description">You can test and debug a new credential.</p>
+                    <button class="button button-large" data-tab-trigger="debugger.#debugger-register">Register</button>
+                  </div>
+                  <div class="hide-mobile">
+                    <h4>Do you want to check your CBOR code?</h4>
+                    <p class="output-description">You can make your own tests and analyze your code in our panel.</p>
+                    <button class="button button-large button-clear" data-tab-trigger="debugger.#debugger-upload">Upload CBOR code</button>
                   </div>
                 </div>
               </div>
             </div>
-            <div id="debugger-upload">
-              <div class="container" style="display: flex; flex-flow: column; align-items: center;">
-                <h2 style="display: block;">Upload full response</h2>
-                <div style="text-align: center;">
-                  <button class="button button-large" id="debugger-output-upload-cbor-trigger">Upload CBOR</button>
-                  <input class="file-input hidden" id="debugger-output-upload-cbor" type="file">
-                </div>
-              </div>
-              <div class="is-invisible" id="debugger-cbor-output">
-                <div class="container output" id="debugger-output">
-                  <div class="output-header">
-                    <h2>Output</h2>
-                  </div>
-                  <div class="output-container">
-                    <div class="output-columns">
-                      <div>
-                        <h4>rawID</h4>
-                        <div class="output-raw" id="cbor-output-rawid"></div>
+          </div>
+          <div id="debugger-upload">
+                  <div class="debugger-card">
+                    <div class="debugger-card__header">
+                      <h2 class="debugger-card__title">Upload CBOR output</h2>
+                    </div>
+                    <div class="debugger-card__body">
+                      <div class="debugger-banner" role="note"><span class="debugger-banner__icon" aria-hidden="true"></span>
+                        <p class="debugger-banner__text">Upload the full response of a previous registration to inspect it below in the output
+                        </p>
                       </div>
-                      <div>
-                        <h4>credentialPublicKey</h4>
-                        <div class="overflow-wrapper">
-                          <pre id="cbor-output-public-key"></pre>
+                      <div class="debugger-dropzone" data-dropzone>
+                        <div class="debugger-dropzone__copy">
+                          <h3 class="debugger-dropzone__title">Upload full response</h3>
+                          <p class="debugger-dropzone__text">Upload CBOR files or drag and drop</p>
                         </div>
+                        <button class="cta-button cta-button--primary" id="debugger-output-upload-cbor-trigger" type="button">Upload CBOR<span class="cta-button__icon cta-button__icon--upload" aria-hidden="true"></span></button>
+                      </div>
+                      <input class="file-input hidden" id="debugger-output-upload-cbor" type="file" accept=".cbor">
+                    </div>
+                  </div>
+            <div class="is-invisible" id="debugger-cbor-output">
+              <div class="container output">
+                <div class="output-header">
+                  <h2>Output</h2>
+                </div>
+                <div class="output-container">
+                  <div class="output-columns">
+                    <div>
+                      <h4>rawID</h4>
+                      <div class="output-raw" id="cbor-output-rawid"></div>
+                    </div>
+                    <div>
+                      <h4>credentialPublicKey</h4>
+                      <div class="overflow-wrapper">
+                        <pre id="cbor-output-public-key"></pre>
                       </div>
                     </div>
-                    <div class="output-console" id="debugger-cbor-output-console"></div>
                   </div>
+                  <div class="output-console" id="debugger-cbor-output-console"></div>
                 </div>
               </div>
             </div>
           </div>
-        </section>
-        <div class="hidden" id="debugger-error-message">
-          <div class="error">
-            <h2>Oops!</h2>
-            <p class="intro">Looks like your browser does not support the web authentication API, or it doesn't support public key-based credentials.</p>
-            <p>You won't be able to follow along with the interactive tutorial, or try the debugger but you can still get more information on the web authentication API.</p><a class="button-colorful" href="/introduction">Learn more</a>
-          </div>
         </div>
-        <div class="modal" id="debugger-key-modal">
-          <div class="modal-background"></div>
-          <div class="modal-content has-background-light">
-            <pre id="debugger-key-modal-key">Placeholder</pre>
-          </div>
-          <button class="modal-close is-large" id="debugger-key-modal-close-button" aria-label="close"></button>
+      </section>
+      <div class="hidden" id="debugger-error-message">
+        <div class="error">
+          <h2>Oops!</h2>
+          <p class="intro">Looks like your browser does not support the web authentication API, or it doesn't support public key-based credentials.</p>
+          <p>You won't be able to follow along with the interactive tutorial, or try the debugger but you can still get more information on the web authentication API.</p><a class="button-colorful" href="/introduction">Learn more</a>
         </div>
-        <div class="modal" id="debugger-paste-modal">
-          <div class="modal-background"></div>
-          <div class="modal-header"><span>Paste your content below</span>
-            <button class="modal-header-close-button">&times;</button>
+      </div>
+      <div class="modal" id="debugger-key-modal">
+        <div class="modal-background"></div>
+        <div class="modal-content has-background-light">
+          <pre id="debugger-key-modal-key">Placeholder</pre>
+        </div>
+        <button class="modal-close is-large" id="debugger-key-modal-close-button" aria-label="close"></button>
+      </div>
+      <div class="modal" id="debugger-paste-modal">
+        <div class="modal-background"></div>
+        <div class="modal-header"><span>Paste your content below</span>
+          <button class="modal-header-close-button" type="button">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-row">
+            <input class="input" id="debugger-paste-modal-input" type="text" placeholder="Base64 data">
           </div>
-          <div class="modal-body">
-            <div class="form-row">
-              <input class="input" id="debugger-paste-modal-input" type="text" placeholder="Base64 data">
-            </div>
-            <button class="button button-wide" id="debugger-paste-modal-button-ok">OK</button>
-          </div>
+          <button class="button button-wide" id="debugger-paste-modal-button-ok" type="button">OK</button>
         </div>
       </div>
       <section class="browser-status" aria-labelledby="browser-status-title">
@@ -699,6 +732,6 @@
       </div>
     </footer>
     <script src="/js/site.js"></script>
-    <script src="js/debugger.js"></script>
+    <script src="/js/debugger.js"></script>
   </body>
 </html>

@@ -116,6 +116,17 @@
   --color_fg_glossary_def: var(--gray-400);
   --color_border_info_code: var(--seafoam);
   --seafoam-light: #7dcfc2;
+  /* ---- Debugger (Figma) ---- */
+  --color_bg_debugger_card: #1e1e1e;
+  --gradient_dropzone: linear-gradient(155deg, rgba(24, 24, 25, 0.77), rgba(24, 24, 25, 0.5));
+  --color_border_tab_bar: var(--gray-650);
+  --color_fg_tab_idle: var(--gray-400);
+  --color_border_field: rgba(220, 221, 225, 0.36);
+  --color_bg_field_disabled: rgba(220, 221, 225, 0.16);
+  --color_fg_field_disabled: var(--gray-550);
+  --color_bg_banner_info: rgba(67, 97, 253, 0.2);
+  --color_border_banner_info: #4361fd;
+  --color_bg_check: var(--gray-650);
   /* ---- Hero / Try Auth0 ---- */
   --functional-gray-100: #f6f6f6;
   --functional-gray-150: #f1f1f1;
@@ -178,6 +189,13 @@
   --color_fg_info_callout: var(--gray-550);
   --color_border_info_callout: var(--gray-250);
   --color_fg_glossary_def: var(--gray-650);
+  --color_bg_debugger_card: linear-gradient(90deg, rgba(60, 64, 104, 0.07), rgba(60, 64, 104, 0.07)), rgba(250, 250, 250, 0.8);
+  --gradient_dropzone: linear-gradient(155deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.35));
+  --color_border_tab_bar: var(--gray-250);
+  --color_fg_tab_idle: var(--gray-550);
+  --color_border_field: var(--gray-400);
+  --color_bg_field_disabled: var(--gray-100);
+  --color_fg_field_disabled: var(--gray-500);
   --color_fg_neutral: #4a5059;
   --color_border_light: #dcdde1;
   --color_bg_button_primary_hero: #f1f1f1;
@@ -1387,6 +1405,22 @@ li strong {
 .cta-button__arrow {
   width: 1.125rem;
   height: 1.125rem;
+}
+.cta-button__icon {
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  background: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+}
+.cta-button__icon--upload {
+  mask-image: url('/img/debugger/directbox-receive.svg');
+  -webkit-mask-image: url('/img/debugger/directbox-receive.svg');
 }
 .cta-button--primary {
   background: var(--sky);

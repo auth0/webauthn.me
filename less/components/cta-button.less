@@ -33,6 +33,24 @@
     height: 1.125rem;
   }
 
+  &__icon {
+    flex-shrink: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+    background: currentColor;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+
+    &--upload {
+      mask-image: url('/img/debugger/directbox-receive.svg');
+      -webkit-mask-image: url('/img/debugger/directbox-receive.svg');
+    }
+  }
+
   &--primary {
     background: var(--sky);
     color: #fff;

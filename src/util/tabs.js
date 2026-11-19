@@ -29,7 +29,7 @@ const tabs = () => {
     const triggers = document.querySelectorAll('[data-tab-trigger]');
 
     tabs.forEach(tab => {
-      tab.addEventListener("mousedown", handleShowTab.bind(null, tabsID, tab.dataset.tab));
+      tab.addEventListener("click", handleShowTab.bind(null, tabsID, tab.dataset.tab));
 
       if (!tab.classList.contains("active")) {
         hideTab(tab);

@@ -5557,6 +5557,23 @@ function showCBORUpload(event) {
   event.preventDefault();
   _dom_elements_js__WEBPACK_IMPORTED_MODULE_0__.output.uploadCBOR.click();
 }
+function setupCBORDropzone() {
+  const zone = document.querySelector("[data-dropzone]");
+  if (!zone) return;
+  const setActive = active => zone.classList.toggle("is-dragover", active);
+  zone.addEventListener("dragover", event => {
+    event.preventDefault();
+    setActive(true);
+  });
+  zone.addEventListener("dragleave", () => setActive(false));
+  zone.addEventListener("drop", event => {
+    event.preventDefault();
+    setActive(false);
+    if (!event.dataTransfer.files.length) return;
+    _dom_elements_js__WEBPACK_IMPORTED_MODULE_0__.output.uploadCBOR.files = event.dataTransfer.files;
+    _dom_elements_js__WEBPACK_IMPORTED_MODULE_0__.output.uploadCBOR.dispatchEvent(new Event("change"));
+  });
+}
 function uploadCBOR(event) {
   const file = event.target.files[0];
   if (!file) return;
@@ -5621,7 +5638,7 @@ function addPubKeyParam() {
 <div class="editor-label indent-2">{</div>
 <div class="editor-label indent-3">type: 'public-key',</div>
 <div class="form-row indent-3">
-  <label id="d-c-pubkey-alg-line" class="label" for="d-c-pubkey-alg-select")>alg: </label>
+  <label class="label" for="${selectId}">alg:</label>
   <div class="select-container">
     <select id="${selectId}" class="select">
       <option value="rs256">RS256 (RSASSA + SHA-256)</option>
@@ -5662,22 +5679,34 @@ function addExcludeCredential() {
   const html = `<div class="editor-label indent-2">{</div>
     <div class="editor-label indent-3">type: 'public-key',</div>
     <div class="form-row indent-3">
-      <label class="label" for="d-c-excl-creds-upload">id: <span id="d-c-excl-creds-id-line-${i}"></span></label>
-      <input id="d-c-excl-creds-upload-${i}" type="file" style="display: none">
-      <button class="button" id="d-c-upload-excl-creds-id-${i}">Upload (binary)</button>
+      <label class="label" for="d-c-excl-creds-upload-${i}">id: <span id="d-c-excl-creds-id-line-${i}"></span></label>
+      <input id="d-c-excl-creds-upload-${i}" type="file" class="hidden">
+      <button class="button" type="button" id="d-c-upload-excl-creds-id-${i}">Upload (binary)</button>
     </div>
-    <div class="form-row indent-3"><span class="checkbox-container position-outside">
+    <div class="form-row indent-3">
+      <span class="checkbox-container position-outside">
         <input id="d-c-excl-creds-type-cbox-${i}" type="checkbox">
-        <label class="checkbox" for="d-c-excl-creds-type-cbox-${i}"></label></span>
-      <label class="label" id="d-c-excl-creds-type-cbox-${i}">transports: [ <span class="checkbox-container">      
+        <label class="checkbox" for="d-c-excl-creds-type-cbox-${i}"></label>
+      </span>
+      <label class="label" for="d-c-excl-creds-type-cbox-${i}">transports:</label>
+      <span class="transports">[
+        <span class="checkbox-container">
           <input id="d-c-excl-creds-type-usb-${i}" type="checkbox" disabled="">
-          <label class="checkbox" for="d-c-excl-creds-type-usb-${i}">USB</label></span><span class="checkbox-container">
+          <label class="checkbox" for="d-c-excl-creds-type-usb-${i}">USB</label>
+        </span>
+        <span class="checkbox-container">
           <input id="d-c-excl-creds-type-nfc-${i}" type="checkbox" disabled="">
-          <label class="checkbox" for="d-c-excl-creds-type-nfc-${i}">NFC</label></span><span class="checkbox-container">
+          <label class="checkbox" for="d-c-excl-creds-type-nfc-${i}">NFC</label>
+        </span>
+        <span class="checkbox-container">
           <input id="d-c-excl-creds-type-ble-${i}" type="checkbox" disabled="">
-          <label class="checkbox" for="d-c-excl-creds-type-ble-${i}">BLE</label></span></label>
+          <label class="checkbox" for="d-c-excl-creds-type-ble-${i}">BLE</label>
+        </span>
+        <span class="checkbox-container">
           <input id="d-c-excl-creds-type-internal-${i}" type="checkbox" disabled="">
-          <label class="checkbox" for="d-c-excl-creds-type-internal-${i}">Internal</label></span><span class="checkbox-container">]
+          <label class="checkbox" for="d-c-excl-creds-type-internal-${i}">INTERNAL</label>
+        </span>]
+      </span>
     </div>
     <div class="editor-label indent-2">}</div>`;
   const cred = document.createElement("div");
@@ -5711,37 +5740,38 @@ function transportsCheckboxHandler(event, usb, nfc, ble, internal) {
 }
 function addAllowedCredential() {
   const i = allowedCredentials.length;
-  const html = `<div class="editor-label indent-1">{</div>
+  const html = `<div class="editor-label">{</div>
     <div class="editor-label indent-2">type: 'public-key',</div>
-      <div class="form-row indent-2">
-        <label id="d-g-allow-creds-id-${i}" class="label">id: <span id="d-g-allow-creds-id"></span></label>
-        <input id="d-g-upload-allow-creds-file-${i}" type="file" style="display: none" />
-        <button id="d-g-upload-allow-creds-id-${i}" class="button">Upload (binary)</button>
-      </div>
-      <div class="form-row indent-2">
-        <span class="checkbox-container position-outside">
-          <input id="d-g-allow-creds-type-cbox-${i}" type="checkbox">
-          <label class="checkbox" for="d-g-allow-creds-type-cbox-${i}"></label></span>
-        <label class="label" id="d-c-excl-creds-type-cbox">transports: [ 
-            <span class="checkbox-container">
-                <input id="d-g-allow-creds-type-usb-${i}" type="checkbox" disabled="">
-                <label class="checkbox" for="d-g-allow-creds-type-usb-${i}">USB</label>
-            </span>
-            <span class="checkbox-container">
-                <input id="d-g-allow-creds-type-nfc-${i}" type="checkbox" disabled="">
-                <label class="checkbox" for="d-g-allow-creds-type-nfc-${i}">NFC</label>
-            </span>
-            <span class="checkbox-container">
-                <input id="d-g-allow-creds-type-ble-${i}" type="checkbox" disabled="">
-                <label class="checkbox" for="d-g-allow-creds-type-ble-${i}">BLE</label>
-            </span>
-            <span class="checkbox-container">
-                <input id="d-g-allow-creds-type-internal-${i}" type="checkbox" disabled="">
-                <label class="checkbox" for="d-g-allow-creds-type-internal-${i}">INTERNAL</label>
-            </span>
-            ]
-      </div>
-      <div class="editor-label indent-1">}</div>`;
+    <div class="form-row indent-2">
+      <label id="d-g-allow-creds-id-${i}" class="label">id: <span id="d-g-allow-creds-id"></span></label>
+      <input id="d-g-upload-allow-creds-file-${i}" type="file" class="hidden" />
+      <button id="d-g-upload-allow-creds-id-${i}" class="button" type="button">Upload (binary)</button>
+    </div>
+    <div class="form-row indent-2">
+      <span class="checkbox-container">
+        <input id="d-g-allow-creds-type-cbox-${i}" type="checkbox">
+        <label class="checkbox" for="d-g-allow-creds-type-cbox-${i}">transports:</label>
+      </span>
+      <span class="transports">[
+        <span class="checkbox-container">
+          <input id="d-g-allow-creds-type-usb-${i}" type="checkbox" disabled="">
+          <label class="checkbox" for="d-g-allow-creds-type-usb-${i}">USB</label>
+        </span>
+        <span class="checkbox-container">
+          <input id="d-g-allow-creds-type-nfc-${i}" type="checkbox" disabled="">
+          <label class="checkbox" for="d-g-allow-creds-type-nfc-${i}">NFC</label>
+        </span>
+        <span class="checkbox-container">
+          <input id="d-g-allow-creds-type-ble-${i}" type="checkbox" disabled="">
+          <label class="checkbox" for="d-g-allow-creds-type-ble-${i}">BLE</label>
+        </span>
+        <span class="checkbox-container">
+          <input id="d-g-allow-creds-type-internal-${i}" type="checkbox" disabled="">
+          <label class="checkbox" for="d-g-allow-creds-type-internal-${i}">INTERNAL</label>
+        </span>]
+      </span>
+    </div>
+    <div class="editor-label">}</div>`;
   const cred = document.createElement("div");
   cred.innerHTML = html;
   cred.classList.add("editor-dynamic-item");
@@ -5791,6 +5821,7 @@ function setupEvents() {
   _dom_elements_js__WEBPACK_IMPORTED_MODULE_0__.getForm.allowCredentials.button.addEventListener("click", addAllowedCredential);
   _dom_elements_js__WEBPACK_IMPORTED_MODULE_0__.output.triggerUploadCBOR.addEventListener("click", showCBORUpload);
   _dom_elements_js__WEBPACK_IMPORTED_MODULE_0__.output.uploadCBOR.addEventListener("change", uploadCBOR);
+  setupCBORDropzone();
   _dom_elements_js__WEBPACK_IMPORTED_MODULE_0__.output.downloadCBOR.forEach(button => button.addEventListener("click", downloadCBOR));
   _dom_elements_js__WEBPACK_IMPORTED_MODULE_0__.output.downloadJSON.forEach(button => button.addEventListener("click", downloadJSON));
   setupCheckboxes();
@@ -6028,7 +6059,7 @@ const getForm = {
 // Other elements
 const registerButton = document.getElementById("debugger-register-button");
 const authenticateButton = document.getElementById("debugger-authenticate-button");
-const availableIndicators = document.querySelectorAll("#debugger-auth-available-indicator");
+const availableIndicators = document.querySelectorAll("[data-authenticator-hint]");
 const output = {
   triggerUploadCBOR: document.getElementById("debugger-output-upload-cbor-trigger"),
   uploadCBOR: document.getElementById("debugger-output-upload-cbor"),
@@ -6316,6 +6347,61 @@ __webpack_require__.r(__webpack_exports__);
   authenticatorNotAvailable: 'No authenticators available',
   authenticatorAvailableNotSupported: 'API call not supported: isUserVerifyingPlatformAuthenticatorAvailable()'
 });
+
+/***/ },
+
+/***/ "./src/debugger/tab-menu.js"
+/*!**********************************!*\
+  !*** ./src/debugger/tab-menu.js ***!
+  \**********************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   initTabMenu: () => (/* binding */ initTabMenu)
+/* harmony export */ });
+// On small screens the tabs live in a dropdown. The trigger mirrors the active tab, and the menu
+// closes after a choice, on Escape or when clicking elsewhere.
+const query = (root, selector) => root.querySelector(selector);
+const activeTab = list => query(list, "a.active");
+const syncTrigger = (menu, list) => {
+  const tab = activeTab(list);
+  if (!tab) return;
+  query(menu, "[data-tab-menu-label]").textContent = query(tab, ".debugger-tabs__label").textContent;
+  query(menu, "[data-tab-menu-icon]").className = query(tab, ".debugger-tabs__icon").className;
+};
+function initTabMenu() {
+  const menu = document.querySelector("[data-tab-menu]");
+  if (!menu) return;
+  const toggle = query(menu, "[data-tab-menu-toggle]");
+  const list = query(menu, ".debugger-tabs");
+  const setOpen = open => {
+    menu.dataset.open = String(open);
+    toggle.setAttribute("aria-expanded", String(open));
+  };
+  toggle.addEventListener("click", () => setOpen(menu.dataset.open !== "true"));
+  document.addEventListener("click", event => {
+    if (!menu.contains(event.target)) setOpen(false);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && menu.dataset.open === "true") {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  // The tab script changes the active link's class; mirror that in the trigger and close the menu
+  new MutationObserver(() => {
+    syncTrigger(menu, list);
+    setOpen(false);
+  }).observe(list, {
+    attributes: true,
+    attributeFilter: ["class"],
+    subtree: true
+  });
+  syncTrigger(menu, list);
+}
 
 /***/ },
 
@@ -6638,7 +6724,7 @@ const tabs = () => {
     const tabs = document.querySelectorAll(`[data-tabs="${tabsID}"] a`);
     const triggers = document.querySelectorAll('[data-tab-trigger]');
     tabs.forEach(tab => {
-      tab.addEventListener("mousedown", handleShowTab.bind(null, tabsID, tab.dataset.tab));
+      tab.addEventListener("click", handleShowTab.bind(null, tabsID, tab.dataset.tab));
       if (!tab.classList.contains("active")) {
         hideTab(tab);
       }
@@ -82728,6 +82814,8 @@ let __webpack_exports__ = {};
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _debugger__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./debugger */ "./src/debugger/debugger.js");
 /* harmony import */ var _util_tabs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../util/tabs */ "./src/util/tabs.js");
+/* harmony import */ var _tab_menu__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./tab-menu */ "./src/debugger/tab-menu.js");
+
 
 
 if (!navigator.credentials || !navigator.credentials.get || !navigator.credentials.create) {
@@ -82735,6 +82823,7 @@ if (!navigator.credentials || !navigator.credentials.get || !navigator.credentia
   document.querySelector("#debugger-error-message").classList.remove("hidden");
 }
 ;(0,_util_tabs__WEBPACK_IMPORTED_MODULE_1__.tabs)();
+(0,_tab_menu__WEBPACK_IMPORTED_MODULE_2__.initTabMenu)();
 (0,_debugger__WEBPACK_IMPORTED_MODULE_0__.setupDebugger)();
 })();
 
