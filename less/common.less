@@ -15,6 +15,8 @@
 @import "components/tutorial-diagram.less";
 @import "components/start-building.less";
 @import "components/browser-status.less";
+@import "components/info.less";
+@import "components/info-diagrams.less";
 @import "components/footer.less";
 @import "components/privacy-modal.less";
 @import "components/cookie-preferences.less";
@@ -26,6 +28,7 @@
 }
 
 html {
+  scroll-padding-top: calc(~'var(--nav-height) + 1rem');
   // Reserves the scrollbar's space so the layout does not shift
   scrollbar-gutter: stable;
   background-color: var(--color_bg_page);
@@ -33,6 +36,10 @@ html {
   font-family: var(--font-primary);
   font-size: @font-size;
   font-weight: @font-weight-normal;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 
 body {

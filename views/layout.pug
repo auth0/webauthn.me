@@ -139,10 +139,13 @@ html(lang='en')
     main#main.site-main
       block hero
 
-      block stepper
+      block sections
 
-      .legacy-content
-        block content
+      //- Pages still on the old design fill "content" (wrapped in .legacy-content);
+      //- redesigned pages override "page" and render full-width sections themselves
+      block page
+        .legacy-content
+          block content
 
       block outro
 

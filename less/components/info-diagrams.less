@@ -1,0 +1,245 @@
+// Information page diagrams. Everything is sized in design pixels (`--u`), so a diagram looks
+// the same at any width: the frame is a size container and one design pixel is 1/640 of it.
+@import '../theme/mixins.less';
+
+.u(@prop, @n) { @{prop}: ~"calc(@{n} * var(--u))"; }
+.at(@x, @y) { .u(left, @x); .u(top, @y); }
+.size(@w, @h) { .u(width, @w); .u(height, @h); }
+
+.info-diagram {
+  margin: 0;
+  background: var(--color_bg_info_surface);
+  border: 1px solid var(--color_border_info_surface);
+
+  &__frame {
+    container-type: inline-size;
+    width: 100%;
+  }
+
+  &__stage {
+    --u: ~"calc(100cqw / 640)";
+    position: relative;
+    width: 100%;
+    height: ~"calc(var(--h) * var(--u))";
+    overflow: clip;
+  }
+}
+
+// ---- Cards ----
+.d-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  .u(width, 120);
+  .u(padding, 24);
+  .u(gap, 16);
+  .u(border-radius, 16);
+  border: ~"calc(1 * var(--u))" solid var(--color_border_info_card);
+  background: var(--color_bg_info_card);
+  overflow: clip;
+
+  &__label {
+    .u(font-size, 14);
+    .u(line-height, 20);
+    .u(letter-spacing, 0.15);
+    font-family: var(--font-primary);
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--color_fg_bold);
+  }
+}
+
+.d-actor {
+  position: absolute;
+  border-color: var(--color_border_info_card_strong);
+}
+
+.d-icon {
+  .u(width, 32);
+  .u(height, 32);
+  background: var(--color_fg_bold);
+  mask: var(--icon) center / contain no-repeat;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+
+  &--user { --icon: url('/img/info/icon-user.svg'); }
+  &--server { --icon: url('/img/info/icon-server.svg'); }
+  &--layout { --icon: url('/img/info/icon-layout.svg'); }
+  &--device { --icon: url('/img/info/icon-device.svg'); }
+}
+
+// ---- Entities diagram ----
+.d-group {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  .u(gap, 12);
+}
+
+.d-group--client {
+  align-items: center;
+  .u(gap, 16);
+}
+
+.d-group--relying-party { .u(width, 120); }
+
+.d-client {
+  display: flex;
+  flex-direction: column;
+  .u(gap, 40);
+  .u(padding, 24);
+  .u(border-radius, 12);
+  border: ~"calc(1 * var(--u))" dashed var(--color_border_info_card_strong);
+}
+
+.d-caption,
+.d-list,
+.d-note-text {
+  .u(font-size, 14);
+  .u(line-height, 20);
+  .u(letter-spacing, 0.15);
+  font-family: var(--font-primary);
+}
+
+.d-caption {
+  font-weight: 500;
+  color: var(--color_fg_bold);
+}
+
+.d-list {
+  margin: 0;
+  .u(padding-left, 21);
+  list-style: disc;
+  white-space: nowrap;
+  color: var(--color_fg_info_muted);
+
+  li { margin: 0; line-height: inherit; }
+}
+
+.d-note-text {
+  position: absolute;
+  margin: 0;
+  white-space: nowrap;
+  color: var(--color_fg_info_muted);
+}
+
+// ---- Sequence diagrams ----
+.d-bar {
+  position: absolute;
+  .u(border-radius, 80);
+  background: var(--seafoam-light);
+}
+
+.d-label {
+  position: absolute;
+  margin: 0;
+  .u(font-size, 12);
+  .u(line-height, 16);
+  font-family: var(--font-primary);
+  text-align: center;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  color: var(--color_fg_info_muted);
+
+  &--start { transform: none; text-align: left; }
+}
+
+.d-callout {
+  position: absolute;
+  box-sizing: border-box;
+  .u(padding, 8);
+  .u(border-radius, 8);
+  border: ~"calc(1 * var(--u))" solid var(--color_border_info_callout);
+  backdrop-filter: blur(40px);
+
+  p {
+    margin: 0;
+    .u(font-size, 12);
+    .u(line-height, 16);
+    font-family: var(--font-primary);
+    color: var(--color_fg_info_callout);
+  }
+}
+
+// ---- Connectors: the asset files are alpha masks tinted with the theme colour ----
+.d-line {
+  position: absolute;
+  background: var(--color_fg_info_muted);
+  mask-image: var(--mask);
+  -webkit-mask-image: var(--mask);
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  pointer-events: none;
+}
+
+// ---- Positions (generated from the Figma frames) ----
+// ---- Entities ----
+.info-diagram--entities .info-diagram__stage { --h: 496; }
+.d-group--authenticator { .at(40, 40); }
+.d-group--client { .at(235, 40); }
+.d-group--relying-party { .at(480, 40); }
+.d-note--entities { .at(39, 436); }
+.d-line--elbow-entities-1 { .at(394, 87.11); .size(83, 42.77); --mask: url('/img/info/elbow-entities-1.svg'); }
+.d-line--elbow-entities-2 { .at(163, 70.11); .size(81, 59.77); --mask: url('/img/info/elbow-entities-2.svg'); transform: scaleX(-1); }
+.d-line--elbow-entities-3 { .at(163, 104.11); .size(81, 181.77); --mask: url('/img/info/elbow-entities-3.svg'); transform: scaleX(-1); }
+
+// ---- Sequences (registration + authentication share the geometry) ----
+.info-diagram--registration .info-diagram__stage,
+.info-diagram--authentication .info-diagram__stage { --h: 789; }
+.d-actor--0 { .at(40, 40); }
+.d-actor--1 { .at(187, 40); }
+.d-actor--2 { .at(334, 40); }
+.d-actor--3 { .at(481, 40); }
+.d-bar--0 { .at(40, 217); .size(2, 532); }
+.d-bar--1 { .at(334, 229); .size(2, 70); }
+.d-bar--2 { .at(334, 635); .size(2, 70); }
+.d-bar--3 { .at(187, 217); .size(2, 94); }
+.d-bar--4 { .at(187, 330); .size(2, 155); }
+.d-bar--5 { .at(187, 591); .size(2, 158); }
+.d-bar--6 { .at(481, 459); .size(2, 158); }
+.d-bar--7 { .at(334, 342); .size(2, 70); }
+.d-line--seq-0 { .at(43, 513.11); .size(437, 5.77); --mask: url('/img/info/arrow-solid-437.svg'); transform: rotate(180deg); }
+.d-line--seq-1 { .at(43, 733.11); .size(143, 5.77); --mask: url('/img/info/arrow-solid-143.svg'); transform: rotate(180deg); }
+.d-line--seq-2 { .at(190, 601.11); .size(290, 5.77); --mask: url('/img/info/arrow-solid-290.svg'); transform: rotate(180deg); }
+.d-line--seq-3 { .at(189.5, 239.11); .size(143.5, 5.77); --mask: url('/img/info/arrow-dot-143.svg'); }
+.d-line--seq-4 { .at(189.5, 645.11); .size(143.5, 5.77); --mask: url('/img/info/arrow-dot-143.svg'); }
+.d-line--seq-5 { .at(189.5, 352.11); .size(143.5, 5.77); --mask: url('/img/info/arrow-dot-143.svg'); }
+.d-line--seq-6 { .at(189.5, 469.11); .size(290.5, 5.77); --mask: url('/img/info/arrow-dot-290.svg'); }
+.d-line--seq-7 { .at(43, 227.11); .size(143, 5.77); --mask: url('/img/info/arrow-solid-143.svg'); }
+.d-line--seq-8 { .at(43, 340.11); .size(143, 5.77); --mask: url('/img/info/arrow-solid-143.svg'); }
+.d-line--seq-9 { .at(190, 283.11); .size(143, 5.77); --mask: url('/img/info/arrow-dashed-143.svg'); transform: rotate(180deg); }
+.d-line--seq-10 { .at(190, 689.11); .size(143, 5.77); --mask: url('/img/info/arrow-dashed-143.svg'); transform: rotate(180deg); }
+.d-line--seq-11 { .at(43, 295.11); .size(143, 5.77); --mask: url('/img/info/arrow-dashed-143.svg'); transform: rotate(180deg); }
+.d-line--seq-12 { .at(190, 396.11); .size(143, 5.77); --mask: url('/img/info/arrow-dashed-143.svg'); transform: rotate(180deg); }
+.d-line--seq-13 { .at(386, 400.11); .size(64, 5.77); --mask: url('/img/info/arrow-dashed-64.svg'); transform: rotate(-90deg); }
+.d-line--seq-14 { .at(43, 557.11); .size(437, 5.77); --mask: url('/img/info/arrow-dashed-437.svg'); }
+.d-callout { .at(386, 290); width: ~"calc(215 * var(--u))"; }
+.info-diagram--registration .d-label--0 { .at(261.5, 222); }
+.info-diagram--registration .d-label--1 { .at(261.5, 612); }
+.info-diagram--registration .d-label--2 { .at(261, 266); }
+.info-diagram--registration .d-label--3 { .at(261, 672); }
+.info-diagram--registration .d-label--4 { .at(114, 194); }
+.info-diagram--registration .d-label--5 { .at(262.5, 335); }
+.info-diagram--registration .d-label--6 { .at(262, 379); }
+.info-diagram--registration .d-label--7 { .at(334.5, 452); }
+.info-diagram--registration .d-label--8 { .at(261, 496); }
+.info-diagram--registration .d-label--9 { .at(261.5, 540); }
+.info-diagram--registration .d-label--10 { .at(335, 584); }
+.info-diagram--registration .d-label--11 { .at(110, 323); }
+.info-diagram--registration .d-label--12 { .at(86, 716); }
+.info-diagram--authentication .d-label--0 { .at(261.5, 222); }
+.info-diagram--authentication .d-label--1 { .at(261.5, 628); }
+.info-diagram--authentication .d-label--2 { .at(261, 266); }
+.info-diagram--authentication .d-label--3 { .at(261, 672); }
+.info-diagram--authentication .d-label--4 { .at(114, 194); }
+.info-diagram--authentication .d-label--5 { .at(262.5, 335); }
+.info-diagram--authentication .d-label--6 { .at(262, 379); }
+.info-diagram--authentication .d-label--7 { .at(334, 436); }
+.info-diagram--authentication .d-label--8 { .at(261, 496); }
+.info-diagram--authentication .d-label--9 { .at(261.5, 540); }
+.info-diagram--authentication .d-label--10 { .at(335.5, 584); }
+.info-diagram--authentication .d-label--11 { .at(110.5, 323); }
+.info-diagram--authentication .d-label--12 { .at(86, 716); }

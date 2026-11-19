@@ -1,0 +1,91 @@
+//- Diagrams for the Information page. Positions live in less/components/info-diagrams.less.
+
+mixin d-card(icon, label, extra)
+  .d-card(class=extra)
+    span.d-icon(class=`d-icon--${icon}`, aria-hidden='true')
+    span.d-card__label= label
+
+mixin info-diagram(id, description)
+  figure.info-diagram(class=`info-diagram--${id}`)
+    .info-diagram__frame
+      .info-diagram__stage(role='img', aria-label=description)
+        block
+
+mixin info-diagram-entities()
+  +info-diagram('entities', 'The authenticator, the client (user agent and user) and the relying party, connected through the user agent')
+    .d-group.d-group--authenticator
+      +d-card('device', 'Authenticator')
+      ul.d-list
+        li Yubikey
+        li USB Token
+        li Smartphone
+    .d-group.d-group--client
+      .d-client
+        +d-card('layout', ':User Agent')
+        +d-card('user', 'User')
+      span.d-caption Client
+    .d-group.d-group--relying-party
+      +d-card('server', ':Relying Party')
+      ul.d-list
+        li Auth0
+        li Facebook
+        li Google
+        li Amazon
+        li Your web server
+    p.d-note-text.d-note--entities The user may be required to interact with the authenticator to authorise operations
+    span.d-line.d-line--elbow-entities-1(aria-hidden='true')
+    span.d-line.d-line--elbow-entities-2(aria-hidden='true')
+    span.d-line.d-line--elbow-entities-3(aria-hidden='true')
+
+mixin info-diagram-sequence(id, description, labels)
+  +info-diagram(id, description)
+    +d-card('user', 'User', 'd-actor d-actor--0')
+    +d-card('layout', ':User Agent', 'd-actor d-actor--1')
+    +d-card('server', ':Relying Party', 'd-actor d-actor--2')
+    +d-card('device', 'Authenticator', 'd-actor d-actor--3')
+    each bar in [0, 1, 2, 3, 4, 5, 6, 7]
+      span.d-bar(class=`d-bar--${bar}`, aria-hidden='true')
+    each line in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+      span.d-line(class=`d-line--seq-${line}`, aria-hidden='true')
+    each label, i in labels
+      p.d-label(class=`d-label--${i}`, class=(label.start ? 'd-label--start' : undefined))!= label.text
+    .d-callout
+      p Relying party’s script running on the user agent calls navigator.credentials.get with this data
+
+mixin info-diagram-registration()
+  -
+    var labels = [
+      { text: "HTTP GET" },
+      { text: "Credentials (public key)<br>+ signed challenge" },
+      { text: "HTTP" },
+      { text: "Registered" },
+      { text: "Goes to relying<br>party’s website" },
+      { text: "Get challenge" },
+      { text: "Challenge" },
+      { text: "Challenge + get credentials command" },
+      { text: "Authorisation request (optional)" },
+      { text: "Authorised" },
+      { text: "New credentials + signed challenge" },
+      { text: "Click register button" },
+      { text: "Registered", start: true }
+    ]
+  +info-diagram-sequence('registration', "Registration sequence between the user, the user agent, the relying party and the authenticator", labels)
+
+mixin info-diagram-authentication()
+  -
+    var labels = [
+      { text: "HTTP GET" },
+      { text: "HTTP GET" },
+      { text: "HTTP" },
+      { text: "HTTP" },
+      { text: "Goes to relying<br>party’s website" },
+      { text: "Get challenge" },
+      { text: "Challenge" },
+      { text: "Challenge + get credentials command<br>+ requested credential id (optional)" },
+      { text: "Authorisation request (optional)" },
+      { text: "Authorised" },
+      { text: "Signed challenge" },
+      { text: "Click login button" },
+      { text: "Logged in", start: true }
+    ]
+  +info-diagram-sequence('authentication', "Authentication sequence between the user, the user agent, the relying party and the authenticator", labels)

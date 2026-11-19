@@ -2,31 +2,31 @@
 <urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://webauthn.me/browser-support</loc>
-    <lastmod>2026-11-12T19:39:40.654Z</lastmod>
+    <lastmod>2026-11-19T17:39:09.027Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://webauthn.me/debugger</loc>
-    <lastmod>2026-11-12T19:39:40.627Z</lastmod>
+    <lastmod>2026-11-19T17:39:09.000Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://webauthn.me/</loc>
-    <lastmod>2026-11-12T19:39:40.569Z</lastmod>
+    <lastmod>2026-11-19T17:39:08.957Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://webauthn.me/introduction</loc>
-    <lastmod>2026-11-12T19:39:40.493Z</lastmod>
+    <lastmod>2026-11-19T17:39:08.861Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://webauthn.me/passkeys</loc>
-    <lastmod>2026-11-12T19:39:40.524Z</lastmod>
+    <lastmod>2026-11-19T17:39:08.912Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
   </url>

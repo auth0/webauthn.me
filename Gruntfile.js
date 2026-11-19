@@ -42,7 +42,6 @@ module.exports = (grunt) => {
                     "dist/css/common.css": "less/common.less",
                     "dist/css/index.css": "less/index.less",
                     "dist/css/tutorial.css": "less/tutorial/index.less",
-                    "dist/css/introduction.css": "less/introduction/index.less",
                     "dist/css/passkeys.css": "less/passkeys/index.less",
                     "dist/css/debugger.css": "less/debugger/index.less",
                     "dist/css/browser-support.css": "less/browser-support/index.less",
