@@ -1,0 +1,19 @@
+//- Full-screen blurred backdrop with a dialog card. Behaviour lives in src/site/privacy-modal.js.
+.privacy-modal#privacy-modal(aria-hidden='true', data-privacy-modal)
+  .privacy-modal__dialog(role='dialog', aria-modal='true', aria-labelledby='privacy-modal-title')
+    button.privacy-modal__close(type='button', aria-label='Close', data-privacy-close)
+    .privacy-modal__header
+      h4.privacy-modal__title#privacy-modal-title Your Privacy Choices
+    .privacy-modal__body
+      p.privacy-modal__text Depending on your state of residence, including if you are a California resident, you have the right to opt out of certain sharing of personal information with third-party ad partners. We may share personal information with third-party ad partners, such as through cookies or by providing lists of email addresses for potential customers, so that we can reach them across the web with relevant ads.
+      ul.privacy-modal__list
+        li
+          p.privacy-modal__text
+            | If you wish to opt out of this sharing of your personal data in connection with cookies, please update your 
+            button.privacy-modal__list-link(type='button', data-cookie-settings) cookie settings
+            | .
+        li
+          p.privacy-modal__text
+            | If you wish to opt out of email-based sharing, provide your email address at 
+            a.privacy-modal__list-link(href='https://www.okta.com/your-privacy-choices', target='_blank', rel='noopener noreferrer') this link
+            | .

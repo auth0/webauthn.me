@@ -1,0 +1,280 @@
+// Design tokens, copied from samltool-v2 (styles/globals.css). Dark is the default theme; the
+// light overrides apply when <html data-theme> is "light" or "system-light".
+:root {
+  color-scheme: dark;
+
+  /* ---- Primitives: grays ---- */
+  --gray-0: #ffffff;
+  --gray-100: #f1f1f1;
+  --gray-200: #e5e5e5;
+  --gray-250: #dcdde1;
+  --gray-400: #ababab;
+  --gray-500: #808080;
+  --gray-550: #686868;
+  --gray-650: #4a5059;
+  --gray-800: #1e1e1e;
+  --gray-950: #000000;
+  --charcoal: #191919;
+
+  /* ---- Primitives: brand ---- */
+  --sky: #3f59e4;
+  --sky-accent: #4361fd;
+  --sky-secondary: #7994f6;
+  --cloud: #b6c9ff;
+  --violet: #7549f2;
+  --seafoam: #4cb7a3;
+  --seafoam-strong: #229682;
+  --tangerine: #e27133;
+  --tangerine-dark: #fe8f7a;
+  --seafoam-text: #1a7a6b;
+  --tangerine-text: #b0501a;
+  --periwinkle: #99a7f1;
+
+  /* ---- Primitives: type ---- */
+  --font-primary: 'Aeonik', 'Aeonik Fallback', sans-serif;
+  --font-secondary: var(--font-primary);
+  --font-mono: 'Aeonik Mono', Menlo, Monaco, Consolas, monospace;
+  --font-mono-gutter: 'Roboto Mono', Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2rem;
+
+  /* ---- Primitives: space, shape, motion ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 5rem;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-pill: 9999px;
+
+  --nav-height: 4rem;
+  --content-max: 1312px;
+  --gutter: 1rem;
+  --page-px: 1.5rem;
+  --duration-fast: 0.12s;
+  --duration-base: 0.2s;
+
+  /* ---- Semantic: surfaces ---- */
+  --color_bg_page: var(--gray-950);
+  --color_bg_layer: var(--gray-950);
+  --color_bg_layer_alternate: var(--gray-800);
+  --color_bg_layer_elevated: var(--gray-800);
+  --color_bg_panel: rgba(24, 24, 25, 0.75);
+  --color_bg_dialog: #383838;
+  --color_border_dialog: #383838;
+  --hairline: 0.03125rem;
+  --color_bg_app_bar: var(--color_bg_page);
+  --surface-tertiary: #1e1e1e;
+  --border-faint: #686868;
+
+  /* ---- Semantic: foreground ---- */
+  --color_fg_bold: var(--gray-0);
+  --color_fg_default: var(--gray-200);
+  --color_fg_muted: var(--gray-400);
+  --color_fg_link: var(--cloud);
+  --color_fg_strong: var(--sky-secondary);
+  --color_fg_success: var(--seafoam-strong);
+
+  /* ---- Semantic: borders ---- */
+  --color_border_default: rgba(220, 221, 225, 0.16);
+  --color_border_input: rgba(220, 221, 225, 0.36);
+  --color_border_hover: var(--periwinkle);
+  --color_border_focus: var(--periwinkle);
+
+  /* ---- Semantic: controls ---- */
+  --color_bg_primary: var(--sky-secondary);
+  --color_fg_on_primary: var(--charcoal);
+  --color_bg_button: transparent;
+  --color_bg_button_hover: rgba(255, 255, 255, 0.1);
+
+  /* ---- Browser status (Figma) ---- */
+  --color_bg_browser_card: #111111;
+  --color_bg_browser_tile: #191919;
+  --color_fg_outline_button: var(--gray-100);
+  --color_bg_cta_card: linear-gradient(90deg, rgba(60, 64, 104, 0.1), rgba(60, 64, 104, 0.1)), #0e0e0e;
+
+  /* ---- Tutorial stepper (Figma) ---- */
+  --color_bg_stepper: linear-gradient(90deg, rgba(60, 64, 104, 0.1), rgba(60, 64, 104, 0.1)), #0e0e0e;
+  --color_bg_step_badge: var(--gray-0);
+  --color_fg_step_badge: var(--charcoal);
+  --color_fg_step_idle: var(--gray-200);
+  --color_border_step_idle: var(--gray-200);
+  --color_bg_diagram: #1e1e1e;
+  --color_bg_diagram_node: var(--gray-200);
+  --color_bg_code_box: linear-gradient(166deg, rgba(24, 24, 25, 0.77) 0%, rgba(24, 24, 25, 0.5) 100%);
+  --color_border_input_active: #549af6;
+  --color_fg_code_text: var(--gray-0);
+  --color_bg_success: var(--seafoam);
+  --color_bg_diagram_node_active: var(--seafoam);
+
+  /* ---- Information page (Figma) ---- */
+  --color_bg_info_surface: #1e1e1e;
+  --color_border_info_surface: transparent;
+  --color_bg_info_card: linear-gradient(126.66deg, rgba(24, 24, 25, 0.77) 0%, rgba(24, 24, 25, 0.5) 100%);
+  --color_border_info_card: rgba(220, 221, 225, 0.16);
+  --color_border_info_card_strong: rgba(220, 221, 225, 0.36);
+  --color_fg_info_muted: var(--gray-200);
+  --color_fg_info_callout: var(--gray-400);
+  --color_border_info_callout: var(--gray-550);
+  --color_fg_glossary_def: var(--gray-400);
+  --color_border_info_code: var(--seafoam);
+  --seafoam-light: #7dcfc2;
+
+  /* ---- Debugger (Figma) ---- */
+  --color_bg_debugger_card: #1e1e1e;
+  --gradient_dropzone: linear-gradient(155deg, rgba(24, 24, 25, 0.77), rgba(24, 24, 25, 0.5));
+  --color_border_tab_bar: var(--gray-650);
+  --color_fg_tab_idle: var(--gray-400);
+  --color_border_field: rgba(220, 221, 225, 0.36);
+  --color_bg_field_disabled: rgba(220, 221, 225, 0.16);
+  --color_fg_field_disabled: var(--gray-550);
+  --color_bg_banner_info: rgba(67, 97, 253, 0.2);
+  --color_border_banner_info: #4361fd;
+  --color_bg_check: var(--gray-650);
+
+  /* ---- Browser support ---- */
+  --color_bg_table: #1e1e1e;
+  --color_bg_table_header: #262626;
+  --color_bg_status_yes: rgba(76, 183, 163, 0.16);
+  --color_fg_status_yes: var(--seafoam);
+  --color_bg_status_no: rgba(226, 113, 51, 0.16);
+  --color_fg_status_no: #f0905a;
+  --color_bg_status_na: rgba(255, 255, 255, 0.08);
+  --color_fg_status_na: var(--gray-400);
+  --color_bg_read_more: var(--color_bg_browser_card);
+  --color_bg_badge: rgba(255, 255, 255, 0.08);
+  --color_fg_badge: var(--sky-secondary);
+
+  /* ---- Hero / Try Auth0 ---- */
+  --functional-gray-100: #f6f6f6;
+  --functional-gray-150: #f1f1f1;
+  --color_fg_neutral: var(--gray-400);
+  --color_border_light: #dcdde129;
+  --color_bg_button_primary_hero: #1a1a1a;
+}
+
+:root,
+[data-theme='dark'],
+[data-theme='system-dark'] {
+  color-scheme: dark;
+}
+
+[data-theme='light'],
+[data-theme='system-light'] {
+  color-scheme: light;
+
+  --color_bg_page: var(--gray-0);
+  --color_bg_layer: var(--gray-0);
+  --color_bg_layer_alternate: var(--gray-100);
+  --color_bg_layer_elevated: var(--gray-100);
+  --color_bg_panel: rgba(250, 250, 250, 0.8);
+  --color_bg_dialog: #f1f1f1;
+  --color_border_dialog: #d7d7d7;
+  --hairline: 0.0625rem;
+  --color_bg_app_bar: var(--color_bg_page);
+  --surface-tertiary: var(--gray-100);
+  --border-faint: var(--gray-250);
+
+  --color_fg_bold: var(--charcoal);
+  --color_fg_default: var(--gray-650);
+  --color_fg_muted: var(--gray-550);
+  --color_fg_link: var(--sky);
+  --color_fg_strong: var(--sky);
+  --color_fg_success: var(--seafoam-text);
+
+  --color_border_default: var(--gray-250);
+  --color_border_input: var(--gray-200);
+  --color_border_hover: var(--sky);
+  --color_border_focus: var(--sky);
+
+  --color_bg_primary: var(--sky);
+  --color_fg_on_primary: var(--gray-0);
+  --color_bg_button: transparent;
+  --color_bg_button_hover: rgba(25, 25, 25, 0.06);
+
+  --color_bg_browser_card: var(--gray-0);
+  --color_bg_browser_tile: var(--gray-100);
+  --color_fg_outline_button: var(--sky);
+  --color_bg_cta_card: rgba(250, 250, 250, 0.8);
+
+  --color_bg_stepper: linear-gradient(90deg, rgba(60, 64, 104, 0.07), rgba(60, 64, 104, 0.07)), rgba(250, 250, 250, 0.8);
+  --color_bg_step_badge: var(--charcoal);
+  --color_fg_step_badge: var(--gray-0);
+  --color_fg_step_idle: var(--gray-650);
+  --color_border_step_idle: var(--gray-650);
+  --color_bg_diagram: rgba(250, 250, 250, 0.8);
+  --color_bg_diagram_node: var(--gray-100);
+  --color_bg_code_box: rgba(250, 250, 250, 0.8);
+  --color_fg_code_text: var(--gray-550);
+
+  --color_bg_info_surface: #f6f6f6;
+  --color_border_info_surface: var(--gray-250);
+  --color_bg_info_card: #f6f6f6;
+  --color_border_info_card: var(--gray-250);
+  --color_border_info_card_strong: var(--gray-250);
+  --color_fg_info_muted: var(--gray-550);
+  --color_fg_info_callout: var(--gray-550);
+  --color_border_info_callout: var(--gray-250);
+  --color_fg_glossary_def: var(--gray-650);
+
+  --color_bg_debugger_card: linear-gradient(90deg, rgba(60, 64, 104, 0.07), rgba(60, 64, 104, 0.07)), rgba(250, 250, 250, 0.8);
+  --gradient_dropzone: linear-gradient(155deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.35));
+  --color_border_tab_bar: var(--gray-250);
+  --color_fg_tab_idle: var(--gray-550);
+  --color_border_field: var(--gray-400);
+  --color_bg_field_disabled: var(--gray-100);
+  --color_fg_field_disabled: var(--gray-500);
+
+  --color_bg_table: rgba(250, 250, 250, 0.8);
+  --color_bg_table_header: #f1f1f1;
+  --color_bg_status_yes: #c9ede9;
+  --color_fg_status_yes: var(--seafoam-strong);
+  --color_bg_status_no: #ffd8d1;
+  --color_fg_status_no: #e27133;
+  --color_bg_status_na: #f1f1f1;
+  --color_fg_status_na: var(--gray-550);
+  --color_bg_read_more: var(--gray-0);
+  --color_bg_badge: #f1f1f1;
+  --color_fg_badge: var(--sky);
+
+  --color_fg_neutral: #4a5059;
+  --color_border_light: #dcdde1;
+  --color_bg_button_primary_hero: #f1f1f1;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --nav-height: 6rem;
+    --gutter: 1.5rem;
+    --page-px: 2.75rem;
+    --text-lg: 1.25rem;
+    --text-xl: 1.75rem;
+    --text-2xl: 2rem;
+    --text-3xl: 2.5rem;
+  }
+}
+
+@media (min-width: 992px) {
+  :root { --page-px: 3rem; }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --page-px: 10rem;
+    --text-2xl: 2.25rem;
+    --text-3xl: 3rem;
+  }
+}

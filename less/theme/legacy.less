@@ -1,0 +1,23 @@
+// Surfaces used by the pages that are still on the previous design (tutorial, debugger, ...).
+// They follow the active theme so those pages stay readable in light and dark mode until they
+// are redesigned from Figma.
+:root {
+  --legacy-surface-1: #202122;
+  --legacy-surface-2: var(--legacy-border);
+  --legacy-surface-3: #494848;
+  --legacy-border: var(--legacy-border);
+  --legacy-text-soft: #c3c3c3;
+  --legacy-link: #00b7ef;
+  --legacy-gray: var(--legacy-gray);
+}
+
+[data-theme='light'],
+[data-theme='system-light'] {
+  --legacy-surface-1: var(--gray-100);
+  --legacy-surface-2: var(--gray-200);
+  --legacy-surface-3: var(--gray-250);
+  --legacy-border: var(--gray-250);
+  --legacy-text-soft: var(--gray-550);
+  --legacy-link: var(--sky);
+  --legacy-gray: var(--gray-550);
+}

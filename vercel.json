@@ -25,6 +25,13 @@
             ]
         }
     ],
+    "redirects": [
+        {
+            "source": "/passkeys",
+            "destination": "/browser-support",
+            "permanent": true
+        }
+    ],
     "rewrites": [
         { 
             "source": "/", 
@@ -33,10 +40,6 @@
         {
             "source": "/introduction", 
             "destination": "/introduction.html" 
-        },
-        {
-            "source": "/passkeys", 
-            "destination": "/passkeys.html" 
         },
         {
             "source": "/debugger", 

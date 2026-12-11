@@ -1,0 +1,16 @@
+//- Page hero (copy is passed in, layout/markup mirrors samltool). `cta.attrs` are extra attributes for the link.
+mixin page-hero(hero)
+  header.page-hero
+    .page-hero__wrapper
+      .page-hero__content
+        .page-hero__hero
+          .page-hero__copy
+            .page-hero__text
+              h1.page-hero__title= hero.title
+              p.page-hero__description= hero.description
+            a.page-hero__cta(href=hero.cta.href)&attributes(hero.cta.attrs || {})= hero.cta.label
+          .page-hero__media
+            picture
+              source(media='(min-width: 1024px)', srcset='/img/auth0-castle.svg')
+              source(media='(min-width: 768px)', srcset='/img/auth0-castle-tablet.svg')
+              img.page-hero__image(src='/img/auth0-castle-mobile.svg', alt='Illustration of a castle representing secure authentication')

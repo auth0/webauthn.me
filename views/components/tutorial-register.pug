@@ -1,0 +1,48 @@
+//- Tutorial steps 1-3: register a credential.
+include tutorial-parts.pug
+
+-
+  var registerText = 'Connect a USB authenticator, or make sure your device has a built in one like TouchID, and enter your username or email address.'
+  var credentialText = 'You have created a new credential. The rawId and the public key are all that are needed to identify you. These are meant to be passed to the Relying Party.'
+
++tutorial-stepper('register', 'Register your user')
+  +tutorial-step(1, 'Register your user', 'active')
+    .tutorial-step__col
+      +step-text('Register your user', registerText)
+      form.tutorial-step__form(data-register-form)
+        .tutorial-step__code
+          label.tutorial-step__code-label(for='tutorial-username') name:
+          input.tutorial-step__input#tutorial-username(type='text', name='username', placeholder='username or email', autocomplete='off', spellcheck='false')
+        button.cta-button.cta-button--primary(type='submit', data-register-button)
+          span Register
+          img.cta-button__arrow(src='/img/icons/arrow-right-dark.svg', alt='', aria-hidden='true')
+    +tutorial-diagram()
+
+  +tutorial-step(2, 'Touch your authenticator', 'idle')
+    .tutorial-step__col
+      .tutorial-step__spinner
+        img(src=`${assetBase}loader.svg`, alt='', aria-hidden='true')
+      +step-text('Touch Your Authenticator', registerText)
+    +tutorial-diagram({ active: 'authenticator', badge: 'shield', countdown: 'icon' })
+
+  +tutorial-step(3, 'Your new credential', 'idle')
+    .tutorial-step__col
+      +step-text('Your new credential', credentialText)
+      .tutorial-step-3-up-warning.warning.hidden
+        strong Warning:&nbsp;
+        | Your authenticator device does not perform a 
+        strong test of user presence 
+        | as defined in the 
+        a(href='https://www.w3.org/TR/webauthn/#test-of-user-presence', title='WebAuthn Specification') WebAuthn Specification.
+      dl.tutorial-step__data
+        .tutorial-step__data-row
+          dt Your rawId
+          dd#tutorial-step-3-data-raw-id
+        .tutorial-step__data-row
+          dt Your Public Key
+          dd
+            pre#tutorial-step-3-data-public-key
+      button.cta-button.cta-button--primary(type='button', data-next-button)
+        span Next
+        img.cta-button__arrow(src='/img/icons/arrow-right-dark.svg', alt='', aria-hidden='true')
+    +tutorial-diagram({ active: 'browser', badge: 'tick' })

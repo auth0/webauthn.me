@@ -1,0 +1,47 @@
+// Drag-and-drop target of the Upload tab
+.debugger-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem 1.5rem;
+  border: 1px dashed var(--sky);
+  background-image: var(--gradient_dropzone);
+  backdrop-filter: blur(40px);
+  text-align: center;
+  transition: background-color var(--duration-base) ease;
+  .tablet({ padding-block: 2.5rem; });
+
+  &.is-dragover { background-color: var(--color_bg_banner_info); }
+
+  &__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    max-width: 100%;
+  }
+
+  &__title {
+    margin: 0;
+    font-family: var(--font-primary);
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 2rem;
+    letter-spacing: -0.03125rem;
+    color: var(--color_fg_bold);
+    .tablet({ font-size: 2rem; line-height: 2.5rem; });
+  }
+
+  &__text {
+    margin: 0;
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    line-height: 1.5rem;
+    color: var(--color_fg_default);
+    .tablet({ font-size: 1.125rem; line-height: 1.6875rem; letter-spacing: -0.003125rem; });
+  }
+
+  // Full width on phones and tablets, natural width on desktop
+  .cta-button { .desktop({ width: fit-content; }); }
+}

@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="layout">
+<path id="Vector" d="M6.66667 4H25.3333C26.8061 4 28 5.19391 28 6.66667V25.3333C28 26.8061 26.8061 28 25.3333 28H6.66667C5.19391 28 4 26.8061 4 25.3333V6.66667C4 5.19391 5.19391 4 6.66667 4Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#191919"/>
+<path id="Vector_2" d="M4 12H28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#191919"/>
+<circle id="Ellipse 23" cx="7.6" cy="8" r="1.2" fill="#191919"/>
+<circle id="Ellipse 24" cx="11.6" cy="8" r="1.2" fill="#191919"/>
+<circle id="Ellipse 25" cx="15.6" cy="8" r="1.2" fill="#191919"/>
+</g>
+</svg>

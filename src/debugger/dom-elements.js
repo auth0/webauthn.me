@@ -183,7 +183,7 @@ export const authenticateButton = document.getElementById(
 );
 
 export const availableIndicators = document.querySelectorAll(
-    "#debugger-auth-available-indicator"
+    "[data-authenticator-hint]"
 );
 
 export const output = {

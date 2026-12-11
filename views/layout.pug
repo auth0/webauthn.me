@@ -30,10 +30,14 @@ html(lang='en')
       meta(name="twitter:image:width" content="1024")
     
     link(rel="canonical" href="https://webauthn.me")  
-    link(href='https://fonts.googleapis.com/css?family=Roboto+Mono',
-         rel="stylesheet")
+    //- Sets data-theme before first paint so there is no flash of the wrong theme
+    script(src='/js/theme-init.js')
+    link(rel="preload", href="/fonts/Aeonik-Regular.woff2", as="font", type="font/woff2", crossorigin="anonymous")
+    link(rel="preload", href="/fonts/Aeonik-Medium.woff2", as="font", type="font/woff2", crossorigin="anonymous")
     link(rel='stylesheet', href='/css/common.css', type='text/css', media='all')
-    link(rel='shortcut icon' href='https://cdn.auth0.com/website/webauthn/favicon.png')
+    link(rel='icon', href='/favicon.ico', sizes='any')
+    link(rel='icon', href='/img/favicon.svg', type='image/svg+xml')
+    link(rel='apple-touch-icon', href='/img/apple-touch-icon.png')
 
     block stylesheets
     block prefetch
@@ -43,7 +47,6 @@ html(lang='en')
     // OneTrustScripts
     if NODE_ENV === "production"
       script(src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js", type="text/javascript", charset="UTF-8", data-domain-script="3cdc400f-b58d-4d3b-83fd-9f22770403da", id="consent-script")
-      script(src="js/ccpa-modal.js")
       script(src="js/cookie-consent.js")
 
     // Adobe Analytics script
@@ -130,18 +133,27 @@ html(lang='en')
       iframe(src="https://www.googletagmanager.com/ns.html?id=GTM-PJZ8DTR2" height="0" width="0" style="display:none;visibility:hidden")
     // End Google Tag Manager (noscript)
 
-    include header.pug
+    a.skip-link(href='#main') Skip to content
+    include components/header.pug
 
-    block content
+    main#main.site-main
+      block hero
 
-    include footer.pug
+      block sections
 
+      //- Pages still on the old design fill "content" (wrapped in .legacy-content);
+      //- redesigned pages override "page" and render full-width sections themselves
+      block page
+        .legacy-content
+          block content
+
+      block outro
+
+      include components/browser-status.pug
+
+      include components/try-auth0.pug
+
+    include components/footer.pug
+
+    script(src='/js/site.js')
     block scripts
-
-    script.
-      function topBanner() {
-        event.preventDefault();
-        document.querySelector(".top-banner").classList.add('closed');
-        document.querySelector(".top-banner-spacer").classList.add('hide');
-        document.querySelector(".header").classList.remove("top-banner-open");
-      }

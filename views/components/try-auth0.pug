@@ -1,0 +1,21 @@
+//- "Brought to you by Auth0" banner, replaces the previous footer banner.
+-
+  var tryAuth0 = {
+    title: 'WebAuthn.me is brought to you by Auth0',
+    text: 'With Auth0 you can easily add WebAuthn as a second factor to add an extra layer of security for your users.',
+    cta: 'Try Auth0 for free',
+    href: 'https://auth0.com/signup/?utm_source=webauthn.me&utm_medium=microsites&utm_campaign=devn_signup'
+  }
+
+.try-auth0
+  .try-auth0__wrapper
+    .try-auth0__content
+      .try-auth0__left
+        p.try-auth0__title= tryAuth0.title
+        p.try-auth0__subtitle= tryAuth0.text
+        .try-auth0__button
+          a.site-button.site-button--default(href=tryAuth0.href, target='_blank', rel='noopener noreferrer')
+            span= tryAuth0.cta
+      .try-auth0__right
+        .try-auth0__image-shell
+          img.try-auth0__image(src='/img/auth0-banner.svg', width='365', height='434', alt='Auth0 login form', loading='lazy')

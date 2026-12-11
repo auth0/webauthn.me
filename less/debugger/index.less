@@ -1,86 +1,20 @@
 @import "../vars.less";
-@import "./form.less";
+@import "../theme/mixins.less";
 @import "./tabs.less";
+@import "./card.less";
+@import "./dropzone.less";
+@import "./form.less";
 @import "./editor.less";
 @import "./output.less";
 
-* {
-  box-sizing: border-box;
-}
-
-.content-container {
-  max-width: 790px;
-  margin: 128px auto;
-
-  a {
-    transition: border 0.2s ease-in-out;
-
-    border-bottom: 1px solid transparent;
-
-    text-decoration: none;
-    color: @color-blue;
-
-    &:hover {
-      border-bottom-color: @color-blue;
-    }
-  }
-}
-
+// The output panels below the form still use the previous design
 .container {
   padding: 20px;
-  background: #202122;
-}
-
-.debugger-header {
-  display: flex;
-  flex-flow: column;
-}
-
-.debugger-header-title {
-  color: #fff;
-
-  h2 {
-    margin-bottom: 10px;
-  }
-
-  p {
-    margin: 0 0 20px;
-  }
-}
-
-.debugger-header-key {
-  margin: 0 0 20px;
-  img {
-    margin: 0 auto;
-    display: block;
-  }
+  background: @color-medium-gray;
 }
 
 @media (min-width: 820px) {
-  .container {
-    padding: 100px;
-  }
-
-  .debugger-header {
-    flex-flow: row;
-    justify-content: space-between;
-  }
-
-  .debugger-header-title {
-    min-width: 70%;
-
-    p {
-      margin: 0 0 45px;
-    }
-  }
-
-  .debugger-header-key {
-    margin: 0;
-
-    img {
-      margin: 0;
-    }
-  }
+  .container { padding: 100px; }
 }
 
 .warning {

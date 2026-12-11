@@ -1,0 +1,7 @@
+//- size: 'nav' (header) or 'footer'
+mixin site-logo(size)
+  span.site-logo(class=`site-logo--${size}`)
+    img.site-logo__icon(src='/img/webauthn-logo-mark.svg', alt='', aria-hidden='true', width='72', height='42')
+    span.site-logo__text
+      span.site-logo__title WebAuthn
+      span.site-logo__subtitle Playground

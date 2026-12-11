@@ -1,0 +1,50 @@
+// Panel card: title bar, info banner and the content of each tab.
+.debugger-card {
+  width: 100%;
+  border: var(--hairline) solid var(--color_border_default);
+  background: var(--color_bg_debugger_card);
+  backdrop-filter: blur(40px);
+  border-inline: 0;
+  .desktop({ border-inline: var(--hairline) solid var(--color_border_default); });
+
+  &__header {
+    display: flex;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    border-bottom: var(--hairline) solid var(--color_border_default);
+    .tablet({ padding-inline: 2.75rem; });
+    .desktop({ padding: 1rem 4rem; min-height: 4rem; });
+  }
+
+  &__title {
+    margin: 0;
+    font-family: var(--font-primary);
+    font-size: 1.125rem;
+    font-weight: 400;
+    line-height: 1.6875rem;
+    letter-spacing: -0.003125rem;
+    color: var(--color_fg_bold);
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2rem 1.5rem;
+    .tablet({ padding-inline: 2.75rem; });
+    .desktop({ padding-inline: 4rem; });
+  }
+}
+
+// Primary action under the form (Register / Authenticate / Upload)
+.debugger-card__body > .cta-button,
+.debugger-card__body > div > .cta-button {
+  .desktop({ align-self: center; });
+}
+
+// "Rotate your device" notice: portrait phones only
+.debugger-hint {
+  padding-inline: 1.5rem;
+
+  @media (min-width: 768px), (orientation: landscape) { display: none; }
+}

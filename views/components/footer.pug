@@ -1,0 +1,51 @@
+include logo.pug
+
+-
+  var footer = {
+    columns: [
+      { title: 'Powered by Auth0', links: [
+        { label: 'JWT', url: 'https://jwt.io/' },
+        { label: 'SAML Tool', url: 'https://samltool.io/' },
+        { label: 'Zanzibar Academy', url: 'https://academy.auth0.com/' },
+        { label: 'OpenID', url: 'https://openidconnect.net/' }
+      ] },
+      { title: 'Community', links: [
+        { label: 'YouTube', url: 'https://www.youtube.com/oktadev' },
+        { label: 'Twitter', url: 'https://x.com/auth0' },
+        { label: 'LinkedIn', url: 'https://www.linkedin.com/company/oktadev/' },
+        { label: 'GitHub', url: 'https://github.com/auth0/webauthn.me' }
+      ] },
+      { title: 'Legal', links: [
+        { label: 'Privacy Policy', url: 'https://www.okta.com/privacy-policy/' },
+        { label: 'Terms of Service', url: 'https://auth0.com/web-terms' },
+        { label: 'Security', url: 'https://trust.okta.com/' }
+      ], privacyButton: 'Your Privacy Choices' }
+    ],
+    copyright: 'Copyright © ' + new Date().getFullYear() + ' Okta. All rights reserved.'
+  }
+
+mixin footer-link(link)
+  li
+    a.site-footer__link(href=link.url, target='_blank', rel='noopener noreferrer')= link.label
+
+footer.site-footer
+  .site-footer__inner
+    .site-footer__top
+      +site-logo('footer')
+      .site-footer__columns
+        each column in footer.columns
+          .site-footer__column
+            span.site-footer__column-title= column.title
+            ul.site-footer__links
+              each link in column.links
+                +footer-link(link)
+              if column.privacyButton
+                li
+                  button.site-footer__link.site-footer__link-button(type='button', data-privacy-open)= column.privacyButton
+    .site-footer__bottom
+      a.site-footer__auth0(href='https://developer.auth0.com/', target='_blank', rel='noopener noreferrer', aria-label='Auth0 by Okta Developers')
+        img.site-footer__auth0-dark(src='/img/auth0-footer-logo-dark.svg', alt='', width='220', height='32')
+        img.site-footer__auth0-light(src='/img/auth0-footer-logo-light.svg', alt='', width='220', height='32')
+      span.site-footer__copyright= footer.copyright
+
+  include privacy-modal.pug

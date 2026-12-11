@@ -1,0 +1,74 @@
+//- Building blocks shared by the tutorial steppers (register and login).
+include icons.pug
+
+- var assetBase = '/img/tutorial/'
+
+//- Icon with one asset per breakpoint (desktop / tablet / mobile)
+mixin diagram-icon(name)
+  picture.tutorial-diagram__icon
+    source(media='(min-width: 1200px)', srcset=`${assetBase}${name}-desktop.svg`)
+    source(media='(min-width: 768px)', srcset=`${assetBase}${name}-tablet.svg`)
+    img(src=`${assetBase}${name}-mobile.svg`, alt='', aria-hidden='true')
+
+//- Diagram of the three parties. Options:
+//-   active:    'authenticator' | 'browser' - node highlighted in green
+//-   badge:     'shield' | 'biometrics' | 'tick' - icon shown on the active node
+//-   countdown: 'icon' | 'plain' - seconds left above the authenticator
+//-   markers:   'challenge' | 'signing' | 'done' - desktop-only labels and dots on the connectors
+mixin tutorial-diagram(options)
+  - var o = options || {}
+  .tutorial-diagram(data-active=o.active || 'none')
+    .tutorial-diagram__stage
+      span.tutorial-diagram__line.tutorial-diagram__line--first(aria-hidden='true')
+      span.tutorial-diagram__line.tutorial-diagram__line--second(aria-hidden='true')
+      if o.markers === 'signing'
+        span.tutorial-diagram__segment(aria-hidden='true')
+        img.tutorial-diagram__dot.tutorial-diagram__dot--active(src=`${assetBase}dot-active.svg`, alt='', aria-hidden='true')
+      if o.markers === 'challenge' || o.markers === 'done'
+        img.tutorial-diagram__dot.tutorial-diagram__dot--first(src=`${assetBase}dot-light.svg`, alt='', aria-hidden='true')
+        img.tutorial-diagram__dot.tutorial-diagram__dot--second(src=`${assetBase}dot-bottom-light.svg`, alt='', aria-hidden='true')
+        span.tutorial-diagram__flow-label.tutorial-diagram__flow-label--first Challenge
+        span.tutorial-diagram__flow-label.tutorial-diagram__flow-label--second= o.markers === 'done' ? 'Validated' : 'Username'
+      .tutorial-diagram__node.tutorial-diagram__node--authenticator
+        if o.countdown
+          span.tutorial-diagram__countdown
+            span(data-countdown) 30
+            if o.countdown === 'icon'
+              img(src=`${assetBase}timer.svg`, alt='', aria-hidden='true')
+        +diagram-icon('device')
+        if o.active === 'authenticator'
+          img.tutorial-diagram__badge(class=`tutorial-diagram__badge--${o.badge}`, src=`${assetBase}${o.badge}.svg`, alt='', aria-hidden='true')
+        span.tutorial-diagram__label Authenticator
+      .tutorial-diagram__node.tutorial-diagram__node--browser
+        +diagram-icon('browser')
+        if o.active === 'browser'
+          img.tutorial-diagram__badge(class=`tutorial-diagram__badge--${o.badge}`, src=`${assetBase}${o.badge}.svg`, alt='', aria-hidden='true')
+        span.tutorial-diagram__label Browser
+      .tutorial-diagram__node.tutorial-diagram__node--relying-party
+        +diagram-icon('server')
+        a.tutorial-diagram__url(href='https://webauthn.me', target='_blank', rel='noopener noreferrer') https://myapp.com
+        span.tutorial-diagram__label Relying party
+
+mixin step-text(title, text)
+  .tutorial-step__text
+    h3.tutorial-step__heading
+      block
+      if !block
+        = title
+    p.tutorial-step__description= text
+
+//- Stepper card. The block holds the steps.
+mixin tutorial-stepper(id, heading)
+  section.tutorial-stepper(data-tutorial, data-stepper=id, aria-labelledby=`${id}-title`)
+    h2.tutorial-stepper__title(id=`${id}-title`)= heading
+    .tutorial-stepper__card
+      block
+
+//- One step: a header and, while it is the active step, its panel (the block).
+mixin tutorial-step(number, title, state)
+  .tutorial-step(data-step=number, data-state=state)
+    .tutorial-step__header
+      span.tutorial-step__badge= number
+      span.tutorial-step__title= title
+    .tutorial-step__panel(hidden=(state !== 'active'))
+      block

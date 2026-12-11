@@ -23,17 +23,18 @@
     <meta name="twitter:image:height" content="512">
     <meta name="twitter:image:width" content="1024">
     <link rel="canonical" href="https://webauthn.me">
-    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono" rel="stylesheet">
+    <script src="/js/theme-init.js"></script>
+    <link rel="preload" href="/fonts/Aeonik-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="/fonts/Aeonik-Medium.woff2" as="font" type="font/woff2" crossorigin="anonymous">
     <link rel="stylesheet" href="/css/common.css" type="text/css" media="all">
-    <link rel="shortcut icon" href="https://cdn.auth0.com/website/webauthn/favicon.png">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
     <link rel="stylesheet" href="/css/tutorial.css" type="text/css" media="all">
     <link rel="prefetch" href="/introduction.html">
     <!-- OneTrustScripts-->
-    <script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" type="text/javascript" charset="UTF-8" data-domain-script="3cdc400f-b58d-4d3b-83fd-9f22770403da" id="consent-script"></script>
-    <script src="js/ccpa-modal.js"></script>
-    <script src="js/cookie-consent.js"></script>
     <!-- Adobe Analytics script-->
-    <script src="https://assets.adobedtm.com/6bb3f7663515/fea558f43eb7/launch-be034d63605e.min.js" type="text/javascript" charset="UTF-8" id="adobe-analytics-script"></script>
+    <script src="https://assets.adobedtm.com/6bb3f7663515/fea558f43eb7/launch-e7dc4271fcde-development.min.js" type="text/javascript" charset="UTF-8" id="adobe-analytics-script"></script>
     <script type="application/ld+json">
       [{
           "@context": "http://schema.org",
@@ -112,209 +113,439 @@
     <noscript>
       <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PJZ8DTR2" height="0" width="0" style="display:none;visibility:hidden"></iframe>
     </noscript>
-    <!-- End Google Tag Manager (noscript)-->
-    <header class="header">
-      <div class="header-container">
-        <div class="header-left">
-          <div class="header-crafted-by-container"><a href="https://auth0.com/developers/"><span>Crafted by</span><img src="/img/auth0-logo.svg" alt="Auth0 Logo"></a></div>
+    <!-- End Google Tag Manager (noscript)--><a class="skip-link" href="#main">Skip to content</a>
+    <div class="site-header">
+      <div class="mobile-nav">
+        <div class="mobile-nav__bar"><a class="mobile-nav__logo" href="/" aria-label="WebAuthn Playground home"><span class="site-logo site-logo--nav"><img class="site-logo__icon" src="/img/webauthn-logo-mark.svg" alt="" aria-hidden="true" width="72" height="42"><span class="site-logo__text"><span class="site-logo__title">WebAuthn</span><span class="site-logo__subtitle">Playground</span></span></span></a>
+          <button class="mobile-nav__menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-navigation" data-mobile-menu-button><span class="mobile-nav__burger"></span></button>
         </div>
-        <div class="header-right">
-          <div class="header-nav-item active"><a href="/">Tutorial</a></div>
-          <div class="header-nav-item"><a href="/introduction">Info</a></div>
-          <div class="header-nav-item"><a href="/debugger">debugger</a></div>
-          <div class="header-nav-item"><a href="/passkeys">passkeys</a></div>
+        <nav class="mobile-nav__nav" id="mobile-navigation" aria-label="mobile-navigation" data-mobile-menu>
+          <ul class="mobile-nav__items">
+            <li class="mobile-nav__item"><a class="mobile-nav__link" href="/" aria-current="page">Tutorial</a></li>
+            <li class="mobile-nav__item"><a class="mobile-nav__link" href="/introduction">Info</a></li>
+            <li class="mobile-nav__item"><a class="mobile-nav__link" href="/debugger">Debugger</a></li>
+            <li class="mobile-nav__item"><a class="mobile-nav__link" href="/browser-support">Browser support</a></li>
+            <li class="mobile-nav__item mobile-nav__item--theme"><span class="mobile-nav__theme-label">Switch theme</span>
+                  <button class="theme-toggle" type="button" role="switch" aria-checked="true" aria-label="Dark theme" data-theme-toggle><span class="theme-toggle__knob"><span class="theme-toggle__icon theme-toggle__icon--sun">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                          <path d="M7.99935 12.3327C10.3926 12.3327 12.3327 10.3926 12.3327 7.99935C12.3327 5.60611 10.3926 3.66602 7.99935 3.66602C5.60611 3.66602 3.66602 5.60611 3.66602 7.99935C3.66602 10.3926 5.60611 12.3327 7.99935 12.3327Z" fill="#4A5059" stroke="#4A5059" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                          <path d="M12.7607 12.7607L12.674 12.674M12.674 3.32732L12.7607 3.24065L12.674 3.32732ZM3.24065 12.7607L3.32732 12.674L3.24065 12.7607ZM8.00065 1.38732V1.33398V1.38732ZM8.00065 14.6673V14.614V14.6673ZM1.38732 8.00065H1.33398H1.38732ZM14.6673 8.00065H14.614H14.6673ZM3.32732 3.32732L3.24065 3.24065L3.32732 3.32732Z" stroke="#4A5059" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg></span><span class="theme-toggle__icon theme-toggle__icon--moon">
+                        <svg width="16" height="16" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                          <path d="M15.7321 9.28497C15.4952 12.7603 12.6186 15.5879 9.17596 15.7431C6.74702 15.851 4.5748 14.6903 3.27146 12.8615C2.7317 12.1125 3.02133 11.6131 3.92313 11.7818C4.36416 11.8628 4.81835 11.8965 5.29229 11.8763C8.51113 11.7413 11.1441 8.98129 11.1573 5.72188C11.1639 4.8446 10.9861 4.01457 10.6636 3.25876C10.3081 2.42198 10.736 2.02383 11.5588 2.38149C14.1655 3.50845 15.9493 6.20101 15.7321 9.28497Z" fill="#FBFBFB" stroke="#FBFBFB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg></span></span></button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <div class="desktop-nav"><a class="desktop-nav__logo" href="/" aria-label="WebAuthn Playground home"><span class="site-logo site-logo--nav"><img class="site-logo__icon" src="/img/webauthn-logo-mark.svg" alt="" aria-hidden="true" width="72" height="42"><span class="site-logo__text"><span class="site-logo__title">WebAuthn</span><span class="site-logo__subtitle">Playground</span></span></span></a>
+        <nav class="desktop-nav__nav" aria-label="desktop-navigation">
+          <ul class="desktop-nav__items">
+            <li class="desktop-nav__item"><a class="desktop-nav__link" href="/" aria-current="page">Tutorial</a></li>
+            <li class="desktop-nav__item"><a class="desktop-nav__link" href="/introduction">Info</a></li>
+            <li class="desktop-nav__item"><a class="desktop-nav__link" href="/debugger">Debugger</a></li>
+            <li class="desktop-nav__item"><a class="desktop-nav__link" href="/browser-support">Browser support</a></li>
+          </ul>
+        </nav>
+        <div class="desktop-nav__actions">
+              <button class="theme-toggle" type="button" role="switch" aria-checked="true" aria-label="Dark theme" data-theme-toggle><span class="theme-toggle__knob"><span class="theme-toggle__icon theme-toggle__icon--sun">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path d="M7.99935 12.3327C10.3926 12.3327 12.3327 10.3926 12.3327 7.99935C12.3327 5.60611 10.3926 3.66602 7.99935 3.66602C5.60611 3.66602 3.66602 5.60611 3.66602 7.99935C3.66602 10.3926 5.60611 12.3327 7.99935 12.3327Z" fill="#4A5059" stroke="#4A5059" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                      <path d="M12.7607 12.7607L12.674 12.674M12.674 3.32732L12.7607 3.24065L12.674 3.32732ZM3.24065 12.7607L3.32732 12.674L3.24065 12.7607ZM8.00065 1.38732V1.33398V1.38732ZM8.00065 14.6673V14.614V14.6673ZM1.38732 8.00065H1.33398H1.38732ZM14.6673 8.00065H14.614H14.6673ZM3.32732 3.32732L3.24065 3.24065L3.32732 3.32732Z" stroke="#4A5059" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg></span><span class="theme-toggle__icon theme-toggle__icon--moon">
+                    <svg width="16" height="16" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path d="M15.7321 9.28497C15.4952 12.7603 12.6186 15.5879 9.17596 15.7431C6.74702 15.851 4.5748 14.6903 3.27146 12.8615C2.7317 12.1125 3.02133 11.6131 3.92313 11.7818C4.36416 11.8628 4.81835 11.8965 5.29229 11.8763C8.51113 11.7413 11.1441 8.98129 11.1573 5.72188C11.1639 4.8446 10.9861 4.01457 10.6636 3.25876C10.3081 2.42198 10.736 2.02383 11.5588 2.38149C14.1655 3.50845 15.9493 6.20101 15.7321 9.28497Z" fill="#FBFBFB" stroke="#FBFBFB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg></span></span></button>
         </div>
       </div>
-    </header>
-    <div class="hero-container">
-      <div class="hero-logo"><img src="/img/webauthn-logo.svg" alt="WebAuthn Logo"></div>
-      <h3 class="hero-subtitle subtitle">Web Authentication is a new standard enabling the creation and use of strong, attested, scoped, public key-based credentials by web applications, for the purpose of strongly authenticating users using hardware authenticators.</h3>
-      <div class="hero-buttons-container"><a class="button-dark" href="/introduction" data-learn-more>Learn more</a></div>
     </div>
-    <div class="tutorial-container">
-      <div id="tutorial">
-        <div class="tutorial-step-1-container tutorial-step-container">
-                  <div class="tutorial-step-left">
-                    <div class="tutorial-step-circle"><span class="tutorial-step-number">1</span></div>
-                    <div class="tutorial-step-line"></div>
+    <main class="site-main" id="main">
+            <header class="page-hero">
+              <div class="page-hero__wrapper">
+                <div class="page-hero__content">
+                  <div class="page-hero__hero">
+                    <div class="page-hero__copy">
+                      <div class="page-hero__text">
+                        <h1 class="page-hero__title">Web Authentication</h1>
+                        <p class="page-hero__description">Web Authentication is a new standard enabling the creation and use of strong, attested, scoped, public key-based credentials by web applications, for the purpose of strongly authenticating users using hardware authenticators.</p>
+                      </div><a class="page-hero__cta" href="/introduction" data-learn-more="">Learn more</a>
+                    </div>
+                    <div class="page-hero__media">
+                      <picture>
+                        <source media="(min-width: 1024px)" srcset="/img/auth0-castle.svg">
+                        <source media="(min-width: 768px)" srcset="/img/auth0-castle-tablet.svg"><img class="page-hero__image" src="/img/auth0-castle-mobile.svg" alt="Illustration of a castle representing secure authentication">
+                      </picture>
+                    </div>
                   </div>
-          <div class="tutorial-step-content">
-            <h1 class="tutorial-step-title title">Register Your User</h1>
-            <h4 class="tutorial-step-subtitle normal">
-              Connect a USB authenticator, or make sure your device has a built in one like TouchID, and enter your username
-              or email address.
-              
-            </h4>
-            <div class="tutorial-step-1-box"><span class="tutorial-step-1-name">Name:</span>
-              <input class="tutorial-step-1-input" type="text" placeholder="Username or email">
-            </div>
-            <button class="tutorial-step-1-register button-colorful">Register</button>
-            <div class="tutorial-animation-container">
-              <object class="tutorial-animation-object" id="tutorial-step-1-animation-object" type="image/svg+xml" data="/img/animation.svg"></object>
-            </div>
-          </div>
-        </div>
-        <div class="tutorial-step-2-container tutorial-step-container">
-                  <div class="tutorial-step-left">
-                    <div class="tutorial-step-circle"><span class="tutorial-step-number">2</span></div>
-                    <div class="tutorial-step-line"></div>
-                  </div>
-          <div class="tutorial-step-content">
-            <h1 class="tutorial-step-title title">Touch Your Authenticator</h1>
-            <div class="tutorial-animation-container">
-              <object class="tutorial-animation-object" id="tutorial-step-2-animation-object" type="image/svg+xml" data="/img/animation.svg"></object>
-            </div>
-          </div>
-        </div>
-        <div class="tutorial-step-3-container tutorial-step-container">
-                  <div class="tutorial-step-left">
-                    <div class="tutorial-step-circle"><span class="tutorial-step-number">3</span></div>
-                    <div class="tutorial-step-line"></div>
-                  </div>
-          <div class="tutorial-step-content">
-            <h1 class="tutorial-step-title title">Your New Credential</h1>
-            <h4 class="tutorial-step-subtitle normal">You have created a new credential. The 
-              <pre>rawId</pre> and the public key are all that are needed to identify you. These are meant to be passed to the Relying Party.
-              
-            </h4>
-            <div class="tutorial-animation-container">
-              <object class="tutorial-animation-object" id="tutorial-step-3-animation-object" type="image/svg+xml" data="/img/animation.svg"></object>
-            </div>
-            <div class="tutorial-step-3-up-warning warning hidden"><strong>Warning: </strong>Your authenticator device does not perform a <strong>test of user presence </strong>as defined in the <a href="https://www.w3.org/TR/webauthn/#test-of-user-presence" title="WebAuthn Specification">WebAuthn Specification.</a></div>
-            <div class="tutorial-step-3-data-container">
-              <div class="tutorial-step-3-data-left">
-                <h3 class="tutorial-step-3-data-title">Your rawId</h3><code class="tutorial-code-container" id="tutorial-step-3-data-raw-id"></code>
+                </div>
               </div>
-              <div class="tutorial-step-3-data-right">
-                <h3 class="tutorial-step-3-data-title">Your Public Key</h3>
-                <pre class="tutorial-code-container" id="tutorial-step-3-data-public-key"></pre>
+            </header>
+            <section class="tutorial-stepper" data-tutorial data-stepper="register" aria-labelledby="register-title">
+              <h2 class="tutorial-stepper__title" id="register-title">Register your user</h2>
+              <div class="tutorial-stepper__card">
+                      <div class="tutorial-step" data-step="1" data-state="active">
+                        <div class="tutorial-step__header"><span class="tutorial-step__badge">1</span><span class="tutorial-step__title">Register your user</span></div>
+                        <div class="tutorial-step__panel">
+                          <div class="tutorial-step__col">
+                                  <div class="tutorial-step__text">
+                                    <h3 class="tutorial-step__heading">Register your user
+                                    </h3>
+                                    <p class="tutorial-step__description">Connect a USB authenticator, or make sure your device has a built in one like TouchID, and enter your username or email address.</p>
+                                  </div>
+                            <form class="tutorial-step__form" data-register-form>
+                              <div class="tutorial-step__code">
+                                <label class="tutorial-step__code-label" for="tutorial-username">name:</label>
+                                <input class="tutorial-step__input" id="tutorial-username" type="text" name="username" placeholder="username or email" autocomplete="off" spellcheck="false">
+                              </div>
+                              <button class="cta-button cta-button--primary" type="submit" data-register-button><span>Register</span><img class="cta-button__arrow" src="/img/icons/arrow-right-dark.svg" alt="" aria-hidden="true"></button>
+                            </form>
+                          </div>
+                                <div class="tutorial-diagram" data-active="none">
+                                  <div class="tutorial-diagram__stage"><span class="tutorial-diagram__line tutorial-diagram__line--first" aria-hidden="true"></span><span class="tutorial-diagram__line tutorial-diagram__line--second" aria-hidden="true"></span>
+                                    <div class="tutorial-diagram__node tutorial-diagram__node--authenticator">
+                                            <picture class="tutorial-diagram__icon">
+                                              <source media="(min-width: 1200px)" srcset="/img/tutorial/device-desktop.svg">
+                                              <source media="(min-width: 768px)" srcset="/img/tutorial/device-tablet.svg"><img src="/img/tutorial/device-mobile.svg" alt="" aria-hidden="true">
+                                            </picture><span class="tutorial-diagram__label">Authenticator</span>
+                                    </div>
+                                    <div class="tutorial-diagram__node tutorial-diagram__node--browser">
+                                            <picture class="tutorial-diagram__icon">
+                                              <source media="(min-width: 1200px)" srcset="/img/tutorial/browser-desktop.svg">
+                                              <source media="(min-width: 768px)" srcset="/img/tutorial/browser-tablet.svg"><img src="/img/tutorial/browser-mobile.svg" alt="" aria-hidden="true">
+                                            </picture><span class="tutorial-diagram__label">Browser</span>
+                                    </div>
+                                    <div class="tutorial-diagram__node tutorial-diagram__node--relying-party">
+                                            <picture class="tutorial-diagram__icon">
+                                              <source media="(min-width: 1200px)" srcset="/img/tutorial/server-desktop.svg">
+                                              <source media="(min-width: 768px)" srcset="/img/tutorial/server-tablet.svg"><img src="/img/tutorial/server-mobile.svg" alt="" aria-hidden="true">
+                                            </picture><a class="tutorial-diagram__url" href="https://webauthn.me" target="_blank" rel="noopener noreferrer">https://myapp.com</a><span class="tutorial-diagram__label">Relying party</span>
+                                    </div>
+                                  </div>
+                                </div>
+                        </div>
+                      </div>
+                      <div class="tutorial-step" data-step="2" data-state="idle">
+                        <div class="tutorial-step__header"><span class="tutorial-step__badge">2</span><span class="tutorial-step__title">Touch your authenticator</span></div>
+                        <div class="tutorial-step__panel" hidden>
+                          <div class="tutorial-step__col">
+                            <div class="tutorial-step__spinner"><img src="/img/tutorial/loader.svg" alt="" aria-hidden="true"></div>
+                                  <div class="tutorial-step__text">
+                                    <h3 class="tutorial-step__heading">Touch Your Authenticator
+                                    </h3>
+                                    <p class="tutorial-step__description">Connect a USB authenticator, or make sure your device has a built in one like TouchID, and enter your username or email address.</p>
+                                  </div>
+                          </div>
+                                <div class="tutorial-diagram" data-active="authenticator">
+                                  <div class="tutorial-diagram__stage"><span class="tutorial-diagram__line tutorial-diagram__line--first" aria-hidden="true"></span><span class="tutorial-diagram__line tutorial-diagram__line--second" aria-hidden="true"></span>
+                                    <div class="tutorial-diagram__node tutorial-diagram__node--authenticator"><span class="tutorial-diagram__countdown"><span data-countdown>30</span><img src="/img/tutorial/timer.svg" alt="" aria-hidden="true"></span>
+                                            <picture class="tutorial-diagram__icon">
+                                              <source media="(min-width: 1200px)" srcset="/img/tutorial/device-desktop.svg">
+                                              <source media="(min-width: 768px)" srcset="/img/tutorial/device-tablet.svg"><img src="/img/tutorial/device-mobile.svg" alt="" aria-hidden="true">
+                                            </picture><img class="tutorial-diagram__badge tutorial-diagram__badge--shield" src="/img/tutorial/shield.svg" alt="" aria-hidden="true"><span class="tutorial-diagram__label">Authenticator</span>
+                                    </div>
+                                    <div class="tutorial-diagram__node tutorial-diagram__node--browser">
+                                            <picture class="tutorial-diagram__icon">
+                                              <source media="(min-width: 1200px)" srcset="/img/tutorial/browser-desktop.svg">
+                                              <source media="(min-width: 768px)" srcset="/img/tutorial/browser-tablet.svg"><img src="/img/tutorial/browser-mobile.svg" alt="" aria-hidden="true">
+                                            </picture><span class="tutorial-diagram__label">Browser</span>
+                                    </div>
+                                    <div class="tutorial-diagram__node tutorial-diagram__node--relying-party">
+                                            <picture class="tutorial-diagram__icon">
+                                              <source media="(min-width: 1200px)" srcset="/img/tutorial/server-desktop.svg">
+                                              <source media="(min-width: 768px)" srcset="/img/tutorial/server-tablet.svg"><img src="/img/tutorial/server-mobile.svg" alt="" aria-hidden="true">
+                                            </picture><a class="tutorial-diagram__url" href="https://webauthn.me" target="_blank" rel="noopener noreferrer">https://myapp.com</a><span class="tutorial-diagram__label">Relying party</span>
+                                    </div>
+                                  </div>
+                                </div>
+                        </div>
+                      </div>
+                      <div class="tutorial-step" data-step="3" data-state="idle">
+                        <div class="tutorial-step__header"><span class="tutorial-step__badge">3</span><span class="tutorial-step__title">Your new credential</span></div>
+                        <div class="tutorial-step__panel" hidden>
+                          <div class="tutorial-step__col">
+                                  <div class="tutorial-step__text">
+                                    <h3 class="tutorial-step__heading">Your new credential
+                                    </h3>
+                                    <p class="tutorial-step__description">You have created a new credential. The rawId and the public key are all that are needed to identify you. These are meant to be passed to the Relying Party.</p>
+                                  </div>
+                            <div class="tutorial-step-3-up-warning warning hidden"><strong>Warning:&nbsp;</strong>Your authenticator device does not perform a <strong>test of user presence </strong>as defined in the <a href="https://www.w3.org/TR/webauthn/#test-of-user-presence" title="WebAuthn Specification">WebAuthn Specification.</a></div>
+                            <dl class="tutorial-step__data">
+                              <div class="tutorial-step__data-row">
+                                <dt>Your rawId</dt>
+                                <dd id="tutorial-step-3-data-raw-id"></dd>
+                              </div>
+                              <div class="tutorial-step__data-row">
+                                <dt>Your Public Key</dt>
+                                <dd>
+                                  <pre id="tutorial-step-3-data-public-key"></pre>
+                                </dd>
+                              </div>
+                            </dl>
+                            <button class="cta-button cta-button--primary" type="button" data-next-button><span>Next</span><img class="cta-button__arrow" src="/img/icons/arrow-right-dark.svg" alt="" aria-hidden="true"></button>
+                          </div>
+                                <div class="tutorial-diagram" data-active="browser">
+                                  <div class="tutorial-diagram__stage"><span class="tutorial-diagram__line tutorial-diagram__line--first" aria-hidden="true"></span><span class="tutorial-diagram__line tutorial-diagram__line--second" aria-hidden="true"></span>
+                                    <div class="tutorial-diagram__node tutorial-diagram__node--authenticator">
+                                            <picture class="tutorial-diagram__icon">
+                                              <source media="(min-width: 1200px)" srcset="/img/tutorial/device-desktop.svg">
+                                              <source media="(min-width: 768px)" srcset="/img/tutorial/device-tablet.svg"><img src="/img/tutorial/device-mobile.svg" alt="" aria-hidden="true">
+                                            </picture><span class="tutorial-diagram__label">Authenticator</span>
+                                    </div>
+                                    <div class="tutorial-diagram__node tutorial-diagram__node--browser">
+                                            <picture class="tutorial-diagram__icon">
+                                              <source media="(min-width: 1200px)" srcset="/img/tutorial/browser-desktop.svg">
+                                              <source media="(min-width: 768px)" srcset="/img/tutorial/browser-tablet.svg"><img src="/img/tutorial/browser-mobile.svg" alt="" aria-hidden="true">
+                                            </picture><img class="tutorial-diagram__badge tutorial-diagram__badge--tick" src="/img/tutorial/tick.svg" alt="" aria-hidden="true"><span class="tutorial-diagram__label">Browser</span>
+                                    </div>
+                                    <div class="tutorial-diagram__node tutorial-diagram__node--relying-party">
+                                            <picture class="tutorial-diagram__icon">
+                                              <source media="(min-width: 1200px)" srcset="/img/tutorial/server-desktop.svg">
+                                              <source media="(min-width: 768px)" srcset="/img/tutorial/server-tablet.svg"><img src="/img/tutorial/server-mobile.svg" alt="" aria-hidden="true">
+                                            </picture><a class="tutorial-diagram__url" href="https://webauthn.me" target="_blank" rel="noopener noreferrer">https://myapp.com</a><span class="tutorial-diagram__label">Relying party</span>
+                                    </div>
+                                  </div>
+                                </div>
+                        </div>
+                      </div>
               </div>
-            </div>
-            <button class="tutorial-step-3-next button-colorful">Next</button>
-          </div>
-        </div>
-        <div class="tutorial-step-4-container tutorial-step-container">
-                  <div class="tutorial-step-left">
-                    <div class="tutorial-step-circle"><span class="tutorial-step-number">4</span></div>
-                    <div class="tutorial-step-line"></div>
-                  </div>
-          <div class="tutorial-step-content">
-            <h1 class="tutorial-step-title title">Authenticate With Your Credential</h1>
-            <h4 class="tutorial-step-subtitle normal">Using the 
-              <pre>rawId</pre> you can authenticate as the user you just created.
-              
-            </h4>
-            <div class="tutorial-step-4-data-container"><div class="tutorial-step-4-allow-credentials-container">
-
-<pre><code>allowCredentials: [
+            </section>
+            <section class="tutorial-stepper" data-tutorial data-stepper="login" aria-labelledby="login-title">
+              <h2 class="tutorial-stepper__title" id="login-title">Authenticate with your credential</h2>
+              <div class="tutorial-stepper__card">
+                      <div class="tutorial-step" data-step="1" data-state="active">
+                        <div class="tutorial-step__header"><span class="tutorial-step__badge">1</span><span class="tutorial-step__title">Authenticate with your credential</span></div>
+                        <div class="tutorial-step__panel">
+                          <div class="tutorial-step__col">
+                                  <div class="tutorial-step__text">
+                                    <h3 class="tutorial-step__heading">Authenticate with <br class="tutorial-step__break">your credential
+                                    </h3>
+                                    <p class="tutorial-step__description">Verify again your identity by selecting one of the options that your browser provides you.</p>
+                                  </div>
+                            <div class="tutorial-step__form">
+                              <div class="tutorial-step__code-box">
+                                <pre class="tutorial-step__code-text">allowCredentials: [
   {
     type: 'public-key',
-    id: <div class="tutorial-step-4-allow-credentials-id-container"><code class="tutorial-step-4-allow-credentials-id-code"></code></div>
+    id: <code class="tutorial-step__id tutorial-step-4-allow-credentials-id-code" data-raw-id data-empty="Register first to get your rawId"></code>
   }
-],</code></pre>
-
-</div>
-
+],</pre>
+                              </div>
+                              <button class="cta-button cta-button--primary" type="button" data-login-button disabled><span>Login</span><img class="cta-button__arrow" src="/img/icons/arrow-right-dark.svg" alt="" aria-hidden="true"></button>
+                            </div>
+                          </div>
+                                <div class="tutorial-diagram" data-active="none">
+                                  <div class="tutorial-diagram__stage"><span class="tutorial-diagram__line tutorial-diagram__line--first" aria-hidden="true"></span><span class="tutorial-diagram__line tutorial-diagram__line--second" aria-hidden="true"></span><img class="tutorial-diagram__dot tutorial-diagram__dot--first" src="/img/tutorial/dot-light.svg" alt="" aria-hidden="true"><img class="tutorial-diagram__dot tutorial-diagram__dot--second" src="/img/tutorial/dot-bottom-light.svg" alt="" aria-hidden="true"><span class="tutorial-diagram__flow-label tutorial-diagram__flow-label--first">Challenge</span><span class="tutorial-diagram__flow-label tutorial-diagram__flow-label--second">Username</span>
+                                    <div class="tutorial-diagram__node tutorial-diagram__node--authenticator">
+                                            <picture class="tutorial-diagram__icon">
+                                              <source media="(min-width: 1200px)" srcset="/img/tutorial/device-desktop.svg">
+                                              <source media="(min-width: 768px)" srcset="/img/tutorial/device-tablet.svg"><img src="/img/tutorial/device-mobile.svg" alt="" aria-hidden="true">
+                                            </picture><span class="tutorial-diagram__label">Authenticator</span>
+                                    </div>
+                                    <div class="tutorial-diagram__node tutorial-diagram__node--browser">
+                                            <picture class="tutorial-diagram__icon">
+                                              <source media="(min-width: 1200px)" srcset="/img/tutorial/browser-desktop.svg">
+                                              <source media="(min-width: 768px)" srcset="/img/tutorial/browser-tablet.svg"><img src="/img/tutorial/browser-mobile.svg" alt="" aria-hidden="true">
+                                            </picture><span class="tutorial-diagram__label">Browser</span>
+                                    </div>
+                                    <div class="tutorial-diagram__node tutorial-diagram__node--relying-party">
+                                            <picture class="tutorial-diagram__icon">
+                                              <source media="(min-width: 1200px)" srcset="/img/tutorial/server-desktop.svg">
+                                              <source media="(min-width: 768px)" srcset="/img/tutorial/server-tablet.svg"><img src="/img/tutorial/server-mobile.svg" alt="" aria-hidden="true">
+                                            </picture><a class="tutorial-diagram__url" href="https://webauthn.me" target="_blank" rel="noopener noreferrer">https://myapp.com</a><span class="tutorial-diagram__label">Relying party</span>
+                                    </div>
+                                  </div>
+                                </div>
+                        </div>
+                      </div>
+                      <div class="tutorial-step" data-step="2" data-state="idle">
+                        <div class="tutorial-step__header"><span class="tutorial-step__badge">2</span><span class="tutorial-step__title">Touch your authenticator</span></div>
+                        <div class="tutorial-step__panel" hidden>
+                          <div class="tutorial-step__col">
+                            <div class="tutorial-step__spinner"><img src="/img/tutorial/loader.svg" alt="" aria-hidden="true"></div>
+                                  <div class="tutorial-step__text">
+                                    <h3 class="tutorial-step__heading">Touch Your Authenticator
+                                    </h3>
+                                    <p class="tutorial-step__description">Connect a USB authenticator, or make sure your device has a built in one like TouchID, and enter your username or email address.</p>
+                                  </div>
+                          </div>
+                                <div class="tutorial-diagram" data-active="authenticator">
+                                  <div class="tutorial-diagram__stage"><span class="tutorial-diagram__line tutorial-diagram__line--first" aria-hidden="true"></span><span class="tutorial-diagram__line tutorial-diagram__line--second" aria-hidden="true"></span><span class="tutorial-diagram__segment" aria-hidden="true"></span><img class="tutorial-diagram__dot tutorial-diagram__dot--active" src="/img/tutorial/dot-active.svg" alt="" aria-hidden="true">
+                                    <div class="tutorial-diagram__node tutorial-diagram__node--authenticator"><span class="tutorial-diagram__countdown"><span data-countdown>30</span></span>
+                                            <picture class="tutorial-diagram__icon">
+                                              <source media="(min-width: 1200px)" srcset="/img/tutorial/device-desktop.svg">
+                                              <source media="(min-width: 768px)" srcset="/img/tutorial/device-tablet.svg"><img src="/img/tutorial/device-mobile.svg" alt="" aria-hidden="true">
+                                            </picture><img class="tutorial-diagram__badge tutorial-diagram__badge--biometrics" src="/img/tutorial/biometrics.svg" alt="" aria-hidden="true"><span class="tutorial-diagram__label">Authenticator</span>
+                                    </div>
+                                    <div class="tutorial-diagram__node tutorial-diagram__node--browser">
+                                            <picture class="tutorial-diagram__icon">
+                                              <source media="(min-width: 1200px)" srcset="/img/tutorial/browser-desktop.svg">
+                                              <source media="(min-width: 768px)" srcset="/img/tutorial/browser-tablet.svg"><img src="/img/tutorial/browser-mobile.svg" alt="" aria-hidden="true">
+                                            </picture><span class="tutorial-diagram__label">Browser</span>
+                                    </div>
+                                    <div class="tutorial-diagram__node tutorial-diagram__node--relying-party">
+                                            <picture class="tutorial-diagram__icon">
+                                              <source media="(min-width: 1200px)" srcset="/img/tutorial/server-desktop.svg">
+                                              <source media="(min-width: 768px)" srcset="/img/tutorial/server-tablet.svg"><img src="/img/tutorial/server-mobile.svg" alt="" aria-hidden="true">
+                                            </picture><a class="tutorial-diagram__url" href="https://webauthn.me" target="_blank" rel="noopener noreferrer">https://myapp.com</a><span class="tutorial-diagram__label">Relying party</span>
+                                    </div>
+                                  </div>
+                                </div>
+                        </div>
+                      </div>
+                      <div class="tutorial-step" data-step="3" data-state="idle">
+                        <div class="tutorial-step__header"><span class="tutorial-step__badge">3</span><span class="tutorial-step__title">Login successful</span></div>
+                        <div class="tutorial-step__panel" hidden>
+                          <div class="tutorial-step__col">
+                            <div class="tutorial-step__spinner tutorial-step__spinner--success"><img src="/img/tutorial/check.svg" alt="" aria-hidden="true"></div>
+                                  <div class="tutorial-step__text">
+                                    <h3 class="tutorial-step__heading">Login successful
+                                    </h3>
+                                    <p class="tutorial-step__description">The relying party validated the signature with the public key you registered, so you are now logged in.</p>
+                                  </div>
+                          </div>
+                                <div class="tutorial-diagram" data-active="browser">
+                                  <div class="tutorial-diagram__stage"><span class="tutorial-diagram__line tutorial-diagram__line--first" aria-hidden="true"></span><span class="tutorial-diagram__line tutorial-diagram__line--second" aria-hidden="true"></span><img class="tutorial-diagram__dot tutorial-diagram__dot--first" src="/img/tutorial/dot-light.svg" alt="" aria-hidden="true"><img class="tutorial-diagram__dot tutorial-diagram__dot--second" src="/img/tutorial/dot-bottom-light.svg" alt="" aria-hidden="true"><span class="tutorial-diagram__flow-label tutorial-diagram__flow-label--first">Challenge</span><span class="tutorial-diagram__flow-label tutorial-diagram__flow-label--second">Validated</span>
+                                    <div class="tutorial-diagram__node tutorial-diagram__node--authenticator">
+                                            <picture class="tutorial-diagram__icon">
+                                              <source media="(min-width: 1200px)" srcset="/img/tutorial/device-desktop.svg">
+                                              <source media="(min-width: 768px)" srcset="/img/tutorial/device-tablet.svg"><img src="/img/tutorial/device-mobile.svg" alt="" aria-hidden="true">
+                                            </picture><span class="tutorial-diagram__label">Authenticator</span>
+                                    </div>
+                                    <div class="tutorial-diagram__node tutorial-diagram__node--browser">
+                                            <picture class="tutorial-diagram__icon">
+                                              <source media="(min-width: 1200px)" srcset="/img/tutorial/browser-desktop.svg">
+                                              <source media="(min-width: 768px)" srcset="/img/tutorial/browser-tablet.svg"><img src="/img/tutorial/browser-mobile.svg" alt="" aria-hidden="true">
+                                            </picture><img class="tutorial-diagram__badge tutorial-diagram__badge--tick" src="/img/tutorial/tick.svg" alt="" aria-hidden="true"><span class="tutorial-diagram__label">Browser</span>
+                                    </div>
+                                    <div class="tutorial-diagram__node tutorial-diagram__node--relying-party">
+                                            <picture class="tutorial-diagram__icon">
+                                              <source media="(min-width: 1200px)" srcset="/img/tutorial/server-desktop.svg">
+                                              <source media="(min-width: 768px)" srcset="/img/tutorial/server-tablet.svg"><img src="/img/tutorial/server-mobile.svg" alt="" aria-hidden="true">
+                                            </picture><a class="tutorial-diagram__url" href="https://webauthn.me" target="_blank" rel="noopener noreferrer">https://myapp.com</a><span class="tutorial-diagram__label">Relying party</span>
+                                    </div>
+                                  </div>
+                                </div>
+                        </div>
+                      </div>
+              </div>
+            </section>
+      <div class="legacy-content">
+        <div class="hidden" id="tutorial-error-message">
+          <div class="error">
+            <h2>Oops!</h2>
+            <p class="intro">Looks like your browser does not support the web authentication API, or it doesn't support public key-based credentials.</p>
+            <p>You won't be able to follow along with the interactive tutorial, or try the debugger but you can still get more information on the web authentication API.</p><a class="button-colorful" href="/introduction">Learn more</a>
+          </div>
+        </div>
+        <div class="modal">
+          <div class="modal-header"><span>Oops, something went wrong!</span>
+            <button class="modal-header-close-button">&times;</button>
+          </div>
+          <div class="modal-body"><span class="modal-message"></span></div>
+        </div>
+      </div>
+      <section class="start-building" aria-labelledby="start-building-title">
+        <div class="start-building__card">
+          <div class="start-building__text">
+            <h2 class="start-building__title" id="start-building-title">Start building your web authentication</h2>
+            <p class="start-building__description">Now you can try the debugger to play with all options</p>
+            <div class="start-building__buttons"><a class="cta-button cta-button--primary" href="/debugger"><span>Try the debugger</span><img class="cta-button__arrow" src="/img/icons/arrow-right-dark.svg" alt="" aria-hidden="true"></a><a class="cta-button cta-button--outline" href="/introduction"><span>Learn More</span><img class="cta-button__arrow themed-icon--light" src="/img/icons/arrow-right-light.svg" alt="" aria-hidden="true"><img class="cta-button__arrow themed-icon--dark" src="/img/icons/arrow-right-dark.svg" alt="" aria-hidden="true"></a>
             </div>
-            <button class="tutorial-step-4-login button-colorful">Login</button>
-            <div class="tutorial-animation-container">
-              <object class="tutorial-animation-object" id="tutorial-step-4-animation-object" type="image/svg+xml" data="/img/animation.svg"></object>
+          </div>
+          <picture class="start-building__art">
+            <source media="(min-width: 992px)" srcset="/img/cta-card/mark-desktop.svg">
+            <source media="(min-width: 768px)" srcset="/img/cta-card/mark-tablet.svg"><img class="start-building__mark" src="/img/cta-card/mark-mobile.svg" alt="" aria-hidden="true">
+          </picture>
+        </div>
+      </section>
+      <section class="browser-status" aria-labelledby="browser-status-title">
+        <div class="browser-status__inner">
+          <div class="browser-status__intro">
+            <div class="browser-status__text">
+              <h2 class="browser-status__title" id="browser-status-title">Browser Status</h2>
+              <p class="browser-status__description">Web Authentication is (partially) supported <br class="browser-status__break"> in most modern browsers.</p>
+            </div><a class="cta-button cta-button--outline" href="/browser-support"><span>Test your browser</span><img class="cta-button__arrow themed-icon--light" src="/img/icons/arrow-right-light.svg" alt="" aria-hidden="true"><img class="cta-button__arrow themed-icon--dark" src="/img/icons/arrow-right-dark.svg" alt="" aria-hidden="true"></a>
+          </div>
+          <ul class="browser-status__cards">
+                  <li class="browser-status__card"><span class="browser-status__tile"><span class="browser-status__logo"><img class="browser-status__logo-image browser-status__logo-image--chrome" src="/img/browser-status/chrome.png" alt="" width="32" height="32" loading="lazy"></span></span><span class="browser-status__name">Chrome</span></li>
+                  <li class="browser-status__card"><span class="browser-status__tile"><span class="browser-status__logo"><img class="browser-status__logo-image browser-status__logo-image--firefox" src="/img/browser-status/firefox.png" alt="" width="32" height="32" loading="lazy"></span></span><span class="browser-status__name">Firefox</span></li>
+                  <li class="browser-status__card"><span class="browser-status__tile"><span class="browser-status__logo"><img class="browser-status__logo-image browser-status__logo-image--edge" src="/img/browser-status/edge.png" alt="" width="32" height="32" loading="lazy"></span></span><span class="browser-status__name">Edge</span></li>
+                  <li class="browser-status__card"><span class="browser-status__tile"><img class="browser-status__plus themed-icon--light" src="/img/icons/plus-light.svg" alt="" aria-hidden="true"><img class="browser-status__plus themed-icon--dark" src="/img/icons/plus-dark.svg" alt="" aria-hidden="true"></span><span class="browser-status__name">More</span></li>
+          </ul>
+        </div>
+      </section>
+      <div class="try-auth0">
+        <div class="try-auth0__wrapper">
+          <div class="try-auth0__content">
+            <div class="try-auth0__left">
+              <p class="try-auth0__title">WebAuthn.me is brought to you by Auth0</p>
+              <p class="try-auth0__subtitle">With Auth0 you can easily add WebAuthn as a second factor to add an extra layer of security for your users.</p>
+              <div class="try-auth0__button"><a class="site-button site-button--default" href="https://auth0.com/signup/?utm_source=webauthn.me&amp;utm_medium=microsites&amp;utm_campaign=devn_signup" target="_blank" rel="noopener noreferrer"><span>Try Auth0 for free</span></a></div>
+            </div>
+            <div class="try-auth0__right">
+              <div class="try-auth0__image-shell"><img class="try-auth0__image" src="/img/auth0-banner.svg" width="365" height="434" alt="Auth0 login form" loading="lazy"></div>
             </div>
           </div>
         </div>
-        <div class="tutorial-step-5-container tutorial-step-container">
-                  <div class="tutorial-step-left">
-                    <div class="tutorial-step-circle"><span class="tutorial-step-number">5</span></div>
-                    <div class="tutorial-step-line"></div>
-                  </div>
-          <div class="tutorial-step-content">
-            <h1 class="tutorial-step-title title">Touch Your Authenticator</h1>
-            <div class="tutorial-animation-container">
-              <object class="tutorial-animation-object" id="tutorial-step-5-animation-object" type="image/svg+xml" data="/img/animation.svg"></object>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__top"><span class="site-logo site-logo--footer"><img class="site-logo__icon" src="/img/webauthn-logo-mark.svg" alt="" aria-hidden="true" width="72" height="42"><span class="site-logo__text"><span class="site-logo__title">WebAuthn</span><span class="site-logo__subtitle">Playground</span></span></span>
+          <div class="site-footer__columns">
+            <div class="site-footer__column"><span class="site-footer__column-title">Powered by Auth0</span>
+              <ul class="site-footer__links">
+                    <li><a class="site-footer__link" href="https://jwt.io/" target="_blank" rel="noopener noreferrer">JWT</a></li>
+                    <li><a class="site-footer__link" href="https://samltool.io/" target="_blank" rel="noopener noreferrer">SAML Tool</a></li>
+                    <li><a class="site-footer__link" href="https://academy.auth0.com/" target="_blank" rel="noopener noreferrer">Zanzibar Academy</a></li>
+                    <li><a class="site-footer__link" href="https://openidconnect.net/" target="_blank" rel="noopener noreferrer">OpenID</a></li>
+              </ul>
+            </div>
+            <div class="site-footer__column"><span class="site-footer__column-title">Community</span>
+              <ul class="site-footer__links">
+                    <li><a class="site-footer__link" href="https://www.youtube.com/oktadev" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+                    <li><a class="site-footer__link" href="https://x.com/auth0" target="_blank" rel="noopener noreferrer">Twitter</a></li>
+                    <li><a class="site-footer__link" href="https://www.linkedin.com/company/oktadev/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                    <li><a class="site-footer__link" href="https://github.com/auth0/webauthn.me" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              </ul>
+            </div>
+            <div class="site-footer__column"><span class="site-footer__column-title">Legal</span>
+              <ul class="site-footer__links">
+                    <li><a class="site-footer__link" href="https://www.okta.com/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></li>
+                    <li><a class="site-footer__link" href="https://auth0.com/web-terms" target="_blank" rel="noopener noreferrer">Terms of Service</a></li>
+                    <li><a class="site-footer__link" href="https://trust.okta.com/" target="_blank" rel="noopener noreferrer">Security</a></li>
+                <li>
+                  <button class="site-footer__link site-footer__link-button" type="button" data-privacy-open>Your Privacy Choices</button>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
-        <div class="tutorial-step-6-container tutorial-step-container">
-                  <div class="tutorial-step-left">
-                    <div class="tutorial-step-circle"><span class="tutorial-step-number">6</span></div>
-                  </div>
-          <div class="tutorial-step-content">
-            <h1 class="tutorial-step-title title">Login Successful</h1>
-            <div class="tutorial-animation-container">
-              <object class="tutorial-animation-object" id="tutorial-step-6-animation-object" type="image/svg+xml" data="/img/animation.svg"></object>
-            </div>
+        <div class="site-footer__bottom"><a class="site-footer__auth0" href="https://developer.auth0.com/" target="_blank" rel="noopener noreferrer" aria-label="Auth0 by Okta Developers"><img class="site-footer__auth0-dark" src="/img/auth0-footer-logo-dark.svg" alt="" width="220" height="32"><img class="site-footer__auth0-light" src="/img/auth0-footer-logo-light.svg" alt="" width="220" height="32"></a><span class="site-footer__copyright">Copyright © 2026 Okta. All rights reserved.</span></div>
+      </div>
+      <div class="privacy-modal" id="privacy-modal" aria-hidden="true" data-privacy-modal>
+        <div class="privacy-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title">
+          <button class="privacy-modal__close" type="button" aria-label="Close" data-privacy-close></button>
+          <div class="privacy-modal__header">
+            <h4 class="privacy-modal__title" id="privacy-modal-title">Your Privacy Choices</h4>
+          </div>
+          <div class="privacy-modal__body">
+            <p class="privacy-modal__text">Depending on your state of residence, including if you are a California resident, you have the right to opt out of certain sharing of personal information with third-party ad partners. We may share personal information with third-party ad partners, such as through cookies or by providing lists of email addresses for potential customers, so that we can reach them across the web with relevant ads.</p>
+            <ul class="privacy-modal__list">
+              <li>
+                <p class="privacy-modal__text">If you wish to opt out of this sharing of your personal data in connection with cookies, please update your 
+                  <button class="privacy-modal__list-link" type="button" data-cookie-settings>cookie settings</button>.
+                </p>
+              </li>
+              <li>
+                <p class="privacy-modal__text">If you wish to opt out of email-based sharing, provide your email address at <a class="privacy-modal__list-link" href="https://www.okta.com/your-privacy-choices" target="_blank" rel="noopener noreferrer">this link</a>.</p>
+              </li>
+            </ul>
           </div>
         </div>
-        <div class="tutorial-try-the-debugger-container">
-          <div class="tutorial-try-the-debugger-left">
-            <h1>Now you can try the debugger to play with all options</h1>
-          </div>
-          <div class="tutorial-try-the-debugger-right"><a class="tutorial-try-the-debugger-learn-more button-dark" href="/introduction">Learn more</a><a class="tutorial-try-the-debugger-try button-colorful" href="/debugger">Try the debugger</a></div>
-        </div>
       </div>
-      <div class="hidden" id="tutorial-error-message">
-        <div class="error">
-          <h2>Oops!</h2>
-          <p class="intro">Looks like your browser does not support the web authentication API, or it doesn't support public key-based credentials.</p>
-          <p>You won't be able to follow along with the interactive tutorial, or try the debugger but you can still get more information on the web authentication API.</p><a class="button-colorful" href="/introduction">Learn more</a>
-        </div>
-      </div>
-    </div>
-    <div class="modal">
-      <div class="modal-header"><span>Oops, something went wrong!</span>
-        <button class="modal-header-close-button">&times;</button>
-      </div>
-      <div class="modal-body"><span class="modal-message"></span></div>
-    </div>
-    <div class="footer-container">
-      <div class="footer-browser-status-container">
-        <div class="footer-browser-status-text-container">
-          <div class="footer-browser-status-text-title"><img src="/img/question-circle.svg" alt="question icon">
-            <h4>Browser Status</h4>
-          </div>
-          <p>Web Authentication is (partially) supported in most modern browsers.</p><a class="button-dark" href="/browser-support" style="margin-top: 1rem; text-align: center;">Test your browser</a>
-        </div>
-        <div class="footer-browser-icons-container">
-              <div class="footer-browser-status"><img src="/img/firefox-logo.png" alt="browser logo"><span>Firefox</span></div>
-              <div class="footer-browser-status"><img src="/img/chrome-logo.png" alt="browser logo"><span>Chrome</span></div>
-              <div class="footer-browser-status"><img src="/img/edge-logo.png" alt="browser logo"><span>Edge</span></div>
-        </div>
-      </div>
-      <div class="footer-banner"><img class="footer-banner-logo" src="/img/auth0-logo.svg" alt="Auth0 logo">
-        <p class="footer-banner-text">With Auth0 you can easily add WebAuthn as a second factor<br/> to add an extra layer of security for your users.</p>
-        <div class="footer-banner-buttons"><a class="button-orange" href="https://auth0.com/signup/?utm_source=webauthn.me&amp;utm_medium=microsites&amp;utm_campaign=devn_signup" target="_blank" rel="noreferrer noopener">Try Auth0 for free</a></div>
-      </div>
-      <div class="footer-branding-container">
-        <div class="footer-branding-container-inner"> 
-          <div class="footer-branding-left"><a class="footer-crafted-by-container" href="https://auth0.com/developers/"><span>Crafted by</span><img class="footer-branded-crafted-img" src="/img/auth0-logo.svg" alt="auth0 logo"></a>
-            <div class="footer-privacy-container"><a class="footer-privacy-link" href="https://auth0.com/privacy/" target="_blank">Privacy</a><span class="footer-privacy-separator">•</span><a class="footer-privacy-link" href="https://auth0.com/web-terms" target="_blank">Terms of Service</a><span class="footer-privacy-separator">•</span>
-              <button class="as-anchor" id="open-ccpa">Your Privacy Choices </button><img class="ccpa-toggle" src="https://cdn.auth0.com/website/footer/ccpa.svg" alt="Privacy choices">
-            </div>
-            <div id="ccpa-modal">
-              <button id="close-ccpa">x</button>
-              <h3 class="title">Your Privacy Choices</h3>
-              <p class="paragraph">Depending on your state of residence, including if you are a California resident, you have the right to opt out of certain sharing of personal information with third-party ad partners. We may share personal information with third-party ad partners, such as through cookies or by providing lists of email addresses for potential customers, so that we can reach them across the web with relevant ads.</p>
-              <p class="paragraph">If you wish to opt out of this sharing of your personal data in connection with cookies, please update your 
-                <button class="settings" onClick="window.OneTrust.ToggleInfoDisplay()">cookie settings.</button>
-              </p>
-              <p class="paragraph">If you wish to opt out of email-based sharing, provide your email address at <a class="settings" href="https://www.okta.com/your-privacy-choices/" target="_blank">this link.</a></p>
-            </div><span class="footer-copyright">© 2025 Okta, Inc. All Rights Reserved.</span>
-          </div><img src="/img/webauthn-logo-no-text.svg" alt="webauthn logo">
-          <div class="footer-branding-right"><span>Spread the word</span><a class="footer-branding-twitter" href="https://twitter.com/home?status=Check%20out%20https%3A//webauthn.me%20and%20learn%20what%20Web%20Authentication%20is%20all%20about!" target="_blank"><img src="/img/twitter-logo.svg" alt="twitter logo"></a><a class="footer-branding-facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A//webauthn.me" target="_blank"><img src="/img/facebook-logo.svg" alt="facebook logo"></a></div>
-        </div>
-        <div class="footer-github">
-          <p>Found a bug? </p><a href="https://github.com/auth0/webauthn.me/pulls" target="_blank">Send a Pull Request!</a>
-        </div>
-      </div>
-    </div>
+    </footer>
+    <script src="/js/site.js"></script>
     <script src="js/tutorial.js"></script>
-    <script>
-      function topBanner() {
-        event.preventDefault();
-        document.querySelector(".top-banner").classList.add('closed');
-        document.querySelector(".top-banner-spacer").classList.add('hide');
-        document.querySelector(".header").classList.remove("top-banner-open");
-      }
-    </script>
   </body>
 </html>

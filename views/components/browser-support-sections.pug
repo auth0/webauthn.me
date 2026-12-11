@@ -1,0 +1,92 @@
+//- Browser support page: live check of the current browser + two support tables + further reading.
+-
+  var yes = 'yes', no = 'no', na = 'na'
+  var statusLabels = { yes: 'Yes', no: 'No', na: 'N/A' }
+  var columns = ['Android 7+', 'iOS 14.5+', { main: 'Windows 10', note: '(with Windows Hello)' }, 'macOS Catalina', 'macOS Big Sur', 'Desktop Linux']
+  var platformRows = [
+    { browser: 'Chrome', cells: [yes, yes, yes, yes, yes, na] },
+    { browser: 'Safari', cells: [na, yes, na, no, yes, na] },
+    { browser: 'Firefox', cells: [no, yes, yes, no, no, na] },
+    { browser: 'Brave', cells: [no, yes, yes, yes, yes, na] },
+    { browser: 'Edge', cells: [no, yes, yes, yes, yes, na] },
+    { browser: 'Internet Explorer', cells: [na, na, no, na, na, na] }
+  ]
+  var roamingRows = [
+    { browser: 'Chrome', cells: [yes, yes, yes, yes, yes, yes] },
+    { browser: 'Safari', cells: [na, yes, na, yes, yes, na] },
+    { browser: 'Firefox', cells: [no, yes, yes, yes, yes, yes] },
+    { browser: 'Brave', cells: [no, yes, yes, yes, yes, yes] },
+    { browser: 'Edge', cells: [no, no, yes, yes, yes, yes] },
+    { browser: 'Internet Explorer', cells: [na, na, no, na, na, na] }
+  ]
+  var readMore = [
+    { badge: 'FA', label: 'Fido Aliance', href: 'https://fidoalliance.org/fido2/fido2-web-authentication-webauthn/' },
+    { badge: 'MDN', label: 'Mozilla Developer Network', href: 'https://developer.mozilla.org/en-US/docs/Web/API/Web_Authentication_API#authenticatorresponse' },
+    { badge: 'CIU', label: 'Can I Use', href: 'https://caniuse.com/?search=webauthn' }
+  ]
+
+mixin status(kind, text)
+  span.status(class=`status--${kind}`)
+    span.status__dot(aria-hidden='true')
+    = text || statusLabels[kind]
+
+mixin support-card(name, icon, selector)
+  .support-card(data-support-card=selector)
+    .support-card__who
+      img.support-card__icon(src=icon, alt='', width='40', height='40')
+      p.support-card__name= name
+    span.status.status--na(data-support-status)
+      span.status__dot(aria-hidden='true')
+      | Checking…
+
+mixin support-table(rows, label)
+  .support-table
+    .support-table__scroll(role='region', aria-label=label, tabindex='0')
+      table.support-table__table
+        thead
+          tr
+            th(scope='col') Browser
+            each column in columns
+              th(scope='col')
+                if column.main
+                  | #{column.main}
+                  span.support-table__note #{column.note}
+                else
+                  = column
+        tbody
+          each row in rows
+            tr
+              th(scope='row')= row.browser
+              each cell in row.cells
+                td
+                  +status(cell)
+
+mixin table-section(title, text, rows)
+  section.bs-section
+    .bs-section__row
+      h2.bs-section__title= title
+      p.bs-section__text= text
+    +support-table(rows, title + ' support by browser and operating system')
+
+.bs
+  section.bs-section.bs-section--first
+    h2.bs-section__title Does your current browser support WebAuthn?
+    .support-cards
+      +support-card('Roaming authenticators', '/img/browser-support/icon-roaming.svg', 'roaming')
+      +support-card('Platform authenticators', '/img/browser-support/icon-platform.svg', 'platform')
+    .notice-banner(role='note')
+      span.notice-banner__icon(aria-hidden='true')
+      p.notice-banner__text
+        | You are currently using #[strong(data-browser-name) your browser] with version #[strong(data-browser-version) -]
+
+  +table-section('Platform authenticators', 'Platform authenticators are built into your devices like computers and smartphone. They can often be unlocked using biometrics, a finger print with Touch ID, or your face with Windows Hello or Face ID.', platformRows)
+  +table-section('Roaming authenticators', 'Roaming authenticators are separate hardware authenticators, that can be connected to your device in a number of ways. The most common ones connect through USB, Bluetooth or NFC. These are most commonly security keys like Yubikeys or Titan Keys.', roamingRows)
+
+  section.bs-section
+    h2.bs-section__title Read more
+    ul.read-more
+      each link in readMore
+        li.read-more__item
+          a.read-more__link(href=link.href, target='_blank', rel='noopener noreferrer')
+            span.read-more__badge(aria-hidden='true')= link.badge
+            span.read-more__label= link.label

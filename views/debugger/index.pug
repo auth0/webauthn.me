@@ -29,86 +29,104 @@ block stylesheets
   link(rel='stylesheet', href='/css/debugger.css', type='text/css', media='all')
 
 block scripts
-  script(src="js/debugger.js")
-  
+  script(src="/js/debugger.js")
+
 block variables
   - var page="debugger"
 
-block content
-  .content-container
-  section#debugger
-    ul.tabs(data-tabs="debugger")
-      li.tab
-        a(href="#", class="active", data-tab="#debugger-register") Register
-      li.tab
-        a(href="#", data-tab="#debugger-authenticate") Authenticate
-      li.tab.hide-mobile
-        a(href="#", data-tab="#debugger-upload") Upload CBOR output
-    div
+block page
+  //- A debugger panel: card with a title, the info banner and the panel's content.
+  //- hint: show the "connect a security key" notice (hidden by the script when a built-in authenticator exists)
+  mixin debugger-panel(title, text, hint)
+    .debugger-card
+      .debugger-card__header
+        h2.debugger-card__title= title
+      .debugger-card__body
+        .notice-banner(role='note')
+          span.notice-banner__icon(aria-hidden='true')
+          p.notice-banner__text
+            = text
+            if hint
+              |  
+              span.notice-banner__hint(data-authenticator-hint) No built-in authenticator found: connect a security key (for example a YubiKey) first.
+        block
+
+  section#debugger.debugger
+    .debugger__inner
+      //- A tab bar from tablet up; on mobile the same links open from a dropdown that shows the current tab
+      nav.debugger-nav(aria-label='Debugger modes', data-tab-menu)
+        button.debugger-nav__toggle(type='button', aria-expanded='false', aria-controls='debugger-tabs-list', data-tab-menu-toggle)
+          span.debugger-tabs__icon.debugger-tabs__icon--register(aria-hidden='true', data-tab-menu-icon)
+          span.debugger-nav__label(data-tab-menu-label) Register new credentials
+          span.debugger-nav__chevron(aria-hidden='true')
+        ul#debugger-tabs-list.tabs.debugger-tabs(data-tabs="debugger")
+          li.tab
+            a.active(href="#", data-tab="#debugger-register")
+              span.debugger-tabs__icon.debugger-tabs__icon--register(aria-hidden='true')
+              span.debugger-tabs__label Register new credentials
+          li.tab
+            a(href="#", data-tab="#debugger-authenticate")
+              span.debugger-tabs__icon.debugger-tabs__icon--authenticate(aria-hidden='true')
+              span.debugger-tabs__label Authenticate new credentials
+          li.tab
+            a(href="#", data-tab="#debugger-upload")
+              span.debugger-tabs__icon.debugger-tabs__icon--upload(aria-hidden='true')
+              span.debugger-tabs__label Upload CBOR output
+
+      //- Phones only (portrait): the form is wide, so suggest landscape
+      .debugger-hint
+        .notice-banner(role='note')
+          span.notice-banner__icon.notice-banner__icon--rotate(aria-hidden='true')
+          p.notice-banner__text For a better experience please rotate your device
+
       #debugger-register
-        .container
-          .debugger-header
-            .debugger-header-title
-              h2 Register New Credentials
-              p Set your preferential registration settings and check them below in the output
-            #debugger-auth-available-indicator.debugger-header-key
-              img(src="/img/yubikey.svg" alt="Yubi key")
-          
+        +debugger-panel('Register new credentials', 'Set your preferential registration settings and check them below in the output', true)
           #debugger-register-options
             include create.pug
-        
-        button#debugger-register-button.button.button-full Register
-        
+          button#debugger-register-button.cta-button.cta-button--primary(type='button') Register
         #debugger-register-output.is-invisible
           include output.pug
+
       #debugger-authenticate
-        .container
-          .debugger-header
-            .debugger-header-title
-              h2 Authenticate new credentials
-              p Set your preferential authentication settings and check them below in the output
-            #debugger-auth-available-indicator.debugger-header-key
-              img(src="/img/yubikey.svg" alt="Yubi key")
-          
-                    
+        +debugger-panel('Authenticate new credentials', 'Set your preferential authentication settings and check them below in the output', true)
           #debugger-authenticate-options
             include get.pug
-            
-        
-        button#debugger-authenticate-button.button.button-full Authenticate
-          
+          button#debugger-authenticate-button.cta-button.cta-button--primary(type='button') Authenticate
         #debugger-authenticate-output.is-invisible
           include output-authenticate.pug
+
       #debugger-upload
-        .container(style='display: flex; flex-flow: column; align-items: center;')
-          h2(style="display: block;") Upload full response
-          div(style="text-align: center;")
-            button#debugger-output-upload-cbor-trigger.button.button-large Upload CBOR
-            input#debugger-output-upload-cbor.file-input(type='file').hidden
-        
+        +debugger-panel('Upload CBOR output', 'Upload the full response of a previous registration to inspect it below in the output', false)
+          .debugger-dropzone(data-dropzone)
+            .debugger-dropzone__copy
+              h3.debugger-dropzone__title Upload full response
+              p.debugger-dropzone__text Upload CBOR files or drag and drop
+            button#debugger-output-upload-cbor-trigger.cta-button.cta-button--primary(type='button')
+              | Upload CBOR
+              span.cta-button__icon.cta-button__icon--upload(aria-hidden='true')
+          input#debugger-output-upload-cbor.file-input.hidden(type='file', accept='.cbor')
         #debugger-cbor-output.is-invisible
           include output-cbor.pug
+
   #debugger-error-message.hidden
     .error
       h2 Oops!
       p.intro Looks like your browser does not support the web authentication API, or it doesn't support public key-based credentials.
       p You won't be able to follow along with the interactive tutorial, or try the debugger but you can still get more information on the web authentication API.
       a(href="/introduction").button-colorful Learn more
-      
+
   #debugger-key-modal.modal
     .modal-background
     .modal-content.has-background-light
       pre#debugger-key-modal-key Placeholder
     button#debugger-key-modal-close-button.modal-close.is-large(aria-label='close')
-    
+
   #debugger-paste-modal.modal
     .modal-background
     .modal-header
       span Paste your content below
-      button.modal-header-close-button &times;
+      button.modal-header-close-button(type='button') &times;
     .modal-body
       .form-row
         input#debugger-paste-modal-input.input(type='text', placeholder='Base64 data')
-      button.button.button-wide#debugger-paste-modal-button-ok OK
-          
-  
+      button.button.button-wide#debugger-paste-modal-button-ok(type='button') OK

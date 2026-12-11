@@ -1,0 +1,284 @@
+@import '../theme/mixins.less';
+
+// Information page: table of contents + article + docs link. Mobile is a single column;
+// from 768px the table of contents (and docs) sit in a sticky left column; from 1200px the docs
+// move to a third column on the right.
+.info {
+  width: 100%;
+
+  &__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'content' 'aside';
+    row-gap: 3rem;
+    max-width: 96rem;
+    margin: 0 auto;
+    padding: 1.5rem var(--page-px) 0;
+
+    .tablet({
+      grid-template-columns: 9.5rem minmax(0, 1fr);
+      grid-template-areas: 'aside content';
+      column-gap: 1.5rem;
+      padding-top: 2.5rem;
+    });
+    .desktop({
+      grid-template-columns: minmax(10rem, 15.9375rem) minmax(0, 40rem) minmax(9rem, 10rem);
+      grid-template-areas: 'toc content docs';
+      column-gap: 2rem;
+      justify-content: center;
+    });
+  }
+
+  &__content {
+    grid-area: content;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    min-width: 0;
+    .desktop({ gap: 4rem; });
+  }
+
+  &__intro,
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  &__section { .desktop({ gap: 2rem; }); }
+
+  &__title {
+    margin: 0;
+    font-family: var(--font-primary);
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 2rem;
+    letter-spacing: -0.03125rem;
+    color: var(--color_fg_bold);
+    .tablet({ font-size: 2rem; line-height: 2.5rem; });
+  }
+
+  &__heading {
+    margin: 0;
+    font-family: var(--font-primary);
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 2rem;
+    letter-spacing: -0.03125rem;
+    color: var(--color_fg_bold);
+  }
+
+  // Blocks of prose
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  // Prose only: paragraphs inside the diagrams style themselves
+  &__intro > p,
+  &__text > p,
+  &__section > p {
+    margin: 0;
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    line-height: 1.5rem;
+    color: var(--color_fg_default);
+    .desktop({ font-size: 1.125rem; line-height: 1.6875rem; letter-spacing: -0.003125rem; });
+  }
+
+  a:not([class]) {
+    color: var(--color_fg_link);
+    border-bottom: 0;
+    &:hover { text-decoration: underline; text-underline-offset: 0.125rem; }
+  }
+
+  // Link that reads as text (underlined)
+  &__link-plain {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.125rem;
+  }
+
+}
+
+// Inline code inside a sentence. It flows with the text and breaks inside long names rather than
+// widening the page on narrow screens.
+.info-code {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.125rem 0.5rem;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--color_border_info_code, var(--seafoam));
+  border-radius: 0.125rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  letter-spacing: 0.009rem;
+  color: var(--color_fg_bold);
+  .desktop({ letter-spacing: 0.03125rem; });
+}
+
+.info-code-block {
+  display: block;
+  margin: 0;
+  padding: 1.5rem;
+  background: var(--color_bg_info_surface);
+  border: 1px solid var(--color_border_info_surface);
+  overflow-x: auto;
+
+  code {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.009rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--color_fg_info_code, var(--gray-200));
+    .desktop({ white-space: pre; overflow-wrap: normal; letter-spacing: 0.03125rem; });
+  }
+}
+
+:is([data-theme='light'], [data-theme='system-light']) .info-code-block code { color: var(--gray-550); }
+
+// ---- Glossary ----
+.info-glossary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    margin: 0;
+    padding-left: 2rem;
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    line-height: 1.5rem;
+    color: var(--color_fg_glossary_def);
+    .desktop({ font-size: 1.125rem; line-height: 1.6875rem; letter-spacing: -0.003125rem; });
+
+    // Square bullet
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.8125rem;
+      width: 0.375rem;
+      height: 0.375rem;
+      background: var(--gray-550);
+    }
+  }
+
+  strong {
+    font-weight: 500;
+    color: var(--color_fg_default);
+    .light({ font-weight: 600; });
+  }
+}
+
+// Small uppercase caption used above the table of contents and the docs link
+.info-caption() {
+  margin: 0;
+  font-family: var(--font-primary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1rem;
+  letter-spacing: 0.09375rem;
+  text-transform: uppercase;
+  color: var(--color_fg_bold);
+  .desktop({ font-size: 0.875rem; line-height: 1.25rem; });
+}
+
+// ---- Table of contents + docs ----
+.info__aside {
+  grid-area: aside;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+
+  .tablet({
+    position: sticky;
+    top: ~'calc(var(--nav-height) + 1rem)';
+    align-self: start;
+    padding-top: 0.75rem;
+  });
+  .desktop({ display: contents; });
+}
+
+.info-toc {
+  grid-area: toc;
+  display: none;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  .tablet({ display: flex; });
+  .desktop({
+    position: sticky;
+    top: ~'calc(var(--nav-height) + 1rem)';
+    align-self: start;
+    padding-top: 0.625rem;
+  });
+
+  &__title { .info-caption(); }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    .desktop({ gap: 1rem; });
+
+    li { margin: 0; line-height: inherit; }
+  }
+
+  &__link {
+    font-family: var(--font-primary);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.009rem;
+    color: var(--color_fg_default);
+    text-decoration: none;
+    transition: color var(--duration-fast) ease;
+
+    &:hover { color: var(--color_fg_bold); }
+
+    &[aria-current='true'] {
+      font-weight: 600;
+      color: var(--color_fg_bold);
+    }
+  }
+}
+
+.info-docs {
+  grid-area: docs;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  .desktop({
+    position: sticky;
+    top: ~'calc(var(--nav-height) + 1rem)';
+    align-self: start;
+    padding-top: 0.625rem;
+  });
+
+  &__title { .info-caption(); }
+
+  &__link {
+    padding-inline: 0.125rem;
+    font-family: var(--font-primary);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    color: var(--color_fg_link);
+    text-decoration: none;
+    .desktop({ font-size: 0.875rem; line-height: 1.25rem; letter-spacing: 0.009rem; });
+
+    &:hover { text-decoration: underline; text-underline-offset: 0.125rem; }
+  }
+}
+

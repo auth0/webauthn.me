@@ -1,0 +1,67 @@
+// Breakpoints and layout mixins, ported 1:1 from samltool-v2 (styles/theme/_variables.scss + _mixins.scss).
+@tablet: 768px;
+@layout-md: 992px;
+@desktop: 1200px;
+@wide: 1400px;
+
+@breakpoint-columns-xxs: 6;
+@breakpoint-columns-sm: 12;
+@breakpoint-gutter-xxs: 16px;
+@breakpoint-gutter-xl: 32px;
+@breakpoint-outer-margin-xxs: 16px;
+@breakpoint-outer-margin-sm: 32px;
+@breakpoint-outer-margin-md: 32px;
+@breakpoint-outer-margin-lg: 64px;
+@inner-content-grid-max-width: 1312px;
+@extended-grid-max-width: 1536px;
+
+@gradient-button: linear-gradient(49deg, #2f8272 2.88%, #3f59e4 51.63%, #7549f2 96.1%);
+@color-fg-on-button-primary: #fbfbfb;
+
+.tablet(@rules) { @media (min-width: @tablet) { @rules(); } }
+.layout-md(@rules) { @media (min-width: @layout-md) { @rules(); } }
+.desktop(@rules) { @media (min-width: @desktop) { @rules(); } }
+.wide(@rules) { @media (min-width: @wide) { @rules(); } }
+
+// Applies the rules only under the light themes.
+.light(@rules) {
+  :is([data-theme='light'], [data-theme='system-light']) & { @rules(); }
+}
+
+.container() { width: 100%; }
+
+.extended-grid() {
+  width: 100%;
+  max-width: @extended-grid-max-width;
+  margin: 0 auto;
+}
+
+.inner-content-grid() {
+  display: grid;
+  grid-template-columns: repeat(@breakpoint-columns-xxs, minmax(0, 1fr));
+  column-gap: @breakpoint-gutter-xxs;
+  width: calc(~'100% - ' (@breakpoint-outer-margin-xxs * 2));
+  max-width: @inner-content-grid-max-width;
+  margin: 0 auto;
+
+  .tablet({
+    width: calc(~'100% - ' (@breakpoint-outer-margin-sm * 2));
+    grid-template-columns: repeat(@breakpoint-columns-sm, minmax(0, 1fr));
+  });
+  .desktop({
+    width: calc(~'100% - ' (@breakpoint-outer-margin-lg * 2));
+  });
+  .wide({
+    column-gap: @breakpoint-gutter-xl;
+  });
+}
+
+.inner-content-flex() {
+  display: flex;
+  width: calc(~'100% - ' (@breakpoint-outer-margin-xxs * 2));
+  max-width: @inner-content-grid-max-width;
+  margin: 0 auto;
+
+  .tablet({ width: calc(~'100% - ' (@breakpoint-outer-margin-sm * 2)); });
+  .desktop({ width: calc(~'100% - ' (@breakpoint-outer-margin-lg * 2)); });
+}

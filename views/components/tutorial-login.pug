@@ -1,0 +1,44 @@
+//- Tutorial steps 4-6: log in with the credential created above.
+include tutorial-parts.pug
+
+-
+  var loginText = 'Verify again your identity by selecting one of the options that your browser provides you.'
+  var touchText = 'Connect a USB authenticator, or make sure your device has a built in one like TouchID, and enter your username or email address.'
+  var successText = 'The relying party validated the signature with the public key you registered, so you are now logged in.'
+
++tutorial-stepper('login', 'Authenticate with your credential')
+  +tutorial-step(1, 'Authenticate with your credential', 'active')
+    .tutorial-step__col
+      +step-text(null, loginText)
+        | Authenticate with 
+        br.tutorial-step__break
+        | your credential
+      .tutorial-step__form
+        .tutorial-step__code-box
+          pre.tutorial-step__code-text
+            | allowCredentials: [
+            |   {
+            |     type: 'public-key',
+            |     id: 
+            code.tutorial-step__id.tutorial-step-4-allow-credentials-id-code(data-raw-id, data-empty='Register first to get your rawId')
+            |
+            |   }
+            | ],
+        button.cta-button.cta-button--primary(type='button', data-login-button, disabled)
+          span Login
+          img.cta-button__arrow(src='/img/icons/arrow-right-dark.svg', alt='', aria-hidden='true')
+    +tutorial-diagram({ markers: 'challenge' })
+
+  +tutorial-step(2, 'Touch your authenticator', 'idle')
+    .tutorial-step__col
+      .tutorial-step__spinner
+        img(src=`${assetBase}loader.svg`, alt='', aria-hidden='true')
+      +step-text('Touch Your Authenticator', touchText)
+    +tutorial-diagram({ active: 'authenticator', badge: 'biometrics', countdown: 'plain', markers: 'signing' })
+
+  +tutorial-step(3, 'Login successful', 'idle')
+    .tutorial-step__col
+      .tutorial-step__spinner.tutorial-step__spinner--success
+        img(src=`${assetBase}check.svg`, alt='', aria-hidden='true')
+      +step-text('Login successful', successText)
+    +tutorial-diagram({ active: 'browser', badge: 'tick', markers: 'done' })
